@@ -13,6 +13,8 @@ class Settings(BaseSettings):
 
     gemini_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None
+    groq_model: str | None = None
+    planner_groq_only: bool = False
     qdrant_url: HttpUrl = HttpUrl("http://localhost:6333")
     redis_url: RedisDsn = RedisDsn("redis://localhost:6379")
     langfuse_public_key: SecretStr | None = None
