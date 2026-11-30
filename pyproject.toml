@@ -1,0 +1,46 @@
+[project]
+name = "pretrieve"
+version = "0.1.0"
+description = "Retrieval plan caching for retrieval-augmented generation"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "langchain",
+    "langchain-core",
+    "langchain-google-genai",
+    "langchain-groq",
+    "langchain-huggingface",
+    "langchain-qdrant",
+    "langchain-text-splitters",
+    "langfuse",
+    "pydantic",
+    "pydantic-settings",
+    "python-dotenv",
+    "pyyaml",
+    "qdrant-client>=1.20,<1.21",
+    "redis",
+    "sentence-transformers",
+    "torch; sys_platform == 'linux'",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest", "ruff"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
