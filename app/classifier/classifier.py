@@ -7,7 +7,12 @@ from langchain_core.runnables import Runnable
 from langsmith import tracing_context
 
 from app.config import Settings
-from app.llm.llm_router import ClassificationError, RoutedClassification, build_router
+from app.llm.llm_router import (
+    ClassificationError,
+    Provider,
+    RoutedClassification,
+    build_router,
+)
 from app.models.plan import QueryType
 
 LOGGER = logging.getLogger(__name__)
@@ -46,11 +51,13 @@ PROMPT = ChatPromptTemplate.from_messages(
 
 
 @cache
-def _classifier_chain() -> Runnable[dict[str, str], RoutedClassification]:
-    return PROMPT | build_router(Settings())
+def _classifier_chain(
+    provider: Provider | None = None,
+) -> Runnable[dict[str, str], RoutedClassification]:
+    return PROMPT | build_router(Settings(), provider=provider)
 
 
-def classify(query: str) -> QueryType:
+def classify(query: str, *, provider: Provider | None = None) -> QueryType:
     query = query.strip()
     if not query:
         raise ValueError("Query must contain non-whitespace text.")
@@ -59,7 +66,8 @@ def classify(query: str) -> QueryType:
     try:
         # Queries and provider responses stay out of automatic LangChain tracing.
         with tracing_context(enabled=False):
-            decision = _classifier_chain().invoke({"query": query})
+            chain = _classifier_chain(provider) if provider else _classifier_chain()
+            decision = chain.invoke({"query": query})
     except Exception as error:
         LOGGER.warning(
             "classification_failed",

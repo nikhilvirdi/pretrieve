@@ -1,5 +1,5 @@
 import logging
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import cache
 from time import perf_counter
@@ -13,6 +13,7 @@ from redis.retry import Retry
 
 from app.config import Settings
 from app.models.plan import Plan, QueryType, SearchMode
+from app.observability.tracing import observe, record_cache_lookup
 from app.planning.planner import decide_plan
 
 LOGGER = logging.getLogger(__name__)
@@ -45,10 +46,10 @@ def _redis_client() -> Redis:
     )
 
 
-def _key(query_type: QueryType) -> str:
+def _key(query_type: QueryType, namespace: str = "plan") -> str:
     if not isinstance(query_type, QueryType):
         raise ValueError("Expected a valid QueryType.")
-    return f"plan:{query_type.value}"
+    return f"{namespace}:{query_type.value}"
 
 
 @contextmanager
@@ -66,11 +67,13 @@ def _redis_operation(query_type: QueryType, operation: str) -> Iterator[None]:
 
 
 @contextmanager
-def _fill_lock(client: Redis, query_type: QueryType) -> Iterator[str]:
+def _fill_lock(
+    client: Redis, query_type: QueryType, namespace: str = "plan"
+) -> Iterator[str]:
     token = uuid4().hex
     with _redis_operation(query_type, "lock acquisition"):
         lock = client.lock(
-            f"{_key(query_type)}:lock",
+            f"{_key(query_type, namespace)}:lock",
             timeout=LOCK_LEASE_SECONDS,
             blocking_timeout=LOCK_WAIT_SECONDS,
         )
@@ -100,8 +103,8 @@ def _require_compatible(plan: Plan, query_type: QueryType) -> Plan:
     return plan
 
 
-def _read(client: Redis, query_type: QueryType) -> Plan | None:
-    key = _key(query_type)
+def _read(client: Redis, query_type: QueryType, namespace: str = "plan") -> Plan | None:
+    key = _key(query_type, namespace)
     started = perf_counter()
     with _redis_operation(query_type, "lookup"):
         raw = client.get(key)
@@ -119,12 +122,14 @@ def _read(client: Redis, query_type: QueryType) -> Plan | None:
                 f"Invalid cached JSON for {query_type.value}."
             )
         _require_compatible(plan, query_type)
+    duration_ms = round((perf_counter() - started) * 1000, 2)
+    record_cache_lookup(duration_ms)
     LOGGER.info(
         "plan_cache_lookup",
         extra={
             "query_type": query_type.value,
             "cache_hit": plan is not None,
-            "duration_ms": round((perf_counter() - started) * 1000, 2),
+            "duration_ms": duration_ms,
         },
     )
     return plan
@@ -153,24 +158,31 @@ def set_plan(plan: Plan) -> None:
             )
 
 
-def get_or_create_plan(query_type: QueryType, query: str) -> tuple[Plan, bool]:
-    key = _key(query_type)
+def get_or_create_plan(
+    query_type: QueryType,
+    query: str,
+    *,
+    namespace: str = "plan",
+    planner: Callable[[QueryType, str], Plan] | None = None,
+) -> tuple[Plan, bool]:
+    key = _key(query_type, namespace)
     if not query.strip():
         raise ValueError("Query must contain non-whitespace text.")
 
     client = _redis_client()
-    plan = _read(client, query_type)
+    plan = _read(client, query_type, namespace)
     if plan is not None:
         return plan, True
 
-    with _fill_lock(client, query_type) as token:
-        plan = _read(client, query_type)
+    with _fill_lock(client, query_type, namespace) as token:
+        plan = _read(client, query_type, namespace)
         if plan is not None:
             return plan, True
 
-        plan = _require_compatible(
-            _validate_write(decide_plan(query_type, query)), query_type
-        )
+        with observe("planning"):
+            plan = _require_compatible(
+                _validate_write((planner or decide_plan)(query_type, query)), query_type
+            )
         with _redis_operation(query_type, "write"):
             result = client.eval(
                 PUBLISH_PLAN, 2, key, f"{key}:lock", token, plan.model_dump_json()
@@ -183,7 +195,7 @@ def get_or_create_plan(query_type: QueryType, query: str) -> tuple[Plan, bool]:
             )
             raise PlanCacheError(f"Plan creation lease expired for {query_type.value}.")
 
-        existing = _read(client, query_type)
+        existing = _read(client, query_type, namespace)
         if existing is not None:
             return existing, True
         raise PlanCacheError(f"Redis did not confirm the write for {query_type.value}.")

@@ -1,0 +1,324 @@
+- id: policy-01
+  question: Can our login form reject passwords that have no special character under ASVS?
+  expected_type: policy
+  reference_answer: No. ASVS 6.2.5 (Level 1) allows any composition and disallows required counts of character
+    types.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x15-V6-Authentication.md
+    section_title: V6.2 Password Security
+    requirements:
+    - 6.2.5
+  relevant_chunks:
+  - b8ad118a-6cfd-5c83-bf2e-bfb2f5fbac81
+- id: policy-02
+  question: May an internal API transparently redirect plaintext HTTP to HTTPS under ASVS?
+  expected_type: policy
+  reference_answer: No. ASVS 4.1.2 (Level 2) reserves automatic redirects for manually accessed, browser-facing
+    endpoints. Transparent redirects can hide unintended plaintext requests.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x13-V4-API-and-Web-Service.md
+    section_title: V4.1 Generic Web Service Security
+    requirements:
+    - 4.1.2
+  relevant_chunks:
+  - ed0b8eee-c19d-51ea-bbf1-044fc4554deb
+- id: policy-03
+  question: Is it acceptable under the OWASP Logging Cheat Sheet to write access tokens directly to the application
+    log?
+  expected_type: policy
+  reference_answer: Generally no. Access tokens are among the data that should usually be removed, masked,
+    sanitized, hashed, or encrypted before logging.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Logging_Cheat_Sheet.md
+    section_title: Data to exclude
+  relevant_chunks:
+  - bbac856b-9ac3-558f-9687-1ae998e7ad29
+- id: policy-04
+  question: Can a legacy web client still use TLS 1.2 under the TLS Cheat Sheet's protocol guidance?
+  expected_type: policy
+  reference_answer: Yes, for compatibility. The default is TLS 1.3. TLS 1.0 and 1.1 must be disabled.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Transport_Layer_Security_Cheat_Sheet.md
+    section_title: Only Support Strong Protocols
+  relevant_chunks:
+  - d5e3cdda-e58f-5749-b2b6-ee58b41f27c2
+- id: policy-05
+  question: Under ASVS, may user input override the proxy-supplied X-User-ID that the application trusts?
+  expected_type: policy
+  reference_answer: No. ASVS 4.1.3 (Level 2) requires that end users cannot override the intermediary-supplied
+    headers used by the application.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x13-V4-API-and-Web-Service.md
+    section_title: V4.1 Generic Web Service Security
+    requirements:
+    - 4.1.3
+  relevant_chunks:
+  - 2942cef1-e26d-5cbd-a36f-af01ae330a8e
+- id: deadline-01
+  question: What certificate lifetime does the OWASP gRPC Security Cheat Sheet recommend for automated rotation?
+  expected_type: deadline
+  reference_answer: Use certificates valid for 90 days or less and rotate them automatically.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/gRPC_Security_Cheat_Sheet.md
+    section_title: Implement Mutual TLS (mTLS) for Service-to-Service Communication
+  relevant_chunks:
+  - 5fc487db-891a-580e-8a79-cbaf57fd7301
+- id: deadline-02
+  question: During a planned Stripe webhook signing-secret rollover, how long may old and new secrets overlap?
+  expected_type: deadline
+  reference_answer: Stripe allows immediate expiration or an overlap of up to 24 hours. During overlap it
+    signs with each active secret.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Webhook_Security_Cheat_Sheet.md
+    section_title: Secret Rotation
+  relevant_chunks:
+  - 492e9c20-e010-5e40-925f-b8e01bfb3aae
+- id: deadline-03
+  question: What are the CORS preflight cache caps in Chromium and Firefox according to the CORS Cheat Sheet?
+  expected_type: deadline
+  reference_answer: The sheet gives caps of two hours in Chromium and 24 hours in Firefox, with a five-second
+    default when Access-Control-Max-Age is absent.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/CORS_Security_Cheat_Sheet.md
+    section_title: Preflight and Caching
+  relevant_chunks:
+  - 6adfce6c-e2fb-55ad-a1ec-61ab24cab9b2
+- id: deadline-04
+  question: Is there a recurring deadline for changing an uncompromised user password in ASVS 6.2.10?
+  expected_type: deadline
+  reference_answer: There is no periodic rotation requirement. Under Level 2, the password stays valid until
+    compromise is discovered or the user rotates it.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x15-V6-Authentication.md
+    section_title: V6.2 Password Security
+    requirements:
+    - 6.2.10
+  relevant_chunks:
+  - 35ebe098-11cb-5c0d-80e8-78f14831ca02
+- id: deadline-05
+  question: For Project Zero's policy as summarized by the OWASP disclosure guidance, when are findings normally
+    published if a vendor ships no patch?
+  expected_type: deadline
+  reference_answer: Normally at 90 days. Grace periods and shorter deadlines for exploited issues are exceptions.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.md
+    section_title: Responsible or Coordinated Disclosure
+  relevant_chunks:
+  - d2361874-d3ae-563b-b9d0-522e4e57f939
+- id: howto-01
+  question: What steps should a CORS server take before echoing a credentialed client's Origin header?
+  expected_type: howto
+  reference_answer: Compare the full origin, including scheme, host and port, against a fixed allowlist. Echo
+    only an exact allowed origin, and enable credentials only where needed.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/CORS_Security_Cheat_Sheet.md
+    section_title: Allowing Origins
+  - source: cheatsheets
+    file: cheatsheets/CORS_Security_Cheat_Sheet.md
+    section_title: Credentials
+  relevant_chunks:
+  - baafd7b6-6ee1-5469-8f43-d870c006f118
+  - cb245c63-3933-505f-8496-a643ae128c52
+- id: howto-02
+  question: How should a checkout retry the same external card charge without duplicating it?
+  expected_type: howto
+  reference_answer: Use the payment provider's idempotency mechanism and reuse the same key for the same operation.
+    Keep parameters consistent and respect the provider's retention window.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Business_Logic_Security_Cheat_Sheet.md
+    section_title: Use Idempotency Keys for External Actions
+  relevant_chunks:
+  - 0690224a-3ea0-549d-9591-b1ffc72f8414
+- id: howto-03
+  question: How should a distributed application timestamp ASVS Level 2 security logs so analysts can correlate
+    them?
+  expected_type: howto
+  reference_answer: Synchronize all logging components' time sources, and record UTC or an explicit offset.
+    UTC is recommended. Logs must also be readable and correlatable by the log processor.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md
+    section_title: V16.2 General Logging
+    requirements:
+    - 16.2.2
+  - source: asvs
+    file: 5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md
+    section_title: V16.2 General Logging
+    requirements:
+    - 16.2.4
+  relevant_chunks:
+  - ef962717-fbba-5984-baf0-80cb71afe05f
+  - 082128c4-945e-569a-88ca-ba8ab70398d0
+- id: howto-04
+  question: How should the application separate a data encryption key from the key that protects it?
+  expected_type: howto
+  reference_answer: Encrypt data with a DEK and protect the DEK with a separate KEK. Store the KEK separately
+    and give it at least the DEK's strength.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Cryptographic_Storage_Cheat_Sheet.md
+    section_title: Encrypting Stored Keys
+  relevant_chunks:
+  - b6bf8f91-1b9c-5840-9b56-38edf493a388
+- id: howto-05
+  question: How do I rotate webhook signing secrets without interrupting deliveries during a planned rollover?
+  expected_type: howto
+  reference_answer: Overlap old and new secrets during the transition. Send a signature for every active secret
+    and switch receivers to the new secret before the old one expires.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Webhook_Security_Cheat_Sheet.md
+    section_title: Quick Reference Checklist
+  - source: cheatsheets
+    file: cheatsheets/Webhook_Security_Cheat_Sheet.md
+    section_title: Secret Rotation
+  - source: cheatsheets
+    file: cheatsheets/Webhook_Security_Cheat_Sheet.md
+    section_title: Signature Verification
+  relevant_chunks:
+  - 3e3f82bf-b3ea-50df-b2cb-64d6d7d9ae00
+  - 492e9c20-e010-5e40-925f-b8e01bfb3aae
+  - 0bbf1f2c-0c0a-53c1-8b2e-57901659dbad
+- id: definition-01
+  question: In the ASVS glossary, what is a credential service provider?
+  expected_type: definition
+  reference_answer: It is a source of user data that other applications may use for authentication, also called
+    an identity provider.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x90-Appendix-A_Glossary.md
+    section_title: 'Appendix A: Glossary'
+  relevant_chunks:
+  - 328fdccf-d975-57db-b7df-ad2a99457160
+  - 93431503-997a-57da-8d6f-b805177ed6d9
+- id: definition-02
+  question: What is the interaction identifier in OWASP logging guidance?
+  expected_type: definition
+  reference_answer: It links relevant log events from the same user interaction so the application can preserve
+    correlation.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Logging_Cheat_Sheet.md
+    section_title: Event attributes
+  relevant_chunks:
+  - 1380e6e0-4f06-56f1-9cdc-0c9713bb9602
+  - ec5c7cf5-f260-5f08-8343-8d1385574668
+- id: definition-03
+  question: What does the acronym HSM mean in ASVS terminology?
+  expected_type: definition
+  reference_answer: A hardware security module is a hardware component that stores cryptographic keys and
+    other secrets in a protected manner.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x90-Appendix-A_Glossary.md
+    section_title: 'Appendix A: Glossary'
+  relevant_chunks:
+  - 4424118a-3e6c-5651-8848-faaf699c753b
+- id: definition-04
+  question: In the TLS Cheat Sheet, what is TLS 1.3 early data, also called 0-RTT?
+  expected_type: definition
+  reference_answer: It is application data sent in the first flight of a resumed TLS 1.3 session. Unlike later
+    data, it is not protected from replay across connections.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Transport_Layer_Security_Cheat_Sheet.md
+    section_title: Be Careful With TLS 1.3 Early Data (0-RTT)
+  relevant_chunks:
+  - d73a952b-cbe5-5d5a-80f6-c402e7ecf0e9
+- id: definition-05
+  question: What is a software bill of materials in the ASVS glossary?
+  expected_type: definition
+  reference_answer: It is a structured list of the components, modules, libraries, frameworks, and other resources
+    needed to build or assemble an application.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x90-Appendix-A_Glossary.md
+    section_title: 'Appendix A: Glossary'
+  relevant_chunks:
+  - 07eb2208-e31f-533f-888c-d7b2fdb7c946
+  - afc9edc0-1f53-5047-9f34-ace27549a498
+- id: comparison-01
+  question: How do normal TLS and mutual TLS differ in who is authenticated?
+  expected_type: comparison
+  reference_answer: Normal TLS authenticates the server to the client using the server certificate. Mutual
+    TLS additionally authenticates the client to the server using its certificate and proof of private-key
+    possession.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x90-Appendix-A_Glossary.md
+    section_title: 'Appendix A: Glossary'
+  - source: cheatsheets
+    file: cheatsheets/Transport_Layer_Security_Cheat_Sheet.md
+    section_title: Client Certificates and Mutual TLS
+  relevant_chunks:
+  - 58a145ba-4e52-5667-ae01-7a1967d528f3
+  - 6b12ebbd-debc-54a9-8cd9-0541416b4c0f
+  - 66734c55-9c1a-5bb2-9196-c8b7ec3a271a
+- id: comparison-02
+  question: How does the role of a data encryption key differ from a key encryption key?
+  expected_type: comparison
+  reference_answer: The DEK encrypts application data. The KEK protects or wraps the DEK and should be stored
+    separately with at least equivalent strength.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Cryptographic_Storage_Cheat_Sheet.md
+    section_title: Encrypting Stored Keys
+  relevant_chunks:
+  - b6bf8f91-1b9c-5840-9b56-38edf493a388
+- id: comparison-03
+  question: How do the ASVS and the Password Storage Cheat Sheet differ in their stated PBKDF2-HMAC-SHA-512
+    iteration counts?
+  expected_type: comparison
+  reference_answer: ASVS Appendix C lists at least 210,000. The Password Storage Cheat Sheet lists 220,000.
+    These figures come from different documents and apply to the SHA-512 variant.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x92-Appendix-C_Cryptography.md
+    section_title: Hash Functions for Password Storage
+  - source: asvs
+    file: 5.0/en/0x92-Appendix-C_Cryptography.md
+    section_title: Password-based Key Derivation Functions
+  - source: cheatsheets
+    file: cheatsheets/Password_Storage_Cheat_Sheet.md
+    section_title: PBKDF2
+  relevant_chunks:
+  - 7ee75176-999b-5aa4-8c3a-8162a2a93a76
+  - a8a5020c-1334-5462-9b0b-e72bb9656fa1
+  - 629479fe-f2f9-58cc-ad53-c8da1adcf312
+- id: comparison-04
+  question: What changes about cross-connection replay protection between TLS 1.3 early data and ordinary
+    application data?
+  expected_type: comparison
+  reference_answer: Early data can be replayed across connections. Ordinary TLS data does not have that early-data
+    exposure, although application-level duplicate requests still need their own controls.
+  relevant_sources:
+  - source: cheatsheets
+    file: cheatsheets/Transport_Layer_Security_Cheat_Sheet.md
+    section_title: Be Careful With TLS 1.3 Early Data (0-RTT)
+  relevant_chunks:
+  - d73a952b-cbe5-5d5a-80f6-c402e7ecf0e9
+  - 392ad3db-f09f-5d16-8daa-9d7c8358225c
+- id: comparison-05
+  question: How does ASVS distinguish software composition analysis from static application security testing?
+  expected_type: comparison
+  reference_answer: SCA analyzes dependencies, libraries, and packages for known vulnerabilities in component
+    versions. SAST analyzes application source, bytecode, or binaries without running the application.
+  relevant_sources:
+  - source: asvs
+    file: 5.0/en/0x90-Appendix-A_Glossary.md
+    section_title: 'Appendix A: Glossary'
+  relevant_chunks:
+  - afc9edc0-1f53-5047-9f34-ace27549a498
+  - 5cc9e111-607d-52a3-8f0d-17359c5b0be6

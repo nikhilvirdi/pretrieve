@@ -1,0 +1,302 @@
+[
+  {
+    "id": "comparison-03",
+    "system": "dynamic",
+    "correctness": 0.5,
+    "grounding": 0.5,
+    "completeness": 1,
+    "citation_support": 0.5,
+    "abstention_appropriate": null,
+    "notes": "Both iteration counts match the cited tables. The answer frames the ASVS appendix's approved configuration as an unconditional requirement."
+  },
+  {
+    "id": "comparison-03",
+    "system": "pretrieve",
+    "correctness": 0.5,
+    "grounding": 0.5,
+    "completeness": 1,
+    "citation_support": 0.5,
+    "abstention_appropriate": null,
+    "notes": "Both iteration counts match the cited tables. The answer frames the ASVS appendix's approved configuration as an unconditional requirement."
+  },
+  {
+    "id": "comparison-03",
+    "system": "static",
+    "correctness": 0.5,
+    "grounding": 0.5,
+    "completeness": 1,
+    "citation_support": 0.5,
+    "abstention_appropriate": null,
+    "notes": "Both iteration counts match the cited tables. The answer frames the ASVS appendix's approved configuration as an unconditional requirement."
+  },
+  {
+    "id": "comparison-04",
+    "system": "dynamic",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "Appropriate abstention. Excerpts about DTLS and general TLS transport controls lack the 0-RTT comparison."
+  },
+  {
+    "id": "comparison-04",
+    "system": "pretrieve",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited passage supports the protocol-level contrast. The answer omits the separate scope of application-layer duplicate requests."
+  },
+  {
+    "id": "comparison-04",
+    "system": "static",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 1,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited passage supports the contrast. The answer limits ordinary-data protection to the TLS layer."
+  },
+  {
+    "id": "deadline-01",
+    "system": "dynamic",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "The retrieved excerpts cover other certificate or authentication lifetimes and do not support the gRPC recommendation of 90 days or less."
+  },
+  {
+    "id": "deadline-01",
+    "system": "pretrieve",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "The retrieved excerpts cover other certificate or authentication lifetimes and do not support the gRPC recommendation of 90 days or less."
+  },
+  {
+    "id": "deadline-01",
+    "system": "static",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "The retrieved excerpts cover other certificate or authentication lifetimes and do not support the gRPC recommendation of 90 days or less."
+  },
+  {
+    "id": "deadline-04",
+    "system": "dynamic",
+    "correctness": 0.5,
+    "grounding": 0.5,
+    "completeness": 0.5,
+    "citation_support": 0.5,
+    "abstention_appropriate": null,
+    "notes": "It identifies both valid triggers and cites the right rule. The rule prohibits requiring periodic rotation. The answer instead says it forbids periodic rotation and omits Level 2."
+  },
+  {
+    "id": "deadline-04",
+    "system": "pretrieve",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "States the correct requirement and exception, with the right citation. It omits that the requirement is Level 2."
+  },
+  {
+    "id": "deadline-04",
+    "system": "static",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "Appropriate abstention. The retrieved excerpts discuss password changes and leaked passwords but omit ASVS 6.2.10."
+  },
+  {
+    "id": "definition-02",
+    "system": "dynamic",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "Appropriate abstention. The retrieved logging excerpts discuss attributes and events but do not define the interaction identifier."
+  },
+  {
+    "id": "definition-02",
+    "system": "pretrieve",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "Appropriate abstention. The retrieved logging excerpts discuss attributes and events but do not define the interaction identifier."
+  },
+  {
+    "id": "definition-02",
+    "system": "static",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "Appropriate abstention. The retrieved logging excerpts discuss attributes and events but do not define the interaction identifier."
+  },
+  {
+    "id": "definition-04",
+    "system": "dynamic",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 1,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited passage defines 0-RTT on resumed connections and supports the replay qualification."
+  },
+  {
+    "id": "definition-04",
+    "system": "pretrieve",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 1,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited passage defines 0-RTT on resumed connections and supports the replay qualification."
+  },
+  {
+    "id": "definition-04",
+    "system": "static",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 1,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited passage defines 0-RTT on resumed connections and supports the replay qualification."
+  },
+  {
+    "id": "howto-03",
+    "system": "dynamic",
+    "correctness": 0.5,
+    "grounding": 0.5,
+    "completeness": 0.5,
+    "citation_support": 0.5,
+    "abstention_appropriate": null,
+    "notes": "The cited Cheat Sheets support synchronization and handling uncontrolled clocks. They omit the ASVS UTC-or-explicit-offset rule and do not name NTP in the cited passages."
+  },
+  {
+    "id": "howto-03",
+    "system": "pretrieve",
+    "correctness": 0.5,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited Cheat Sheets support the operational suggestions. They do not supply ASVS's requirement to log UTC or include an offset."
+  },
+  {
+    "id": "howto-03",
+    "system": "static",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited ASVS table supports synchronization and UTC or a time-zone offset. The answer omits the explicit UTC preference and log-processor requirement."
+  },
+  {
+    "id": "howto-04",
+    "system": "dynamic",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The excerpts support separating the key and data stores and wrapping the data key with a separate master key. The answer omits the relative-strength guidance."
+  },
+  {
+    "id": "howto-04",
+    "system": "pretrieve",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited BYOK section supports wrapping a data key with a customer-managed key as an example. The answer omits the relative-strength guidance."
+  },
+  {
+    "id": "howto-04",
+    "system": "static",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "The cited envelope-encryption section supports separate storage of the KEK and allows the wrapped DEK to sit with the data. The answer omits the relative-strength guidance."
+  },
+  {
+    "id": "policy-02",
+    "system": "dynamic",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "Cites ASVS 4.1.2 and gives the correct rule for internal APIs. Omits the manual browser-access qualification."
+  },
+  {
+    "id": "policy-02",
+    "system": "pretrieve",
+    "correctness": 1,
+    "grounding": 1,
+    "completeness": 0.5,
+    "citation_support": 1,
+    "abstention_appropriate": null,
+    "notes": "Cites ASVS 4.1.2 and gives the correct rule for internal APIs. Omits the manual browser-access qualification."
+  },
+  {
+    "id": "policy-02",
+    "system": "static",
+    "correctness": 0.5,
+    "grounding": 0.5,
+    "completeness": 0.5,
+    "citation_support": 0.5,
+    "abstention_appropriate": null,
+    "notes": "Correctly rejects transparent API redirects, but attributes the Cheat Sheets' reject-insecure-requests recommendation to ASVS, which only prohibits transparent redirection."
+  },
+  {
+    "id": "policy-03",
+    "system": "dynamic",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "Appropriate abstention. The retrieved ASVS passages contain general handling advice and reference links but omit the token-specific guidance."
+  },
+  {
+    "id": "policy-03",
+    "system": "pretrieve",
+    "correctness": 0,
+    "grounding": null,
+    "completeness": 0,
+    "citation_support": null,
+    "abstention_appropriate": true,
+    "notes": "Appropriate abstention. The retrieved ASVS passages contain general handling advice and reference links but omit the token-specific guidance."
+  },
+  {
+    "id": "policy-03",
+    "system": "static",
+    "correctness": 0.5,
+    "grounding": 0.5,
+    "completeness": 0.5,
+    "citation_support": 0.5,
+    "abstention_appropriate": null,
+    "notes": "General advice about secret data supports caution, but neither cited passage states the Logging Cheat Sheet's access-token handling options. The answer turns qualified advice into an absolute."
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "case": "classifier-12",
+    "expected": "deadline",
+    "status": "failed",
+    "failure": "ProviderError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "classification",
+          "fallback": false,
+          "http_error_status": 504,
+          "http_attempts": [
+            {
+              "duration_ms": 11388.14,
+              "http_status": 504
+            },
+            {
+              "duration_ms": 11207.48,
+              "http_status": 504
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 24592.45,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  },
+  {
+    "case": "classifier-20",
+    "expected": "comparison",
+    "status": "failed",
+    "failure": "ProviderError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "classification",
+          "fallback": false,
+          "http_error_status": 503,
+          "http_attempts": [
+            {
+              "duration_ms": 11313.96,
+              "http_status": 504
+            },
+            {
+              "duration_ms": 4066.5,
+              "http_status": 503
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 16992.08,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  },
+  {
+    "case": "classifier-22",
+    "expected": "deadline",
+    "status": "failed",
+    "failure": "ProviderError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "classification",
+          "fallback": false,
+          "http_error_status": 504,
+          "http_attempts": [
+            {
+              "duration_ms": 11394.46,
+              "http_status": 504
+            },
+            {
+              "duration_ms": 11484.0,
+              "http_status": 504
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 24868.59,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  },
+  {
+    "case": "classifier-23",
+    "expected": "howto",
+    "status": "failed",
+    "failure": "ProviderError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "classification",
+          "fallback": false,
+          "http_error_status": 504,
+          "http_attempts": [
+            {
+              "duration_ms": 11536.77,
+              "http_status": 504
+            },
+            {
+              "duration_ms": 11534.23,
+              "http_status": 504
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 24181.08,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  },
+  {
+    "case": "classifier-24",
+    "expected": "definition",
+    "status": "failed",
+    "failure": "ProviderError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "classification",
+          "fallback": false,
+          "http_error_status": 504,
+          "http_attempts": [
+            {
+              "duration_ms": 11532.71,
+              "http_status": 504
+            },
+            {
+              "duration_ms": 11225.69,
+              "http_status": 504
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 24534.28,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  },
+  {
+    "case": "classifier-25",
+    "expected": "comparison",
+    "status": "failed",
+    "failure": "ProviderError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "classification",
+          "fallback": false,
+          "http_error_status": 504,
+          "http_attempts": [
+            {
+              "duration_ms": 11580.81,
+              "http_status": 504
+            },
+            {
+              "duration_ms": 11211.42,
+              "http_status": 504
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 24679.85,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  },
+  {
+    "case": "planner",
+    "expected": "howto",
+    "status": "failed",
+    "failure": "PlanningError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "planning",
+          "fallback": false,
+          "http_error_status": 504,
+          "http_attempts": [
+            {
+              "duration_ms": 225.58,
+              "http_status": 429
+            },
+            {
+              "duration_ms": 11291.88,
+              "http_status": 504
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 12575.06,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  },
+  {
+    "case": "generator",
+    "expected": "definition",
+    "status": "failed",
+    "failure": "GenerationError",
+    "observations": [
+      {
+        "name": "gemini",
+        "type": "generation",
+        "model": "gemini-3.5-flash",
+        "failure": "provider_error",
+        "metadata": {
+          "provider": "gemini",
+          "operation": "generation",
+          "fallback": false,
+          "http_error_status": 503,
+          "http_attempts": [
+            {
+              "duration_ms": 11319.27,
+              "http_status": 504
+            },
+            {
+              "duration_ms": 1280.08,
+              "http_status": 503
+            }
+          ],
+          "retry_count": 1,
+          "usage_available": false,
+          "latency_ms": 13738.89,
+          "status": "failure"
+        },
+        "usage": {},
+        "cost": {}
+      }
+    ]
+  }
+]

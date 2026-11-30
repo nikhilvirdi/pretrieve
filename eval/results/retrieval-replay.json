@@ -1,0 +1,1417 @@
+{
+  "kind": "retrieval_only_plan_replay",
+  "source_run": "cf46ae70-0141-447f-9974-252a8282ef6a",
+  "dataset_sha256": "a2b7319595c91bead1a3c0249485c81d3f8f03eaef1f64648faae649095dab0a",
+  "fingerprint": "8a69f5ab2988789bb1a406579552eb6788f971aca9b2181b10fdf4a3a59f0934",
+  "orders": [
+    {
+      "seed": 20261130,
+      "rows": [
+        {
+          "id": "comparison-05",
+          "classified": "comparison",
+          "creator": "comparison-05",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "comparison",
+            "created_at": "2026-11-30T15:23:44.979144Z"
+          },
+          "chunks": [
+            "e2fe549b-f9e5-57f8-a7f5-ba0e8c222515",
+            "9be34032-846e-57d8-928d-7d671690665c",
+            "25c552c8-e7fc-53c4-b9f1-51e8fee2e691",
+            "32ed4216-433e-5d31-94e2-1acca143c773",
+            "1caed6fe-7f3b-5e04-aa0c-337d5c0a1911",
+            "1f79eec0-062e-5712-b11d-e6757a11c682"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "policy-05",
+          "classified": "policy",
+          "creator": "policy-05",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:25:23.514862Z"
+          },
+          "chunks": [
+            "8460a466-8e9e-5fdb-ac99-a18a4cfae71f",
+            "955a7737-da0e-5ce9-8bb3-fcf79fd5a469",
+            "d867386c-eb7c-58f4-b258-e1620fe56080",
+            "e4a02da1-584b-5d56-a1f2-7bcbb1af7618"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "definition-04",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "d73a952b-cbe5-5d5a-80f6-c402e7ecf0e9",
+            "811d33af-de75-59f8-a952-8e82d0f3d100",
+            "a65737c9-4dc0-5025-aa62-487f8470e93b",
+            "d5e3cdda-e58f-5749-b2b6-ee58b41f27c2"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        },
+        {
+          "id": "policy-02",
+          "classified": "policy",
+          "creator": "policy-05",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:25:23.514862Z"
+          },
+          "chunks": [
+            "ed0b8eee-c19d-51ea-bbf1-044fc4554deb",
+            "95329187-e300-5850-bf78-f0fc7b2328f3",
+            "9c9ef478-a93d-5b9d-9b3b-f5731e4d1478",
+            "2ced699e-7ce0-5318-b671-5287db69faf0"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        },
+        {
+          "id": "howto-01",
+          "classified": "howto",
+          "creator": "howto-01",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:28:20.788907Z"
+          },
+          "chunks": [
+            "4942ef7e-a518-57da-9af9-3b4f53d7074b",
+            "44e52604-d23f-5eb4-8d4f-9e56c78da03b",
+            "23e02a97-a15f-56ad-9c90-3730762fdbbf",
+            "ced32537-4281-5c0c-883b-6ccf1da6f60e",
+            "ddcc167d-fa7a-5aa6-bb1c-c559cd5f8645",
+            "fbf2e7c5-756f-54ad-adbb-5e4fb02f38f2"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "howto-02",
+          "classified": "howto",
+          "creator": "howto-01",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:28:20.788907Z"
+          },
+          "chunks": [
+            "cee7abbd-8208-56be-b387-a000f7a17607",
+            "6e091ffc-ab17-5d03-8757-03c443ba000f",
+            "bf4528cb-9523-5308-9f93-0dd54eb40f59",
+            "338a7621-f636-57b4-a19f-11bb51a9284e",
+            "6c94575a-14b3-5d19-b961-c753b8f7811d",
+            "2df42dce-3c76-5d70-b777-16e31b440b5e"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-05",
+          "classified": "policy",
+          "creator": "policy-05",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:25:23.514862Z"
+          },
+          "chunks": [
+            "55a51b31-f2fa-5a7a-b059-37b9c33bfca4",
+            "ca3f6d6a-ea38-5777-b537-5a7d6c095a2c",
+            "e236871c-aa62-572b-883d-8eb146a15ce0",
+            "bbe0649a-3319-5f57-91fd-690e1a3f7613"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "policy-03",
+          "classified": "policy",
+          "creator": "policy-05",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:25:23.514862Z"
+          },
+          "chunks": [
+            "495fe325-1cbc-5060-b2f4-a57e2e89d7c7",
+            "9dbb375b-6f6b-5031-be22-c36419c43699",
+            "9e860bc3-7b74-5d4f-a448-6bb8a0a31108",
+            "972c07a3-21cb-5bc4-be10-21148c89be74"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-01",
+          "classified": "deadline",
+          "creator": "deadline-01",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "deadline",
+            "created_at": "2026-11-30T15:31:40.340368Z"
+          },
+          "chunks": [
+            "96a6973a-cb0a-5b5e-9bdc-fb034dc2a7d8",
+            "9dbb375b-6f6b-5031-be22-c36419c43699",
+            "2d108881-7587-5fea-9c1c-df5892590f89",
+            "875167df-eae3-5f93-8f77-953e973a2a58"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "comparison-03",
+          "classified": "comparison",
+          "creator": "comparison-05",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "comparison",
+            "created_at": "2026-11-30T15:23:44.979144Z"
+          },
+          "chunks": [
+            "7ee75176-999b-5aa4-8c3a-8162a2a93a76",
+            "9f1cccc0-8cb6-51ef-8a26-8c214fde52cd",
+            "ea0eb924-8b6d-5eff-8ddc-6dcc5a44efbf",
+            "8671a758-899a-573e-8ce6-33af68f36dbc",
+            "6874a901-52be-5706-9d13-006cb0b560cb",
+            "280f63c8-ce37-548b-9292-c1ba5533d240"
+          ],
+          "at_5": {
+            "recall": 0.3333333333333333,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.46927872602275644,
+            "hit": 1
+          }
+        },
+        {
+          "id": "howto-05",
+          "classified": "howto",
+          "creator": "howto-01",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:28:20.788907Z"
+          },
+          "chunks": [
+            "492e9c20-e010-5e40-925f-b8e01bfb3aae",
+            "5e77d13c-890c-59dd-99d7-d290ba048758",
+            "e281f740-a26e-5750-95c6-e505cdf2d7ea",
+            "82565396-e912-5565-a03c-6a26e0e28d8d",
+            "1fa4b505-0358-5be9-80b6-eb8fa8f9ae0e",
+            "13e04ff2-5f47-50c6-9005-53f2132bac8c"
+          ],
+          "at_5": {
+            "recall": 0.3333333333333333,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.46927872602275644,
+            "hit": 1
+          }
+        },
+        {
+          "id": "policy-01",
+          "classified": "policy",
+          "creator": "policy-05",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:25:23.514862Z"
+          },
+          "chunks": [
+            "35ebe098-11cb-5c0d-80e8-78f14831ca02",
+            "b8ad118a-6cfd-5c83-bf2e-bfb2f5fbac81",
+            "4fc704c3-b09a-5dfd-8456-ac685753d224",
+            "4878ed21-abd9-5027-90a3-1163fd0e3c80"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575,
+            "hit": 1
+          }
+        },
+        {
+          "id": "comparison-01",
+          "classified": "comparison",
+          "creator": "comparison-05",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "comparison",
+            "created_at": "2026-11-30T15:23:44.979144Z"
+          },
+          "chunks": [
+            "66734c55-9c1a-5bb2-9196-c8b7ec3a271a",
+            "f8809942-77e3-5bbe-a89d-e819ffb9e501",
+            "219609e2-f4ae-5d41-b73c-a10d241745f0",
+            "5c712616-e7af-57da-bf38-97f2bf142852",
+            "f48f4149-c106-5825-b60b-513bba0b1520",
+            "267221f5-567f-5eaf-9da4-c4877941cbbb"
+          ],
+          "at_5": {
+            "recall": 0.3333333333333333,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.46927872602275644,
+            "hit": 1
+          }
+        },
+        {
+          "id": "policy-04",
+          "classified": "policy",
+          "creator": "policy-05",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:25:23.514862Z"
+          },
+          "chunks": [
+            "1f767f71-5877-5840-bd01-ea96cec58ed2",
+            "4eaef658-0291-589c-88a9-ba95d7655cdd",
+            "c60a280e-bf67-5d51-b6f4-de8c937b185c",
+            "a85856d8-399d-5cb5-bdc2-4ebf5c46374a"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "comparison-02",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "b6bf8f91-1b9c-5840-9b56-38edf493a388",
+            "ff8ab6fa-9c66-5653-9de3-9a144732c7ed",
+            "f2c1016e-52c2-5054-86c5-2644d08d41e6",
+            "49c34ea5-bb11-56d2-a850-8e73a8147caf"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        },
+        {
+          "id": "definition-05",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "39426353-de4a-5d04-8ed6-8f116585162d",
+            "32ed4216-433e-5d31-94e2-1acca143c773",
+            "7c73ceaa-489b-52e4-9d91-45463af12909",
+            "ef6f3744-bfb6-5ac2-98df-ca14d862fc14"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "definition-02",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "f356eb5a-c732-5bec-bb84-b42f9bd473d7",
+            "a0bef48c-30ce-56df-8497-f3a7384dce31",
+            "e524aa92-5aa4-5716-b9fe-db79769250eb",
+            "89d40861-b429-55c3-9d34-a13656bb82d5"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-02",
+          "classified": "deadline",
+          "creator": "deadline-01",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "deadline",
+            "created_at": "2026-11-30T15:31:40.340368Z"
+          },
+          "chunks": [
+            "dc8617db-90cd-52bf-b2b9-9d26b963ed8b",
+            "73ed3b65-11c4-5ac2-95bc-309c1003d313",
+            "2c9f0530-a55a-5437-9058-2ed919fd4ebb",
+            "f9acbd99-d1b7-5c96-9f74-624af1a277ac"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "definition-03",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "35deb52d-7c86-5e78-8405-ef9aa15dacd3",
+            "f7c7711c-29e1-5b47-a6b2-ed51496ab100",
+            "0c2fd4d1-d246-59fa-be13-8132ab944de9",
+            "4730e93e-a584-5453-9e2e-383e1e6964f1"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "howto-04",
+          "classified": "howto",
+          "creator": "howto-01",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:28:20.788907Z"
+          },
+          "chunks": [
+            "ff8ab6fa-9c66-5653-9de3-9a144732c7ed",
+            "1eac47a1-24b1-559a-a10a-ca952b1906e7",
+            "e4b06c79-5608-5f6d-bd6b-727bd5442cdc",
+            "d5ae95b7-a0c3-52dd-9646-7da23266f5c7",
+            "9a5480e1-6fa9-5138-afcc-a95e5326e48f",
+            "8b4de19f-64eb-56a0-ba63-4239ee1bfd23"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "comparison-04",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "d73a952b-cbe5-5d5a-80f6-c402e7ecf0e9",
+            "392ad3db-f09f-5d16-8daa-9d7c8358225c",
+            "09e73095-7521-5dc0-a50f-0621de9bbf28",
+            "281b0272-8459-56ac-84f8-4254941b2ef1"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        },
+        {
+          "id": "deadline-04",
+          "classified": "deadline",
+          "creator": "deadline-01",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "deadline",
+            "created_at": "2026-11-30T15:31:40.340368Z"
+          },
+          "chunks": [
+            "57c304c1-e07e-5f00-abe6-4954d5b7ad05",
+            "73ed3b65-11c4-5ac2-95bc-309c1003d313",
+            "4fc704c3-b09a-5dfd-8456-ac685753d224",
+            "35ebe098-11cb-5c0d-80e8-78f14831ca02"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.43067655807339306,
+            "hit": 1
+          }
+        },
+        {
+          "id": "definition-01",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "c1b8a2d3-dfe4-5bff-8200-4b955ab89d1e",
+            "d8fd401e-97f4-5b0a-b494-fbf284a306e8",
+            "3faf9e70-e438-5d05-b9f8-6f15bdd530cc",
+            "cf2f3bfb-ac18-5519-9221-3628b6b71925"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-03",
+          "classified": "definition",
+          "creator": "definition-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:26:08.759784Z"
+          },
+          "chunks": [
+            "cf01e3ad-e7e0-55ba-80fd-a3c346340327",
+            "4942ef7e-a518-57da-9af9-3b4f53d7074b",
+            "1806ceff-e4e2-5b9b-88c4-404ef532583d",
+            "ae3ebc4f-b9a1-5194-9254-16dbea2415a6"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "howto-03",
+          "classified": "howto",
+          "creator": "howto-01",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:28:20.788907Z"
+          },
+          "chunks": [
+            "081cc484-df19-5bf7-bf7c-0bf492974772",
+            "aef597f9-cd2d-5951-94e1-036f5a8a3f0e",
+            "0aad047d-e20a-5619-af46-51de13d2d64d",
+            "fbb10795-6d8c-5f1b-8cd8-950bbc069040",
+            "1392206c-4c3f-5e95-a6fb-30ded2ace864",
+            "20a2362e-0777-5c69-8fbf-7ef8fed9e413"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 20261137,
+      "rows": [
+        {
+          "id": "policy-04",
+          "classified": "policy",
+          "creator": "policy-04",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:36:42.845887Z"
+          },
+          "chunks": [
+            "1f767f71-5877-5840-bd01-ea96cec58ed2",
+            "4eaef658-0291-589c-88a9-ba95d7655cdd",
+            "c60a280e-bf67-5d51-b6f4-de8c937b185c",
+            "a85856d8-399d-5cb5-bdc2-4ebf5c46374a"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "policy-01",
+          "classified": "policy",
+          "creator": "policy-04",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:36:42.845887Z"
+          },
+          "chunks": [
+            "35ebe098-11cb-5c0d-80e8-78f14831ca02",
+            "b8ad118a-6cfd-5c83-bf2e-bfb2f5fbac81",
+            "4fc704c3-b09a-5dfd-8456-ac685753d224",
+            "4878ed21-abd9-5027-90a3-1163fd0e3c80"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575,
+            "hit": 1
+          }
+        },
+        {
+          "id": "howto-04",
+          "classified": "howto",
+          "creator": "howto-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:41:57.256460Z"
+          },
+          "chunks": [
+            "ff8ab6fa-9c66-5653-9de3-9a144732c7ed",
+            "1eac47a1-24b1-559a-a10a-ca952b1906e7",
+            "e4b06c79-5608-5f6d-bd6b-727bd5442cdc",
+            "d5ae95b7-a0c3-52dd-9646-7da23266f5c7",
+            "9a5480e1-6fa9-5138-afcc-a95e5326e48f",
+            "8b4de19f-64eb-56a0-ba63-4239ee1bfd23"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "howto-03",
+          "classified": "howto",
+          "creator": "howto-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:41:57.256460Z"
+          },
+          "chunks": [
+            "081cc484-df19-5bf7-bf7c-0bf492974772",
+            "aef597f9-cd2d-5951-94e1-036f5a8a3f0e",
+            "0aad047d-e20a-5619-af46-51de13d2d64d",
+            "fbb10795-6d8c-5f1b-8cd8-950bbc069040",
+            "1392206c-4c3f-5e95-a6fb-30ded2ace864",
+            "20a2362e-0777-5c69-8fbf-7ef8fed9e413"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "howto-01",
+          "classified": "howto",
+          "creator": "howto-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:41:57.256460Z"
+          },
+          "chunks": [
+            "4942ef7e-a518-57da-9af9-3b4f53d7074b",
+            "44e52604-d23f-5eb4-8d4f-9e56c78da03b",
+            "23e02a97-a15f-56ad-9c90-3730762fdbbf",
+            "ced32537-4281-5c0c-883b-6ccf1da6f60e",
+            "ddcc167d-fa7a-5aa6-bb1c-c559cd5f8645",
+            "fbf2e7c5-756f-54ad-adbb-5e4fb02f38f2"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "definition-02",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "495fe325-1cbc-5060-b2f4-a57e2e89d7c7",
+            "f356eb5a-c732-5bec-bb84-b42f9bd473d7",
+            "9dbb375b-6f6b-5031-be22-c36419c43699",
+            "a0bef48c-30ce-56df-8497-f3a7384dce31"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-02",
+          "classified": "deadline",
+          "creator": "deadline-02",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "deadline",
+            "created_at": "2026-11-30T15:39:56.906642Z"
+          },
+          "chunks": [
+            "dc8617db-90cd-52bf-b2b9-9d26b963ed8b",
+            "73ed3b65-11c4-5ac2-95bc-309c1003d313",
+            "2c9f0530-a55a-5437-9058-2ed919fd4ebb",
+            "f9acbd99-d1b7-5c96-9f74-624af1a277ac"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-04",
+          "classified": "deadline",
+          "creator": "deadline-02",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "deadline",
+            "created_at": "2026-11-30T15:39:56.906642Z"
+          },
+          "chunks": [
+            "57c304c1-e07e-5f00-abe6-4954d5b7ad05",
+            "73ed3b65-11c4-5ac2-95bc-309c1003d313",
+            "4fc704c3-b09a-5dfd-8456-ac685753d224",
+            "35ebe098-11cb-5c0d-80e8-78f14831ca02"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 0.25,
+            "ndcg": 0.43067655807339306,
+            "hit": 1
+          }
+        },
+        {
+          "id": "definition-04",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "d73a952b-cbe5-5d5a-80f6-c402e7ecf0e9",
+            "6bd51d35-333f-5108-9a22-43cbc0cc893c",
+            "811d33af-de75-59f8-a952-8e82d0f3d100",
+            "a65737c9-4dc0-5025-aa62-487f8470e93b"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        },
+        {
+          "id": "policy-02",
+          "classified": "policy",
+          "creator": "policy-04",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:36:42.845887Z"
+          },
+          "chunks": [
+            "ed0b8eee-c19d-51ea-bbf1-044fc4554deb",
+            "95329187-e300-5850-bf78-f0fc7b2328f3",
+            "9c9ef478-a93d-5b9d-9b3b-f5731e4d1478",
+            "2ced699e-7ce0-5318-b671-5287db69faf0"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        },
+        {
+          "id": "definition-05",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "39426353-de4a-5d04-8ed6-8f116585162d",
+            "32ed4216-433e-5d31-94e2-1acca143c773",
+            "7c73ceaa-489b-52e4-9d91-45463af12909",
+            "3f65a345-87fd-561e-9558-eebd1157a1d5"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "definition-03",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "35deb52d-7c86-5e78-8405-ef9aa15dacd3",
+            "f7c7711c-29e1-5b47-a6b2-ed51496ab100",
+            "0c2fd4d1-d246-59fa-be13-8132ab944de9",
+            "4730e93e-a584-5453-9e2e-383e1e6964f1"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "comparison-03",
+          "classified": "comparison",
+          "creator": "comparison-03",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 7,
+            "search_mode": "mmr",
+            "query_type": "comparison",
+            "created_at": "2026-11-30T15:32:17.151538Z"
+          },
+          "chunks": [
+            "7ee75176-999b-5aa4-8c3a-8162a2a93a76",
+            "9f1cccc0-8cb6-51ef-8a26-8c214fde52cd",
+            "ea0eb924-8b6d-5eff-8ddc-6dcc5a44efbf",
+            "8671a758-899a-573e-8ce6-33af68f36dbc",
+            "6874a901-52be-5706-9d13-006cb0b560cb",
+            "280f63c8-ce37-548b-9292-c1ba5533d240",
+            "629479fe-f2f9-58cc-ad53-c8da1adcf312"
+          ],
+          "at_5": {
+            "recall": 0.3333333333333333,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.46927872602275644,
+            "hit": 1
+          }
+        },
+        {
+          "id": "deadline-05",
+          "classified": "policy",
+          "creator": "policy-04",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:36:42.845887Z"
+          },
+          "chunks": [
+            "55a51b31-f2fa-5a7a-b059-37b9c33bfca4",
+            "ca3f6d6a-ea38-5777-b537-5a7d6c095a2c",
+            "e236871c-aa62-572b-883d-8eb146a15ce0",
+            "bbe0649a-3319-5f57-91fd-690e1a3f7613"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-01",
+          "classified": "deadline",
+          "creator": "deadline-02",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "deadline",
+            "created_at": "2026-11-30T15:39:56.906642Z"
+          },
+          "chunks": [
+            "96a6973a-cb0a-5b5e-9bdc-fb034dc2a7d8",
+            "9dbb375b-6f6b-5031-be22-c36419c43699",
+            "2d108881-7587-5fea-9c1c-df5892590f89",
+            "875167df-eae3-5f93-8f77-953e973a2a58"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "comparison-05",
+          "classified": "comparison",
+          "creator": "comparison-03",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 7,
+            "search_mode": "mmr",
+            "query_type": "comparison",
+            "created_at": "2026-11-30T15:32:17.151538Z"
+          },
+          "chunks": [
+            "e2fe549b-f9e5-57f8-a7f5-ba0e8c222515",
+            "9be34032-846e-57d8-928d-7d671690665c",
+            "25c552c8-e7fc-53c4-b9f1-51e8fee2e691",
+            "32ed4216-433e-5d31-94e2-1acca143c773",
+            "1caed6fe-7f3b-5e04-aa0c-337d5c0a1911",
+            "1f79eec0-062e-5712-b11d-e6757a11c682",
+            "6bef9767-d245-5997-88b8-f0822af8161d"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "howto-05",
+          "classified": "howto",
+          "creator": "howto-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:41:57.256460Z"
+          },
+          "chunks": [
+            "492e9c20-e010-5e40-925f-b8e01bfb3aae",
+            "5e77d13c-890c-59dd-99d7-d290ba048758",
+            "e281f740-a26e-5750-95c6-e505cdf2d7ea",
+            "82565396-e912-5565-a03c-6a26e0e28d8d",
+            "1fa4b505-0358-5be9-80b6-eb8fa8f9ae0e",
+            "13e04ff2-5f47-50c6-9005-53f2132bac8c"
+          ],
+          "at_5": {
+            "recall": 0.3333333333333333,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.46927872602275644,
+            "hit": 1
+          }
+        },
+        {
+          "id": "howto-02",
+          "classified": "howto",
+          "creator": "howto-04",
+          "plan": {
+            "doc_subset": [
+              "cheatsheets"
+            ],
+            "top_k": 6,
+            "search_mode": "mmr",
+            "query_type": "howto",
+            "created_at": "2026-11-30T15:41:57.256460Z"
+          },
+          "chunks": [
+            "cee7abbd-8208-56be-b387-a000f7a17607",
+            "6e091ffc-ab17-5d03-8757-03c443ba000f",
+            "bf4528cb-9523-5308-9f93-0dd54eb40f59",
+            "338a7621-f636-57b4-a19f-11bb51a9284e",
+            "6c94575a-14b3-5d19-b961-c753b8f7811d",
+            "2df42dce-3c76-5d70-b777-16e31b440b5e"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "comparison-01",
+          "classified": "comparison",
+          "creator": "comparison-03",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 7,
+            "search_mode": "mmr",
+            "query_type": "comparison",
+            "created_at": "2026-11-30T15:32:17.151538Z"
+          },
+          "chunks": [
+            "66734c55-9c1a-5bb2-9196-c8b7ec3a271a",
+            "f8809942-77e3-5bbe-a89d-e819ffb9e501",
+            "219609e2-f4ae-5d41-b73c-a10d241745f0",
+            "5c712616-e7af-57da-bf38-97f2bf142852",
+            "f48f4149-c106-5825-b60b-513bba0b1520",
+            "267221f5-567f-5eaf-9da4-c4877941cbbb",
+            "58a145ba-4e52-5667-ae01-7a1967d528f3"
+          ],
+          "at_5": {
+            "recall": 0.3333333333333333,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.46927872602275644,
+            "hit": 1
+          }
+        },
+        {
+          "id": "policy-03",
+          "classified": "policy",
+          "creator": "policy-04",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:36:42.845887Z"
+          },
+          "chunks": [
+            "495fe325-1cbc-5060-b2f4-a57e2e89d7c7",
+            "9dbb375b-6f6b-5031-be22-c36419c43699",
+            "9e860bc3-7b74-5d4f-a448-6bb8a0a31108",
+            "972c07a3-21cb-5bc4-be10-21148c89be74"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "deadline-03",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "cf01e3ad-e7e0-55ba-80fd-a3c346340327",
+            "4942ef7e-a518-57da-9af9-3b4f53d7074b",
+            "1806ceff-e4e2-5b9b-88c4-404ef532583d",
+            "ae3ebc4f-b9a1-5194-9254-16dbea2415a6"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "definition-01",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "c1b8a2d3-dfe4-5bff-8200-4b955ab89d1e",
+            "955a7737-da0e-5ce9-8bb3-fcf79fd5a469",
+            "d8fd401e-97f4-5b0a-b494-fbf284a306e8",
+            "3faf9e70-e438-5d05-b9f8-6f15bdd530cc"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "policy-05",
+          "classified": "policy",
+          "creator": "policy-04",
+          "plan": {
+            "doc_subset": [
+              "asvs"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "policy",
+            "created_at": "2026-11-30T15:36:42.845887Z"
+          },
+          "chunks": [
+            "8460a466-8e9e-5fdb-ac99-a18a4cfae71f",
+            "955a7737-da0e-5ce9-8bb3-fcf79fd5a469",
+            "d867386c-eb7c-58f4-b258-e1620fe56080",
+            "e4a02da1-584b-5d56-a1f2-7bcbb1af7618"
+          ],
+          "at_5": {
+            "recall": 0.0,
+            "precision": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit": 0
+          }
+        },
+        {
+          "id": "comparison-02",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "b6bf8f91-1b9c-5840-9b56-38edf493a388",
+            "ff8ab6fa-9c66-5653-9de3-9a144732c7ed",
+            "f2c1016e-52c2-5054-86c5-2644d08d41e6",
+            "49c34ea5-bb11-56d2-a850-8e73a8147caf"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.2,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        },
+        {
+          "id": "comparison-04",
+          "classified": "definition",
+          "creator": "definition-02",
+          "plan": {
+            "doc_subset": [
+              "asvs",
+              "cheatsheets"
+            ],
+            "top_k": 4,
+            "search_mode": "similarity",
+            "query_type": "definition",
+            "created_at": "2026-11-30T15:39:11.717921Z"
+          },
+          "chunks": [
+            "d73a952b-cbe5-5d5a-80f6-c402e7ecf0e9",
+            "392ad3db-f09f-5d16-8daa-9d7c8358225c",
+            "09e73095-7521-5dc0-a50f-0621de9bbf28",
+            "281b0272-8459-56ac-84f8-4254941b2ef1"
+          ],
+          "at_5": {
+            "recall": 1.0,
+            "precision": 0.4,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit": 1
+          }
+        }
+      ]
+    }
+  ]
+}

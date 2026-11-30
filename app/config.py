@@ -20,3 +20,4 @@ class Settings(BaseSettings):
     langfuse_public_key: SecretStr | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: HttpUrl = HttpUrl("https://cloud.langfuse.com")
+    langfuse_tracing_enabled: bool = True

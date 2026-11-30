@@ -5,6 +5,7 @@ from app.cache.plan_cache import get_or_create_plan
 from app.classifier.classifier import classify
 from app.llm.generator import generate_answer
 from app.models.query import QueryRequest, QueryResponse
+from app.observability.tracing import observe, record_query
 from app.retriever.retriever import execute_plan
 
 LOGGER = logging.getLogger(__name__)
@@ -15,17 +16,32 @@ def run_query(question: str) -> QueryResponse:
     started = perf_counter()
     stage = "classification"
     try:
-        query_type = classify(query)
+        with observe("classification"):
+            query_type = classify(query)
+        record_query(query_type=query_type.value)
         classified_at = perf_counter()
         stage = "plan_cache"
-        plan, hit = get_or_create_plan(query_type, query)
+        with observe("plan_cache") as cache:
+            plan, hit = get_or_create_plan(query_type, query)
+            cache.metadata["cache_hit"] = hit
+        record_query(
+            cache_hit=hit,
+            doc_subset=plan.doc_subset,
+            top_k=plan.top_k,
+            search_mode=plan.search_mode.value,
+        )
         planned_at = perf_counter()
         stage = "retrieval"
-        documents = execute_plan(plan, query)
+        with observe("retrieval", as_type="retriever") as retrieval:
+            documents = execute_plan(plan, query)
+            retrieval.metadata["retrieved_chunks"] = len(documents)
+        record_query(retrieved_chunks=len(documents))
         retrieved_at = perf_counter()
         stage = "generation"
-        answer, sources = generate_answer(query, documents)
+        with observe("generation"):
+            answer, sources = generate_answer(query, documents)
     except Exception as error:
+        record_query(failed_stage=stage, failure_category=type(error).__name__)
         LOGGER.warning(
             "query_failed",
             extra={

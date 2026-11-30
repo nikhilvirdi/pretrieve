@@ -11,7 +11,7 @@ from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, ValidationInfo, model_validator
 
 from app.config import Settings
-from app.llm.llm_router import RoutedOutput, build_structured_router
+from app.llm.llm_router import Provider, RoutedOutput, build_structured_router
 from app.models.query import SourceReference
 
 LOGGER = logging.getLogger(__name__)
@@ -72,14 +72,20 @@ class AnswerDraft(BaseModel):
 
 
 @cache
-def _generation_chain() -> Runnable[dict[str, str], RoutedOutput[AnswerDraft]]:
+def _generation_chain(
+    provider: Provider | None = None,
+) -> Runnable[dict[str, str], RoutedOutput[AnswerDraft]]:
     return PROMPT | build_structured_router(
-        Settings(), AnswerDraft, operation="generation", max_output_tokens=768
+        Settings(),
+        AnswerDraft,
+        operation="generation",
+        max_output_tokens=768,
+        provider=provider,
     )
 
 
 def generate_answer(
-    query: str, documents: list[Document]
+    query: str, documents: list[Document], *, provider: Provider | None = None
 ) -> tuple[str, list[SourceReference]]:
     if not documents:
         LOGGER.info("generation_skipped", extra={"reason": "no_documents"})
@@ -113,7 +119,8 @@ def generate_answer(
             "citation_ids": [source.citation_id for source in sources]
         }
         with tracing_context(enabled=False):
-            result = _generation_chain().invoke(
+            chain = _generation_chain(provider) if provider else _generation_chain()
+            result = chain.invoke(
                 {"context": context}, config={"configurable": validation_context}
             )
         draft = AnswerDraft.model_validate(result.value, context=validation_context)

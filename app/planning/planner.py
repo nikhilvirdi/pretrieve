@@ -10,6 +10,7 @@ from langsmith import tracing_context
 from app.config import Settings
 from app.llm.llm_router import (
     ClassificationError,
+    Provider,
     RoutedOutput,
     build_structured_router,
 )
@@ -52,7 +53,9 @@ class PlanningError(RuntimeError):
 
 
 @cache
-def _planner_chain() -> Runnable[dict[str, str], RoutedOutput[PlanDecision]]:
+def _planner_chain(
+    provider: Provider | None = None,
+) -> Runnable[dict[str, str], RoutedOutput[PlanDecision]]:
     settings = Settings()
     return PROMPT | build_structured_router(
         settings,
@@ -60,10 +63,13 @@ def _planner_chain() -> Runnable[dict[str, str], RoutedOutput[PlanDecision]]:
         operation="planning",
         accept=lambda decision: decision.search_mode is not SearchMode.HYBRID,
         groq_only=settings.planner_groq_only,
+        provider=provider,
     )
 
 
-def decide_plan(query_type: QueryType, query: str) -> Plan:
+def decide_plan(
+    query_type: QueryType, query: str, *, provider: Provider | None = None
+) -> Plan:
     if not isinstance(query_type, QueryType):
         raise ValueError("Expected a valid QueryType.")
     query = query.strip()
@@ -74,9 +80,8 @@ def decide_plan(query_type: QueryType, query: str) -> Plan:
     failure = "The retrieval planner could not complete."
     try:
         with tracing_context(enabled=False):
-            decision = _planner_chain().invoke(
-                {"query_type": query_type.value, "query": query}
-            )
+            chain = _planner_chain(provider) if provider else _planner_chain()
+            decision = chain.invoke({"query_type": query_type.value, "query": query})
         if decision.value.search_mode is SearchMode.HYBRID:
             raise PlanningError("Hybrid retrieval is unavailable.")
         plan = Plan(
