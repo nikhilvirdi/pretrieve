@@ -8,6 +8,8 @@ RUN --mount=from=ghcr.io/astral-sh/uv:0.13.9,source=/uv,target=/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
+RUN install -d -o 10001 -g 10001 /srv/pretrieve/.cache/pretrieve/huggingface
+
 COPY app/ ./app/
 
 USER 10001:10001

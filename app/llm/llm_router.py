@@ -63,7 +63,9 @@ def _provider_runnable[Output: BaseModel](
         try:
             result = structured.invoke(prompt, config=config)
             if isinstance(result, schema):
-                result = schema.model_validate(result)
+                result = schema.model_validate(
+                    result, context=config.get("configurable")
+                )
                 if accept is None or accept(result):
                     return RoutedOutput(result, provider)
             reason = "invalid_output"
@@ -96,17 +98,20 @@ def build_structured_router[Output: BaseModel](
     settings: Settings,
     schema: type[Output],
     *,
-    operation: Literal["classification", "planning"],
+    operation: Literal["classification", "planning", "generation"],
     accept: Callable[[Output], bool] | None = None,
     groq_only: bool = False,
+    max_output_tokens: int = 256,
 ) -> Runnable[PromptValue, RoutedOutput[Output]]:
     if not groq_only and (
         settings.gemini_api_key is None
         or not settings.gemini_api_key.get_secret_value().strip()
     ):
-        feature = (
-            "query classifier" if operation == "classification" else "retrieval planner"
-        )
+        feature = {
+            "classification": "query classifier",
+            "planning": "retrieval planner",
+            "generation": "answer generator",
+        }[operation]
         raise ClassificationError(f"Set GEMINI_API_KEY to use the {feature}.")
 
     groq_enabled = (
@@ -130,7 +135,7 @@ def build_structured_router[Output: BaseModel](
                 api_key=settings.groq_api_key,
                 temperature=0.0,
                 reasoning_effort="low",
-                max_tokens=256,
+                max_tokens=max_output_tokens,
                 timeout=REQUEST_TIMEOUT,
                 max_retries=1,
             ).with_structured_output(schema, method="json_schema", strict=True)
@@ -146,7 +151,7 @@ def build_structured_router[Output: BaseModel](
             vertexai=False,
             temperature=0.0,
             thinking_level="minimal",
-            max_output_tokens=256,
+            max_output_tokens=max_output_tokens,
             timeout=REQUEST_TIMEOUT,
             max_retries=2,
         ).with_structured_output(schema, method="json_schema")
