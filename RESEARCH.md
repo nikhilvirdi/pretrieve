@@ -476,3 +476,181 @@ The last two keep ranker and depth fixed. They isolate the loss of access to the
 The matching ranks show no sign that Redis serialization itself changed retrieval. The failure came from reusing another definition question's choice of source. Cache staleness after changing corpus, model, or prompts remains a separate question because the current plan records have no version or expiry.
 
 [Cold and warm rows](eval/results/groq-controlled.json) · [Cache value format](app/cache/plan_cache.py)
+
+### 2026-12-01 Isolating the Windows Qdrant delay
+
+The saved Windows benchmark averaged 2,076.71 ms for similarity across 75 searches and 4,159.94 ms for MMR across 25. The earlier container smoke test recorded 14.95–31.49 ms for five warmed similarity searches and 44.03–67.61 ms for four warmed MMR searches. The original runs differed in workload and runtime. A transport experiment used four of the benchmark questions, one stored Qdrant 1.20.2 collection, the same precomputed query vectors, scopes and depths, and both rankers. It ran six repetitions per question with a warmed CPU embedder and rotated and reversed condition order. It timed the real embedding before submitting the frozen vector. There were 624 timing trials and 256 additional frozen-vector trials. All 880 returned the same ordered chunk IDs within each question and ranker. The snapshot of all 5,195 point IDs, payloads, vectors, and collection settings matched across environments and before and after timing.
+
+Each cell gives mean / median / p95 / sample standard deviation in milliseconds over 24 trials. The reuse column counts HTTP requests across both rankers.
+
+| Endpoint and pooling | Similarity | MMR | Reused |
+| --- | ---: | ---: | ---: |
+| Windows `localhost`, client default | 2,072.40 / 2,070.98 / 2,097.05 / 15.55 | 4,158.54 / 4,156.97 / 4,191.29 / 23.56 | 0/72 |
+| Windows `localhost`, explicit pool | 538.69 / 29.10 / 2,076.48 / 904.28 | 1,078.13 / 1,060.24 / 2,131.01 / 1,053.81 | 54/72 |
+| Windows `127.0.0.1`, client default | 39.09 / 33.24 / 52.36 / 25.08 | 59.32 / 59.02 / 77.71 / 10.46 | 0/72 |
+| Windows `127.0.0.1`, explicit pool | 33.23 / 28.52 / 45.98 / 21.07 | 49.93 / 45.58 / 62.91 / 14.45 | 72/72 |
+| Docker `qdrant`, client default | 16.60 / 14.94 / 29.13 / 5.79 | 27.45 / 25.73 / 37.12 / 5.19 | 72/72 |
+| Docker `qdrant`, explicit pool | 16.31 / 14.52 / 25.99 / 5.79 | 30.31 / 26.12 / 49.06 / 9.23 | 72/72 |
+
+Socket instrumentation saw `localhost` return `::1` before `127.0.0.1`. Resolution took 0.67 ms at the median. Each of the 72 new connections in the default `localhost` condition spent a median 2,035.48 ms on the refused IPv6 attempt (Windows error 10061) and 0.61 ms connecting to IPv4. The IPv4-only Compose port publisher and the loopback keepalive override in `qdrant-client` 1.20.0 explain why the same sequence happened on every request. Similarity used one HTTP request. LangChain MMR used two, starting with a metadata GET. Its median TCP setup was 4,083.53 ms per retrieval. The running server logged a five-second keepalive. Socket probes at 0.1 and 2.5 seconds reused the connection. At 5.5 and 8.5 seconds the peer had already closed it, on Windows and in Docker. Even a client pool configured to retain idle sockets for 240 seconds paid for new connections after that closure. The reason Windows took about two seconds to report refusal remains unknown. The historical benchmark lacks socket traces.
+
+With pooled IPv4, the original MMR path had median 19.63 ms for the question embedding, 15.51 ms for the dummy embedding, and 8.32 ms in HTTP, including 1.81 ms reported by Qdrant. JSON parsing and document mapping took 0.45 and 0.07 ms. In Docker the same medians were 9.29, 9.17, 5.24, 1.78, 0.32, and 0.05 ms respectively. The remaining HTTP time after TCP setup and reported server time had medians of 6.45 ms on Windows and 3.44 ms in Docker. That remainder includes transfer, HTTP work, and scheduling. The metadata GET itself took 2.95 and 1.64 ms at the median.
+
+| Adapter comparison | Windows pooled IPv4 | Docker default |
+| --- | ---: | ---: |
+| Direct similarity | 33.18 / 26.70 / 75.58 / 17.54 | 16.92 / 15.51 / 25.76 / 4.11 |
+| LangChain MMR by vector, skip repeated validation | 34.98 / 31.01 / 58.65 / 11.57 | 16.98 / 16.67 / 21.64 / 2.95 |
+| Same MMR path with metadata GET | 34.57 / 31.33 / 45.22 / 14.73 | 19.90 / 18.27 / 33.80 / 6.26 |
+| Same MMR path with dummy embedding | 51.83 / 46.38 / 71.08 / 22.09 | 27.82 / 24.37 / 38.08 / 7.79 |
+| Direct native MMR, live embedding and payload only | 30.73 / 28.50 / 41.79 / 6.50 | 16.05 / 15.87 / 19.10 / 2.12 |
+| Direct native MMR, frozen vector, return vectors | 6.91 / 6.66 / 8.48 / 0.92 | 5.28 / 4.69 / 9.15 / 2.04 |
+| Direct native MMR, frozen vector, omit vectors | 6.37 / 6.28 / 7.36 / 0.73 | 4.37 / 4.26 / 5.98 / 0.87 |
+
+The last two rows used 64 trials per environment and selector. Omitting vectors reduced the median compressed response from about 13,750 to 2,697 bytes, and saved 0.55 ms on Windows and 0.91 ms in Docker at the paired mean. The live-embedding rows are noisier. Their differences include variation in embedding time. Similarity showed no consistent benefit from bypassing LangChain. The earlier smoke test used a different workload, so its container timing difference remains unisolated.
+
+[Historical benchmark](eval/results/groq-controlled.json) · [Pinned Qdrant client loopback settings](https://github.com/qdrant/qdrant-client/blob/v1.20.0/qdrant_client/qdrant_remote.py#L123) · [Qdrant REST settings](https://github.com/qdrant/qdrant/blob/v1.20.2/src/actix/mod.rs#L174)
+
+### 2026-12-02 Exact source-to-chunk integrity audit
+
+Read the two pinned OWASP checkouts and all 5,195 stored payloads. For each chunk, locate the exact text in the source file named in its metadata after UTF-8 BOM removal and newline normalization. Keep all matching source spans when the same text recurs. Compare source-unit intervals against those spans. A unit is intact when one chunk covers its whole trimmed interval. A partial copy overlaps that interval without covering it. A unit is fragmented when no one chunk covers it. Check the union of spans for missing non-whitespace content. This audit compares text and metadata. It does not judge whether retrieval finds all the pieces needed to answer a question.
+
+The ASVS chapter scan took the full lines with a bold three-part requirement ID and a terminal level of 1, 2, or 3. It kept the entire description, including any punctuation, qualifiers, and additional level conditions inside the cell. All **345 rows** were intact, for 362 stored copies. Their source levels were 70 at L1, 183 at L2, and 92 at L3. Each complete copy retained matching section title and heading metadata. The 155 descriptions flagged by a broad condition-word search were also complete. This check establishes that row-level wording survived. It does not make the condition-word count a manual count of normative requirements.
+
+| ASVS check | Result |
+| --- | ---: |
+| Exactly one complete stored copy | 328 rows |
+| Exactly two complete stored copies | 17 rows |
+| Partial copies of the source row | 0 rows |
+| Fragmented requirement rows | 0 rows |
+| Row and its own table header plus separator in one chunk | 220 of 345 |
+| Header and all rows of its table in one chunk | 37 of 80 |
+| Tables spanning chunks, each with one stored header copy | 43 of 80 |
+| Complete pre-table section text and row in one chunk | 50 of 345 |
+| Row and all cue-matched pre-table lines in one chunk | 17 of 151 rows with cue-matched lines |
+
+The 17 duplicated bold IDs were `1.3.11`, `3.3.3`, `3.4.7`, `3.5.7`, `3.7.3`, `6.2.11`, `6.4.4`, `6.6.3`, `6.8.3`, `10.4.3`, `10.4.8`, `11.1.3`, `12.1.4`, `13.4.5`, `15.3.6`, `16.2.4`, and `17.2.4`. Each pair held the full text and level. Counting bare numbers raised the same-file result to 18 and the corpus-wide result to 24 because plain references can look like requirement IDs. For example, `6.1.2` also appears in a NIST link in its own ASVS chapter. That occurrence does not contain a second ASVS row.
+
+The header result leaves 125 complete rows without their own header in any copy. Every ASVS requirement table had one real header and separator in the stored content. For example, `5.2.3` retains its level and description at file-handling line 23, while the header at line 19 is in another chunk. `5.2.2` retains its separate L1 and L2-and-up applicability in the row text. Section and chapter context can be elsewhere. Both complete copies of `17.2.4` preserve the L2 media-server rule. Neither includes the V17.2 introduction limiting these controls to self-hosted media servers and excluding browser-only peer-to-peer media. By contrast, the chunk with `17.1.1` also contains the V17.1 introduction. The cue-matched context count checks lines before each table that include words such as `if`, `unless`, `when`, `only`, or `apply` and is a screen for context loss. Section and chapter scope still have to be inspected in the source.
+
+Additional exact checks located the V3 machine-to-machine exclusion in a different chunk from `3.4.2` and the chapter-wide WebRTC CPaaS exclusion in a different chunk from `17.1.1`. The local TURN-server scope and `17.1.1` do share a chunk. The V10.6 ID Token flow caveat also shares a chunk with `10.6.1`. These cases distinguish missing context from missing source text. Every checked scope line is present somewhere in the stored chapter.
+
+The Cheat Sheet pass used three source units. Plain-prose blocks were contiguous lines outside headings, markup blocks, lists, and code fences. Fenced examples included both delimiters and all text between them. Numbered runs were at least two consecutive same-indent item-start lines, allowing blank lines, with numbering equal to 1 or the previous item plus one. The numbered check stops at other text, so its denominator excludes procedures whose step structure requires a full Markdown parse.
+
+| Cheat Sheet unit | Units | Intact in one chunk | Split across chunks | Units missing non-whitespace text |
+| --- | ---: | ---: | ---: | ---: |
+| Plain paragraphs | 5,772 | 5,746 | 26 | 0 |
+| Fenced code blocks | 782 | 732 | 50 | 0 |
+| Numbered item runs | 116 | 100 | 16 | 0 |
+
+The Authorization Cheat Sheet paragraph at line 93 crosses two chunks. The Authorization Testing Automation Cheat Sheet XML example at lines 49–121 crosses five. No one chunk contains both fences and the full XML. The Key Management Cheat Sheet sequence at lines 153–162 crosses two chunks, with line 157 in both. In each case the union covers the full non-whitespace source span. A retrieved fragment alone can still omit the qualifying sentence, surrounding code, or earlier step. HTML, indentation-only code, nested procedures, and other semantic units fall outside these counts. No chunking or indexing settings changed.
+
+[Ingestion and metadata](app/ingestion/ingest.py) · [ASVS file handling](https://github.com/OWASP/ASVS/blob/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/5.0/en/0x14-V5-File-Handling.md#L19) · [ASVS WebRTC](https://github.com/OWASP/ASVS/blob/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/5.0/en/0x26-V17-WebRTC.md#L32) · [Pinned Cheat Sheets](https://github.com/OWASP/CheatSheetSeries/tree/f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89/cheatsheets)
+
+### 2026-12-02 Changing the host transport and MMR path
+
+The Windows default, example configuration, and local override now use `http://127.0.0.1:6333`. The Compose service still uses `http://qdrant:6333`. Explicit endpoint overrides keep their meaning. The retriever sets a ceiling of ten open connections and ten retained connections for loopback clients. Container and remote destinations keep the client's default pool behaviour.
+
+On the first eligible search, the retriever checks that the configured collection exposes the unnamed 384-dimensional cosine vector. Successful initialization is cached for the process. If initialization fails, the client closes and the next request can retry. The embedding token limit is checked before that collection request. An overlong question therefore still gets the existing 422 path if the backend is unavailable. The code does not create a collection or change its configuration.
+
+The similarity path still uses the LangChain adapter. The MMR path now calls `query_points` once using `NearestQuery` and `Mmr`, requesting payloads with `with_vectors=False`. The original source filter, plan depth, candidate limit of 20, and native diversity of 0.5 are unchanged. It keeps the order Qdrant returns and uses the same point-to-document mapping, including the stored metadata and the adapter's identity fields. Per-request collection validation, the dummy embedding, and vector downloads are gone. A later collection schema change would require resource reinitialization to recheck it. No such change was part of this experiment.
+
+Before any source edits, the previous executor captured results for all 25 benchmark questions with both rankers, all three source sets, and depths 3, 5, and 8. The 450 comparisons used the same frozen MiniLM embeddings and collection in each execution. The transport was IPv4 for rank capture so failed IPv6 connections could not dominate the test. The comparison checked each ordered chunk ID list and hashed the full ordered documents, including text and metadata.
+
+For timing, four questions covered ASVS at depth 4, Cheat Sheets at depth 6, and both sources at depths 7 and 5. Two isolated module instances ran the previous and new source against the same server, embedding runtime, filters, depths, and frozen vectors. The embedder ran live on each timed call and the frozen vector went to Qdrant so platform-specific floating-point differences could not affect ranks. Six repetitions per question gave 24 observations per ranker and implementation. The harness rotated and reversed question order and alternated ranker and implementation order. Timings exclude embedder load and first collection validation. The Windows baseline used `localhost` and the new path used pooled IPv4. Docker used the internal service name on both runs. Docker measurements executed the patched source in a separate diagnostic process in the existing container.
+
+Both Windows and Docker matched the pre-change ordered IDs in all 450 cases. The ordered document digest was `a94cd5bb8e25af3857d41c0da24cf868ee8f2eadcc510f62b1d4ca4e8dad80de` on all three captures. The timing runs also matched ordered IDs within every pair.
+
+Times below are mean / median / p95 / sample standard deviation in milliseconds. Each cell has 24 observations.
+
+| Execution | Before | After |
+| --- | ---: | ---: |
+| Windows similarity | 2,073.33 / 2,069.32 / 2,114.80 / 23.87 | 23.53 / 22.41 / 34.27 / 5.43 |
+| Windows MMR | 4,137.74 / 4,137.71 / 4,151.78 / 21.69 | 26.01 / 21.21 / 57.07 / 12.24 |
+| Docker similarity | 13.98 / 13.78 / 16.21 / 1.26 | 14.27 / 14.02 / 16.71 / 1.41 |
+| Docker MMR | 25.98 / 24.62 / 35.51 / 4.33 | 17.44 / 14.86 / 39.60 / 8.69 |
+
+Windows removed the seconds-long delays in both rankers. With transport held constant in Docker, MMR saved 8.54 ms at the paired mean. The Docker MMR p95 rose. The two slowest patched trials were 43.25 and 46.83 ms, with 39.50 and 42.54 ms spent in question embedding and 2.64 and 3.17 ms in HTTP. The experiment does not establish why those embedding calls ran long. Similarity moved by 0.29 ms at the Docker mean.
+
+The pre-change Windows client opened a connection for every HTTP request (24 similarity queries and 48 MMR calls). The patched client reused 23 of 24 similarity connections and 12 of 24 MMR connections in the alternating schedule. On the Docker service path, both implementations reused all timed connections. The MMR path went from two requests to one on both platforms. Its median compressed query response fell from approximately 13.75 kB to 2.70 kB. After a warmed request, both patched clients reused the socket at 0.1 seconds and opened a new connection at 5.5 seconds in both repeats. Windows IPv4 reconnects took 0.58 and 1.66 ms of TCP setup. Docker reconnects took 1.04 and 3.53 ms.
+
+The suite passed 159 tests. Ruff lint and formatting checks passed. Fingerprints of all 5,195 Qdrant point IDs, payloads, vectors, collection configuration, and payload schema matched before and after. Redis had the same five plan keys, serialized values, and expiration state. All queries used the local embedding model with offline weights. The preserved benchmark output and historical research entries were held fixed.
+
+The separate verification archive contains both sets of raw transport timings, the rank files, the state fingerprints, the exact source comparisons, and the diagnostic scripts. Its SHA-256 is `1eb65bee79e643219df81f474d10c673f4ef8e33f289b3e8f7236f1dd02df723`. The corpus audit script needs the pinned checkouts and read access to the live collection. It writes its report to a caller-supplied directory.
+
+[Host default](app/config.py) · [Retriever](app/retriever/retriever.py) · [Configuration tests](tests/test_config.py) · [Retriever regression tests](tests/test_retriever.py)
+
+### 2026-12-02 Rebuilding and verifying the API image
+
+Compose rebuilt and recreated the API only. The running image ID was `sha256:35be06c5f26a2826c4122906ba82aff45830b6ef0a11728a627f8a0f65309499`. The Qdrant and Redis container IDs stayed the same. The API's local health endpoint returned HTTP 200, and the installed retriever matched the workspace source hash `e3a71bdbb01c67a70bf6c7768898d166da88c48ff234d2d8906bcebd938c871b`.
+
+A process inside the new API container ran the installed retriever with live MiniLM embeddings across all 450 saved question, source, ranker, and depth combinations. The ordered IDs, document content, and metadata matched the pre-change baseline. With one similarity warmup included, Qdrant received one collection validation, 226 similarity searches, and 225 native MMR searches. Each search requested payloads without vectors. The health check used the serving HTTP process. Retrieval checks used the installed code directly and made no provider calls.
+
+| Installed retriever | Trials | Mean (ms) | Median (ms) | p95 (ms) | SD (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Similarity | 225 | 34.54 | 33.01 | 48.14 | 6.69 |
+| MMR | 225 | 35.88 | 33.40 | 52.00 | 8.18 |
+
+The verification process spent 36.81 seconds loading the model and completing its first retrieval. The warm timings above exclude it. The deployed check covers a larger rank matrix with live embeddings and no paired control. The earlier paired measurements remain the comparison for the optimization.
+
+The transport traces, rank reference, read-only scripts, and source span results now live under `diagnostics/qdrant/`. The archived traces retain numeric timings and use labels for transient connection ports and the container bridge IP. The corpus archive retains anchors and chunk IDs without copied excerpts. The state comparison still matches the 5,195-point collection and the five Redis plans.
+
+[Deployment receipt](diagnostics/qdrant/deployment.json) · [Diagnostic records and reproduction](diagnostics/qdrant/notes.md)
+
+### 2026-12-02 Scoring source-anchored evidence
+
+The historical benchmark scores named chunks. Changes in chunk boundaries can change those IDs even when the indexed source evidence is the same. The new evaluator stores gold evidence separately from the mapping for a particular collection. A unit identifies the corpus, exact Git revision, POSIX document path, source interval, and SHA-256. Clauses have stable names and their own anchored intervals and hashes. ASVS labels include the requirement number and level and are checked against the pinned table row. Offsets are zero-based Unicode code points in the UTF-8-decoded Git blob, after removing a BOM and normalizing line endings to LF. End offsets are exclusive. Hashes cover the UTF-8 encoding of the exact normalized slices.
+
+The mapping file identifies the stored chunk span and explicitly assigns fragments of it to named clauses. The verifier checks both spans against the same pinned source, and scoring checks the returned chunk's metadata and hash against its mapping. Coverage can accumulate across adjacent or overlapping fragments in several retrieved chunks. A gap in a clause leaves it incomplete. There is no automatic evidence credit from overlap or similar wording. The annotator defines what a clause means and which conditions belong with it.
+
+Each question declares required, supporting, and optional groups. A group can have alternative sets of valid clauses. Completing any one full alternative credits the group once. Mandatory applicability clauses must be complete in that same alternative. An aspect lists the groups needed to cover it. Intent, topic, and other query attributes are recorded independently of the explicit retrieval configuration. Queries are assigned to one train, dev, or test split. The schema rejects a family or normalized wording that crosses splits. Paraphrase isolation still depends on the supplied family IDs.
+
+| Metric | Definition at cutoff `K` |
+| --- | --- |
+| Evidence Recall | Fraction of required groups completed. Alternatives and duplicate chunks cannot earn another hit for the same group. |
+| Precision | Returned positions with explicitly mapped relevant fragments divided by `K`, even if the search delivers fewer chunks. This includes partial evidence. |
+| NDCG | Discounted first-completion gains. Required, supporting, and optional groups have grades 3, 2, and 1. A rank completing several groups takes its highest new grade. The ideal uses the highest distinct group grades. |
+| MRR | Inverse of the first rank at which any relevant group completes. |
+| Aspect Coverage | Fraction of aspects for which all listed groups complete. |
+| Conditional Completeness | Fraction of applicable required groups whose conditions are satisfied, among those with a content-complete alternative and at least one declared conditional alternative. |
+| Evidence Redundancy | Fraction of relevant returned positions that add no new mapped span toward an unfinished group. |
+| Context Tokens | MiniLM content tokens summed per returned chunk. Repeated text still consumes tokens. |
+| Judgment Coverage | Relevant or judged-irrelevant positions divided by returned positions. Empty rankings and other undefined denominators are reported as null. |
+
+A chunk can be judged irrelevant by explicit chunk judgment, or when explicitly irrelevant clause mappings cover the entire chunk. Missing mappings and mixed negative and unjudged text remain unjudged. Every returned position keeps its original rank. The report shows the three judgment counts beside the metrics.
+
+The CLI runs one selected split with a fixed source set, search mode, depth, cutoffs, seed, and repeat count. It warms the retriever outside timing and records ordered chunk IDs, clause and group completion, per-query latency, and aggregate results. The report includes checksums for all three input files and the evaluator and retriever code, corpus and model pins, package versions, and a collection fingerprint covering configuration, IDs, vectors, and payloads. The runner checks that fingerprint before and after retrieval. Classification, planning, answer generation, and report-time provider calls are outside this evaluation.
+
+```bash
+python -m eval.run_evidence fingerprint
+python -m eval.run_evidence run --dataset labels.json --mappings chunks.json --config run.json --output scores.json
+```
+
+The first command prints the collection fingerprint for `collection_sha256` in `run.json`. The remaining configuration fields are `split`, `plan` (with `doc_subset`, `search_mode`, and `top_k`), `cutoffs`, `seed`, and `repeats`. The run requires a locally cached embedder and the pinned Git blobs. It writes to a new output path. The synthetic tests show the complete shapes of the labels and chunk mappings.
+
+A one-question CLI smoke test used a synthetic redirect query and an exact mapping of ASVS 4.1.2 plus its applicability clause. All three repetitions ranked the mapped evidence first. At K=8 the search returned five chunks, one judged relevant and four unjudged. Recall and conditional completeness were 1.0, precision was 0.125, judgment coverage was 0.20, and the context held 607 MiniLM content tokens. Retrieval averaged 33.56 ms, with median 32.43 ms, p95 35.79 ms, and SD 2.25 ms. This checks the runner. Retrieval comparisons on a human-judged pilot remain open.
+
+The complete test suite passed 183 tests. The 24 new synthetic cases cover duplicate and alternative evidence, gaps and cross-chunk composition, applicability, multi-aspect coverage, negative and unjudged results, source integrity, split leakage, variable depths, and empty rankings. Ruff lint and formatting passed.
+
+[Schema](eval/evidence_schema.py) · [Source and chunk verification](eval/evidence_mapping.py) · [Metrics](eval/evidence_metrics.py) · [Runner](eval/run_evidence.py) · [Synthetic tests](tests/test_evidence_evaluation.py)
+
+### 2026-12-02 Validating the ten-question evidence pilot
+
+The supplied v2.1 ZIP contained 42 evidence-unit annotations, 58 candidate judgments, five top-five fixtures, and selected rank witnesses. The embedded YAML and exported YAML parsed to the same data. The export lacked full ranked lists and candidate pools. The preserved report described its labels as model judgments. This review retains that provenance and marks the pilot provisionally validated.
+
+The verification read the pinned Git blobs and mapped reviewed whole clauses to their exact positions in the stored chunks. Forty-one of the 42 supplied unit spans matched the recorded hash prefix and line range. The P08 supporting span pointed at sanitization and failed its hash, offset, and token checks. The revised V1.2 context passage is at line 22. Reused IDs were split by anchor and claim, including in P01, P02, P03, P08, P09, and P10. For P09, E2 now contains the two Appendix C occurrences with identical parameter rules. The Cheat Sheet's five choices and Argon2i exclusions remain in E3. Its t=4 and t=5 options do not satisfy the Appendix C t≥3 memory floor.
+
+The review tightened scope and exceptions in the reference answers. P04 ties code-reuse rejection and revocation to an otherwise valid second request after a code issued an access token. P06 treats the L1 file scope as an allowance, keeps the L2+ requirement, includes the omitted bad-regex bullet, and reclassifies a standalone pointer as irrelevant. P10 separates preconditions for audience restrictions and dynamic audience validation. Its REST passages supply corroboration without substituting for the full ASVS allowlisting control.
+
+Local reconstruction ran cosine, native MMR, BM25, and source-restricted cosine at depth ten with three seeded passes. It saved all ordered IDs, scores, MiniLM token counts, settings, and latencies. Exact source anchors provided additional candidates. The primary pool union had 18–25 candidates per question. The full inventory contains 283 query–candidate pairs and 264 distinct chunks, with 50 relevant, 10 explicitly irrelevant, and 223 unjudged pairs. The 58 supplied chunk token counts matched. All exported dense and MMR rank witnesses matched. BM25 matched 21 of 32, and the report did not specify the analyzer or tie-breaking rule.
+
+| Method | Evidence recall@5 | Aspect coverage@5 | Judgment coverage@5 | Mean tokens@5 | Mean retrieval (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Similarity | .7950 | .7333 | .6600 | 864.9 | 12.79 |
+| Native MMR | .5200 | .4667 | .3200 | 859.7 | 13.47 |
+| BM25 | .7100 | .6667 | .5400 | 845.5 | 23.50 |
+
+The dense runs reproduce the report's recall, aspect coverage, and token load. BM25 produced a different order. Precision, MRR, NDCG, conditional completeness, and redundancy also have different definitions in the supplied report and the canonical evaluator. The canonical conditional score was 1.0 on 7 similarity, 6 MMR, and 9 BM25 queries with applicable denominators. Missing content still lowers recall and aspect coverage. The five fixtures matched independently calculated canonical expectations. Their reported linear NDCGs also match their stated gain vectors. The two sets of scores and the wrong-branch P02 flag are preserved separately.
+
+The standard runner requested five results and matched the saved ranking prefixes in 19 of 20 runs. The exception was P09 similarity, where two identical Appendix C chunks shared a cosine score of `0.52990067` and swapped ranks two and three. Three repeated requests at each combination of depth and source filter confirmed that depth changed their order. The swap left all scores unchanged. The complete suite passed 188 tests, and Ruff lint and formatting passed. Qdrant fingerprints for all 5,195 points and the collection configuration matched the baseline, as did the Redis fingerprint for all five cached plans.
+
+[Pilot report and per-query scores](eval/pilot_v2_1/report.md) · [Reviewed answers](eval/pilot_v2_1/review.yaml) · [Rankings and timing](eval/pilot_v2_1/pools.json) · [All metric and fixture witnesses](eval/pilot_v2_1/results.json) · [Live runner verification](eval/pilot_v2_1/live-verification.json) · [Annotation guidelines](eval/annotation-guidelines.md)

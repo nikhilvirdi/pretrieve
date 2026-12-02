@@ -1,0 +1,107 @@
+annotation_status: model-annotated, provisionally validated
+answers:
+  P01: >
+    ASVS 6.6.1 is a Level 2 requirement. Phone or SMS OTP delivery over the
+    PSTN is offered only after validating the number, offering stronger methods
+    such as TOTP, and informing users of the security risks. Phone and SMS
+    cannot be available as options at Level 3. The V6.6 introduction separately
+    discusses NIST's restricted classification and recommends care around
+    number porting, SIM changes, and device swaps.
+  P02: >
+    ASVS 3.5.1 (Level 1) covers sensitive endpoints that do not rely on CORS
+    preflight to block disallowed cross-origin requests. Validate that the
+    requests originate from the application itself. The row gives using and
+    validating anti-forgery tokens or requiring extra non-CORS-safelisted
+    request headers as ways to do so. The relies-on-preflight branch in 3.5.2
+    addresses a different condition.
+  P03: >
+    Encrypt the seeds, preferably with an HSM-held or KMS-managed key. Decrypt
+    only during verification and never return the seed to the client after
+    enrollment. Allow the current step and at most one previous step for
+    network delay. Record detected drift per token without widening the
+    window for everyone. Reject already used codes even inside the window.
+    The sheet gives an example of rejecting the last accepted step and earlier
+    ones and updating the per-token record atomically. This prevents replay
+    after use, while a real-time phishing proxy can relay a code before use.
+  P04: >
+    ASVS 10.4.3 (Level 1) limits authorization codes to up to 10 minutes for
+    L1 and L2 applications and up to 1 minute for L3. Under 10.4.2 (Level 1),
+    a code returned in the authorization response is usable once for a token
+    request. When a second otherwise valid request presents a code already
+    used to issue an access token, reject the request and revoke issued tokens
+    related to the code.
+  P05: >
+    For read-only store disclosure, the cookie carries the public lookup ID
+    and secret verifier. The server stores the ID and the full SHA-256 hash of
+    the verifier. Look up the session, hash the supplied verifier consistently,
+    and compare in constant time. The ID alone is insufficient. A fast hash
+    suffices for a random verifier. Generate the secret independently using a
+    CSPRNG with at least 128 bits of entropy, preferably 160 or more. Keep
+    the raw verifier out of the store and backups. This addresses read-only
+    disclosure but leaves stolen cookies, record modification, and application
+    compromise out of scope.
+  P06: >
+    ASVS 5.2.2 (Level 1) checks expected extensions and content-type
+    correspondence, including files in archives. Magic bytes, image
+    rewriting, and specialized libraries are examples of content checks.
+    L1 can focus on files used for specific business or security decisions.
+    L2 and above require checks on every accepted file. Decode before
+    validating extensions. Account for double extensions, null bytes, case
+    changes, interpreter-mapped extensions, NTFS alternate streams, and
+    untested or unreviewed regexes. User-supplied Content-Type can be spoofed,
+    and a signature-only check is easily bypassed.
+  P07: >
+    The ASVS glossary calls Security Architecture an abstraction of the
+    application's design. It identifies where and how security controls are
+    used and where both user and application data are located and how
+    sensitive they are.
+  P08: >
+    Escaping represents characters with parser-specific sequences so they are
+    interpreted literally in context. Its purpose is to keep data from being
+    interpreted as code or commands. Use parameterized queries for SQL values
+    instead of building SQL from escaped strings.
+  P09: >
+    ASVS 11.4.2 (Level 2) requires an approved computationally intensive KDF
+    tuned against brute-force attacks at an acceptable performance cost.
+    Appendix C lists Argon2id memory floors of 47104 KiB at t=1, 19456 KiB at
+    t=2, and 12288 KiB at t>=3, all at p=1. The Password Storage Cheat Sheet
+    lists five choices with t=1 through t=5 and memory of 47104, 19456, 12288,
+    9216, and 7168 KiB respectively, all at p=1. The t=1 and t=2 configurations
+    must not be used with Argon2i. The Cheat Sheet recommends benchmarking
+    parameters on the target system. The lower t=4 and t=5 Cheat Sheet
+    settings do not meet the Appendix C memory floor.
+  P10: >
+    Digital signatures use an issuer private key and a public verification
+    key, which can be distributed at a public HTTPS URI and reused across
+    audiences without audiences holding a signing secret. Classical
+    signatures may need replacement by more expensive post-quantum schemes.
+    MACs use the same secret for signing and verification. Use separate
+    secrets per issuer-audience pair and never publish them. ASVS 9.2.4
+    (Level 2) requires a unique audience restriction if the issuer reuses the
+    same private key across audiences. Validate dynamically provisioned
+    audience identifiers to prevent impersonation. ASVS 9.1.2 (Level 1)
+    requires a context-specific algorithm allowlist excluding None. Prefer a
+    single algorithm family, or add key-confusion controls if both are needed.
+
+negative_review:
+  P01:
+    8a54c07f: SMS usability and costs. No ASVS 6.6.1 conditions.
+  P02:
+    f89ff467: ASVS 3.5.2 addresses the opposite preflight branch and 3.5.3 the separate HTTP method rule.
+  P03:
+    1cc9a6e0: ASVS entropy, physical authenticator, and trusted time source requirements omit the requested Cheat Sheet controls.
+  P04:
+    "470178dd": Refresh-token lifetime and storage, rather than authorization-code lifetime and reuse.
+    c1338583: OIDC ID Token validation, not authorization-code lifetime or used-code response.
+  P06:
+    5f24b965: A pointer to the Input Validation Cheat Sheet alone.
+  P07:
+    7c73ceaa: Introductory terminology material without the named glossary definition.
+    138ef9ed: Microservices use-case framing without the named glossary definition.
+  P08:
+    b779cec0: Definition of encoding. Does not supply escaping or parameterization.
+  P09:
+    "8671a758": Links to password guidance and a heading. No KDF rule or Argon2 parameters.
+
+wrong_branch:
+  P02: {f89ff467: [P02-C1]}

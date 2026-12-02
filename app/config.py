@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     groq_model: str | None = None
     planner_groq_only: bool = False
-    qdrant_url: HttpUrl = HttpUrl("http://localhost:6333")
+    qdrant_url: HttpUrl = HttpUrl("http://127.0.0.1:6333")
     redis_url: RedisDsn = RedisDsn("redis://localhost:6379")
     langfuse_public_key: SecretStr | None = None
     langfuse_secret_key: SecretStr | None = None

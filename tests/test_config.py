@@ -9,7 +9,7 @@ from app.config import Settings
 def test_local_defaults() -> None:
     settings = Settings()
 
-    assert str(settings.qdrant_url) == "http://localhost:6333/"
+    assert str(settings.qdrant_url) == "http://127.0.0.1:6333/"
     assert str(settings.redis_url) == "redis://localhost:6379/0"
     assert str(settings.langfuse_host) == "https://cloud.langfuse.com/"
     assert settings.gemini_api_key is None

@@ -1,0 +1,16 @@
+{"host":"localhost","repeat":0,"nominal_idle_seconds":0.1,"idle_at_peek_ms":109.61279999901308,"peer_eof":false,"same_port":true,"probe_ms":5.969300000288058,"prime_ms":2062.1921999991173}
+{"host":"127.0.0.1","repeat":0,"nominal_idle_seconds":0.1,"idle_at_peek_ms":100.38200000417419,"peer_eof":false,"same_port":true,"probe_ms":11.20200000150362,"prime_ms":9.291000002122018}
+{"host":"localhost","repeat":0,"nominal_idle_seconds":5.5,"idle_at_peek_ms":5507.592100002512,"peer_eof":true,"same_port":false,"probe_ms":2046.4105999999447,"prime_ms":5.054799999925308}
+{"host":"127.0.0.1","repeat":0,"nominal_idle_seconds":5.5,"idle_at_peek_ms":5500.460399998701,"peer_eof":true,"same_port":false,"probe_ms":10.259599999699276,"prime_ms":7.240099999762606}
+{"host":"localhost","repeat":0,"nominal_idle_seconds":2.5,"idle_at_peek_ms":2505.232799994701,"peer_eof":false,"same_port":true,"probe_ms":7.7415999985532835,"prime_ms":6.905899994308129}
+{"host":"127.0.0.1","repeat":0,"nominal_idle_seconds":2.5,"idle_at_peek_ms":2500.32839999767,"peer_eof":false,"same_port":true,"probe_ms":6.367699999827892,"prime_ms":4.958700003044214}
+{"host":"localhost","repeat":0,"nominal_idle_seconds":8.5,"idle_at_peek_ms":8504.470400002901,"peer_eof":true,"same_port":false,"probe_ms":2038.447200000519,"prime_ms":5.538400000659749}
+{"host":"127.0.0.1","repeat":0,"nominal_idle_seconds":8.5,"idle_at_peek_ms":8500.554699996428,"peer_eof":true,"same_port":false,"probe_ms":5.955300002824515,"prime_ms":4.104799998458475}
+{"host":"127.0.0.1","repeat":1,"nominal_idle_seconds":8.5,"idle_at_peek_ms":8500.293000004604,"peer_eof":true,"same_port":false,"probe_ms":9.079199997358955,"prime_ms":6.767499995476101}
+{"host":"localhost","repeat":1,"nominal_idle_seconds":8.5,"idle_at_peek_ms":8506.975000003877,"peer_eof":true,"same_port":false,"probe_ms":2063.3011999962036,"prime_ms":3.386699994734954}
+{"host":"127.0.0.1","repeat":1,"nominal_idle_seconds":2.5,"idle_at_peek_ms":2500.140999996802,"peer_eof":false,"same_port":true,"probe_ms":4.179099996690638,"prime_ms":8.965799999714363}
+{"host":"localhost","repeat":1,"nominal_idle_seconds":2.5,"idle_at_peek_ms":2509.0562000041245,"peer_eof":false,"same_port":true,"probe_ms":3.1530999985989183,"prime_ms":9.59339999826625}
+{"host":"127.0.0.1","repeat":1,"nominal_idle_seconds":5.5,"idle_at_peek_ms":5500.43469999946,"peer_eof":true,"same_port":false,"probe_ms":13.254700003017206,"prime_ms":4.928199996356852}
+{"host":"localhost","repeat":1,"nominal_idle_seconds":5.5,"idle_at_peek_ms":5505.296000003,"peer_eof":true,"same_port":false,"probe_ms":2046.219600000768,"prime_ms":3.4603000021888874}
+{"host":"127.0.0.1","repeat":1,"nominal_idle_seconds":0.1,"idle_at_peek_ms":130.63980000151787,"peer_eof":false,"same_port":true,"probe_ms":5.966099997749552,"prime_ms":8.911500000976957}
+{"host":"localhost","repeat":1,"nominal_idle_seconds":0.1,"idle_at_peek_ms":138.214099999459,"peer_eof":false,"same_port":true,"probe_ms":3.060499999264721,"prime_ms":6.913599994732067}

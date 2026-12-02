@@ -1,0 +1,4712 @@
+{
+  "annotation_status": "model-annotated, provisionally validated",
+  "benchmark": {
+    "asvs_sim": {
+      "aggregate": {
+        "aspect_coverage": {
+          "mean": 0.48333333333333334,
+          "n": 10
+        },
+        "conditional_completeness": {
+          "mean": 1.0,
+          "n": 4
+        },
+        "context_tokens": {
+          "mean": 893.2,
+          "n": 10
+        },
+        "evidence_recall": {
+          "mean": 0.49166666666666664,
+          "n": 10
+        },
+        "evidence_redundancy": {
+          "mean": 0.041666666666666664,
+          "n": 8
+        },
+        "judgment_coverage": {
+          "mean": 0.34,
+          "n": 10
+        },
+        "mrr": {
+          "mean": 0.7,
+          "n": 10
+        },
+        "ndcg": {
+          "mean": 0.453478370878691,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.28,
+          "n": 10
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 13.21617333451286,
+        "median_ms": 12.203150006826036,
+        "p95_ms": 16.480315005173907,
+        "sd_ms": 4.852141685075163
+      },
+      "per_query": {
+        "P01": {
+          "complete_clauses": [
+            "P01-eu1.c0",
+            "P01-eu1.c1",
+            "P01-eu1.c2",
+            "P01-eu1.c3",
+            "P01-eu1.c4",
+            "P01-sup1.c1",
+            "P01-sup1.c2"
+          ],
+          "completed": [
+            "P01-E1",
+            "P01-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 11.358233343344182,
+            "median_ms": 11.661500000627711,
+            "p95_ms": 12.086390014155768,
+            "sd_ms": 0.9634868970765698
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 819,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.6347131535625925,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "756b5561-e2a8-5251-9931-6cf0225db84b",
+            "c1936fda-5356-54df-b12d-9e20cb1cf394",
+            "ce9c3b39-e050-5ce0-91da-8835d5bf16d3",
+            "ee7127c9-14d1-5708-bdbc-9d54566d9500",
+            "ef1239f6-2d3a-5ad0-b2b6-4142fb94df71"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P02": {
+          "complete_clauses": [
+            "P02-eu1.c1",
+            "P02-eu1.c2",
+            "P02-eu1.c3",
+            "P02-sup1.c1"
+          ],
+          "completed": [
+            "P02-E1",
+            "P02-E_sup1"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 10.884033341426402,
+            "median_ms": 10.4779000103008,
+            "p95_ms": 12.129760015523061,
+            "sd_ms": 1.275646767071443
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 920,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.8178747578506881,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "74eb7e2d-4dc7-534c-b707-5c2786d7ee3d",
+            "f89ff467-578b-5b16-b71c-66f7ade0e89c",
+            "d867386c-eb7c-58f4-b258-e1620fe56080",
+            "711751c5-8462-5296-a57e-f894598851a4",
+            "911eb99a-0928-5d4b-b6a3-d2a5284f17b8"
+          ],
+          "ranks": [
+            "relevant",
+            "irrelevant",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": [
+            "P02-C1"
+          ]
+        },
+        "P03": {
+          "complete_clauses": [],
+          "completed": [],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 0,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 14.290666653929899,
+            "median_ms": 14.19960000202991,
+            "p95_ms": 14.791889980551787,
+            "sd_ms": 0.5274297105092907
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 1162,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": null,
+            "judgment_coverage": 0.2,
+            "mrr": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0
+          },
+          "ranked_ids": [
+            "bdb2db16-470d-5748-be30-1ed8375d3103",
+            "1cc9a6e0-3579-5913-8550-43ba18713892",
+            "58a145ba-4e52-5667-ae01-7a1967d528f3",
+            "da077a1e-10a0-5bd3-b86e-ddc2c19a2929",
+            "e28eb632-25c2-5802-8a62-80516e8db59d"
+          ],
+          "ranks": [
+            "unjudged",
+            "irrelevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P04": {
+          "complete_clauses": [
+            "P04-eu1.c1",
+            "P04-eu1.c2",
+            "P04-eu2.c0",
+            "P04-eu2.c1",
+            "P04-eu2.c2"
+          ],
+          "completed": [
+            "P04-E1",
+            "P04-E2"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 21.485633342914905,
+            "median_ms": 14.94350002030842,
+            "p95_ms": 34.213400015141815,
+            "sd_ms": 12.907695239202614
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 1085,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "e28eb632-25c2-5802-8a62-80516e8db59d",
+            "53e17b0c-ecda-5b05-90b8-49c1a907541a",
+            "d280fdb6-e6b7-582b-ac2e-1128f2ad200d",
+            "c9012e83-430d-5d24-b004-ebe4a6e75a0b",
+            "470178dd-6635-5837-8eaa-c6f148917830"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "irrelevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P05": {
+          "complete_clauses": [
+            "P05-sup1.c1"
+          ],
+          "completed": [
+            "P05-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 13.681033335160464,
+            "median_ms": 14.23969998722896,
+            "p95_ms": 15.214130020467564,
+            "sd_ms": 1.9806993383281817
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 756,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.11677729765906579,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "2e933ef6-d501-5824-a693-c89f336218df",
+            "ea49db04-d72d-5825-909f-6af0534a7dd8",
+            "48eef137-4441-57fd-94ce-42ee9982199c",
+            "063269dd-91bf-57ff-b09a-4c729ef832e4",
+            "999a58aa-145e-5467-a4b4-e6bd9e2314bc"
+          ],
+          "ranks": [
+            "unjudged",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P06": {
+          "complete_clauses": [
+            "P06-eu1.c1",
+            "P06-eu1.c2",
+            "P06-eu1.c3",
+            "P06-eu1.c4"
+          ],
+          "completed": [
+            "P06-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 13.944666667763764,
+            "median_ms": 12.239200004842132,
+            "p95_ms": 16.908849991159514,
+            "sd_ms": 3.016610754361267
+          },
+          "metrics": {
+            "aspect_coverage": 0.3333333333333333,
+            "conditional_completeness": 1.0,
+            "context_tokens": 664,
+            "evidence_recall": 0.25,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.3903800499921017,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "0a85425b-1bdd-5570-a656-3ff5630b93d4",
+            "617f2dbd-eb3e-578e-9271-fc9dc6ac8ac7",
+            "df9f58ef-9c60-57bc-914a-144191180896",
+            "d9bc734d-350c-5162-b939-b8af76987253",
+            "3abf337b-f32c-5367-b4ee-d25057ec5cb2"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P07": {
+          "complete_clauses": [
+            "P07-eu1.c1",
+            "P07-eu1.c2",
+            "P07-sup1.c1"
+          ],
+          "completed": [
+            "P07-E1",
+            "P07-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 9.074166659653807,
+            "median_ms": 8.779099996900186,
+            "p95_ms": 9.96439998561982,
+            "sd_ms": 0.910973984231776
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": null,
+            "context_tokens": 679,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.8339912323981488,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "962e0a71-2d6e-5450-bcce-4580b46bc334",
+            "3bb7ac30-088d-553a-8196-fd423650ff15",
+            "9be34032-846e-57d8-928d-7d671690665c",
+            "d526a487-8bcd-56d4-b085-c0d4c0d886cd",
+            "ce9c3b39-e050-5ce0-91da-8835d5bf16d3"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P08": {
+          "complete_clauses": [
+            "P08-sup2.c1"
+          ],
+          "completed": [
+            "P08-asvs-context"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 10.927033329304928,
+            "median_ms": 10.625199996866286,
+            "p95_ms": 11.889249982777983,
+            "sd_ms": 0.986993189280487
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 693,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 0.5,
+            "ndcg": 0.1821252421493118,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "7129e78c-7e7f-53b2-86f4-21439f9f64df",
+            "c731b62e-29c4-5728-b508-4edb5216a9da",
+            "a087e821-a377-562b-8431-9df534831e1d",
+            "170730c6-e3ce-568f-b658-8d0ef149830e",
+            "86ac8ac1-85b1-5e17-84ec-56ba306b8776"
+          ],
+          "ranks": [
+            "unjudged",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P09": {
+          "complete_clauses": [
+            "P09-eu1.c1",
+            "P09-eu2a.c1",
+            "P09-eu2a.c2",
+            "P09-eu2a.c3",
+            "P09-eu2b.c1",
+            "P09-eu2b.c2",
+            "P09-eu2b.c3"
+          ],
+          "completed": [
+            "P09-E1",
+            "P09-E2"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 3,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 13.433299997511009,
+            "median_ms": 13.573899981565773,
+            "p95_ms": 14.557330004754476,
+            "sd_ms": 1.3092743148223815
+          },
+          "metrics": {
+            "aspect_coverage": 0.5,
+            "conditional_completeness": null,
+            "context_tokens": 1173,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_redundancy": 0.3333333333333333,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.5589219751750013,
+            "precision": 0.6
+          },
+          "ranked_ids": [
+            "afec55d8-5c81-54cc-af44-3dbd9a8d8747",
+            "cd091350-b6a9-5397-aa30-3a2b3e21923a",
+            "875167df-eae3-5f93-8f77-953e973a2a58",
+            "96a6973a-cb0a-5b5e-9bdc-fb034dc2a7d8",
+            "b2334fda-1a6e-5e25-ab4f-0d048105ff11"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P10": {
+          "complete_clauses": [],
+          "completed": [],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 0,
+            "unjudged": 5
+          },
+          "latency_ms": {
+            "mean_ms": 13.082966674119234,
+            "median_ms": 12.99509999807924,
+            "p95_ms": 14.65479001053609,
+            "sd_ms": 1.7139899952504358
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 981,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": null,
+            "judgment_coverage": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0
+          },
+          "ranked_ids": [
+            "548c97b0-852a-5bc8-abf1-083540f0f4a2",
+            "eb0e0ff0-5326-55a3-b522-1de0aec33498",
+            "8460a466-8e9e-5fdb-ac99-a18a4cfae71f",
+            "85a14d56-505c-523e-8c07-7c18f0ba33d3",
+            "4287d705-ec11-5b6c-9227-3d8949f56a50"
+          ],
+          "ranks": [
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        }
+      }
+    },
+    "bm25": {
+      "aggregate": {
+        "aspect_coverage": {
+          "mean": 0.6666666666666666,
+          "n": 10
+        },
+        "conditional_completeness": {
+          "mean": 1.0,
+          "n": 9
+        },
+        "context_tokens": {
+          "mean": 845.5,
+          "n": 10
+        },
+        "evidence_recall": {
+          "mean": 0.71,
+          "n": 10
+        },
+        "evidence_redundancy": {
+          "mean": 0.1574074074074074,
+          "n": 9
+        },
+        "judgment_coverage": {
+          "mean": 0.54,
+          "n": 10
+        },
+        "mrr": {
+          "mean": 0.9,
+          "n": 10
+        },
+        "ndcg": {
+          "mean": 0.6257377004049495,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.5,
+          "n": 10
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 23.49635666566125,
+        "median_ms": 24.230750001152046,
+        "p95_ms": 30.071315001987386,
+        "sd_ms": 5.1793888576601805
+      },
+      "per_query": {
+        "P01": {
+          "complete_clauses": [
+            "P01-eu1.c0",
+            "P01-eu1.c1",
+            "P01-eu1.c2",
+            "P01-eu1.c3",
+            "P01-eu1.c4",
+            "P01-sup2.c1",
+            "P01-sup3.c1"
+          ],
+          "completed": [
+            "P01-E1",
+            "P01-carrier-mitigations",
+            "P01-restricted-context"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 3,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 19.517266666904714,
+            "median_ms": 18.720699998084456,
+            "p95_ms": 21.09868000552524,
+            "sd_ms": 1.6033436563904797
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 830,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.8894266414041431,
+            "precision": 0.6
+          },
+          "ranked_ids": [
+            "c1936fda-5356-54df-b12d-9e20cb1cf394",
+            "70314746-9cc0-520d-b71f-cb00335ce2a2",
+            "c2e5ba1b-394d-5ff7-a181-42e8e5ff139f",
+            "01173e81-c95e-57b7-92b1-f665d94c2384",
+            "d8ca21f4-eff0-597e-b774-48d85d84f399"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P02": {
+          "complete_clauses": [
+            "P02-eu1.c1",
+            "P02-eu1.c2",
+            "P02-eu1.c3",
+            "P02-sup2.c1"
+          ],
+          "completed": [
+            "P02-E1",
+            "P02-E_sup2"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 20.53810000264396,
+            "median_ms": 19.21470000525005,
+            "p95_ms": 23.023050007759593,
+            "sd_ms": 2.521875027616801
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 872,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.8178747578506881,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "74eb7e2d-4dc7-534c-b707-5c2786d7ee3d",
+            "f89ff467-578b-5b16-b71c-66f7ade0e89c",
+            "61b4ffd2-d12e-55bd-a03b-d0217fcd61fe",
+            "4b7f448b-4e8b-5cf8-ad3c-48755765dd1d",
+            "e1c6e05c-6318-589d-8d5e-6f8d4b1b452e"
+          ],
+          "ranks": [
+            "relevant",
+            "irrelevant",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": [
+            "P02-C1"
+          ]
+        },
+        "P03": {
+          "complete_clauses": [
+            "P03-eu1.c1",
+            "P03-eu1.c2",
+            "P03-eu2.c1",
+            "P03-eu2.c2"
+          ],
+          "completed": [
+            "P03-E1",
+            "P03-E2"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 26.842533339125414,
+            "median_ms": 26.736200001323596,
+            "p95_ms": 27.864440000848845,
+            "sd_ms": 1.0979685233306409
+          },
+          "metrics": {
+            "aspect_coverage": 0.6666666666666666,
+            "conditional_completeness": 1.0,
+            "context_tokens": 778,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.40301463303053875,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "f0e54948-5d67-5efe-9cc7-b42b63ea826e",
+            "4902165f-d561-5f80-8869-55adc7147ffd",
+            "c75da597-4d4e-5731-9d69-6a6237485eda",
+            "0b097cf2-0009-598d-9271-17064e7bea82",
+            "cb998fff-97c7-5c33-b1a7-2b867576841a"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P04": {
+          "complete_clauses": [
+            "P04-eu1.c1",
+            "P04-eu1.c2",
+            "P04-eu2.c0",
+            "P04-eu2.c1",
+            "P04-eu2.c2"
+          ],
+          "completed": [
+            "P04-E1",
+            "P04-E2"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 24.90416665871938,
+            "median_ms": 26.056099974084646,
+            "p95_ms": 26.292709994595498,
+            "sd_ms": 2.226768374958165
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 987,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.5,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.6131471927654584,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "53e17b0c-ecda-5b05-90b8-49c1a907541a",
+            "e28eb632-25c2-5802-8a62-80516e8db59d",
+            "acd9a0f4-9793-5471-bc76-9d18c630978c",
+            "49c395d2-9b16-593d-a4cd-2a9843e9a48a",
+            "d280fdb6-e6b7-582b-ac2e-1128f2ad200d"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P05": {
+          "complete_clauses": [
+            "P05-eu1.c1",
+            "P05-eu1.c2",
+            "P05-eu3.c1",
+            "P05-eu3.c2",
+            "P05-eu3.c3",
+            "P05-sup1.c1"
+          ],
+          "completed": [
+            "P05-E1",
+            "P05-E3",
+            "P05-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 3,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 28.876033320557326,
+            "median_ms": 29.68999999575317,
+            "p95_ms": 32.68753997981548,
+            "sd_ms": 4.605813030183416
+          },
+          "metrics": {
+            "aspect_coverage": 0.6666666666666666,
+            "conditional_completeness": 1.0,
+            "context_tokens": 963,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.7759531881349467,
+            "precision": 0.6
+          },
+          "ranked_ids": [
+            "6d67557f-63e7-503c-8240-6224e953dca4",
+            "70249b5a-d474-51ca-a5ea-fb780af5c82e",
+            "0b9f44a8-a36f-5698-81d5-1f96de9857b3",
+            "b67b3770-ab3d-5d96-a4d9-a0059d8912d6",
+            "ea49db04-d72d-5825-909f-6af0534a7dd8"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P06": {
+          "complete_clauses": [
+            "P06-alt-decoding.c1",
+            "P06-eu1.c1",
+            "P06-eu1.c2",
+            "P06-eu1.c3",
+            "P06-eu1.c4",
+            "P06-eu3a.c1",
+            "P06-eu3a.c2",
+            "P06-spoof-summary.c1"
+          ],
+          "completed": [
+            "P06-E1",
+            "P06-E3"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 4,
+            "unjudged": 1
+          },
+          "latency_ms": {
+            "mean_ms": 26.26056667456093,
+            "median_ms": 24.444300011964515,
+            "p95_ms": 29.78940000757575,
+            "sd_ms": 3.5787947147252877
+          },
+          "metrics": {
+            "aspect_coverage": 0.3333333333333333,
+            "conditional_completeness": 1.0,
+            "context_tokens": 862,
+            "evidence_recall": 0.5,
+            "evidence_redundancy": 0.25,
+            "judgment_coverage": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.5855700749881525,
+            "precision": 0.8
+          },
+          "ranked_ids": [
+            "0a85425b-1bdd-5570-a656-3ff5630b93d4",
+            "c56c14cc-69f3-5ebd-bfac-7232af669892",
+            "f28f6720-c9f3-56fe-9cfe-d745b5440be3",
+            "cddbe063-019d-5b43-b94b-9d15b70bfcfc",
+            "d9de58aa-df60-5227-afa5-ee0ac38fcfe3"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "relevant",
+            "unjudged",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P07": {
+          "complete_clauses": [],
+          "completed": [],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 0,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 12.473966664401814,
+            "median_ms": 11.448700010078028,
+            "p95_ms": 14.419149997411296,
+            "sd_ms": 1.9736102857463318
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 537,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": null,
+            "judgment_coverage": 0.2,
+            "mrr": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0
+          },
+          "ranked_ids": [
+            "138ef9ed-1108-5699-b157-e52bc541eb12",
+            "458bc515-94a3-5214-925f-e2be2b43959f",
+            "12d3f77b-3447-52d0-ad2b-cf02e8487e3b",
+            "34f88ef4-052a-59f6-816d-b314076fddd4",
+            "68bb88ce-be4e-52ea-a4b1-490241bddf78"
+          ],
+          "ranks": [
+            "irrelevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P08": {
+          "complete_clauses": [
+            "P08-alt-sql-manual.c3",
+            "P08-alt-sql.c3",
+            "P08-eu1.c1",
+            "P08-eu1.c2",
+            "P08-eu1.c3"
+          ],
+          "completed": [
+            "P08-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 3,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 22.600099997362122,
+            "median_ms": 21.623700013151392,
+            "p95_ms": 24.36384000175167,
+            "sd_ms": 1.7920428933735042
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 612,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.6666666666666666,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.6735439182299785,
+            "precision": 0.6
+          },
+          "ranked_ids": [
+            "c86288c1-94b6-548e-9304-f548dd0ee7f4",
+            "7129e78c-7e7f-53b2-86f4-21439f9f64df",
+            "a087e821-a377-562b-8431-9df534831e1d",
+            "427cf99b-0e99-5ce0-b136-9bb27656e65d",
+            "1956c7f3-2dfc-598c-86af-720d2ddb29d6"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "relevant",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P09": {
+          "complete_clauses": [
+            "P09-benchmark.c1",
+            "P09-eu1.c1",
+            "P09-eu3.argon2i-t1",
+            "P09-eu3.argon2i-t2",
+            "P09-eu3.t1",
+            "P09-eu3.t2",
+            "P09-eu3.t3",
+            "P09-eu3.t4",
+            "P09-eu3.t5"
+          ],
+          "completed": [
+            "P09-E1",
+            "P09-E3",
+            "P09-benchmark-context"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 27.459033338042598,
+            "median_ms": 28.40680000372231,
+            "p95_ms": 28.76770000148099,
+            "sd_ms": 1.9989370293872495
+          },
+          "metrics": {
+            "aspect_coverage": 0.5,
+            "conditional_completeness": 1.0,
+            "context_tokens": 1025,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.6572885561341879,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "367bc616-02f0-5f8a-aaa7-05cd42a81993",
+            "b2334fda-1a6e-5e25-ab4f-0d048105ff11",
+            "819900f3-ade5-534d-8d61-187a837a72fe",
+            "460a9d2f-ca58-5597-abb9-70f0bf50ec00",
+            "46a5f5b0-48af-5def-a651-7c7ca81648d0"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P10": {
+          "complete_clauses": [
+            "P10-eu1a.mac",
+            "P10-eu1a.sig",
+            "P10-eu1b.c1",
+            "P10-eu1b.c2",
+            "P10-eu1b.c3",
+            "P10-eu1c.c1",
+            "P10-eu1c.c2",
+            "P10-sup1.c1",
+            "P10-sup2.c1"
+          ],
+          "completed": [
+            "P10-E1",
+            "P10-E2",
+            "P10-E3",
+            "P10-E_sup",
+            "P10-substitution-context"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 5,
+            "unjudged": 0
+          },
+          "latency_ms": {
+            "mean_ms": 25.491799994294222,
+            "median_ms": 24.604300007922575,
+            "p95_ms": 27.528939986950718,
+            "sd_ms": 2.0665935451573647
+          },
+          "metrics": {
+            "aspect_coverage": 0.5,
+            "conditional_completeness": 1.0,
+            "context_tokens": 989,
+            "evidence_recall": 0.6,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 1.0,
+            "mrr": 1.0,
+            "ndcg": 0.8415580415114009,
+            "precision": 1.0
+          },
+          "ranked_ids": [
+            "6ec771ee-9b52-5bb3-972f-5e25f4c8951c",
+            "e90a35c1-0dc7-59bc-a465-be97a5a8b51b",
+            "7296ac54-7937-5e6a-9b39-e45304ec2b22",
+            "b253be32-6f56-5deb-b47d-e696de7e3e11",
+            "a537253a-39a8-524b-8c3e-69f21b9905b3"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "relevant",
+            "relevant",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        }
+      }
+    },
+    "cheatsheets_sim": {
+      "aggregate": {
+        "aspect_coverage": {
+          "mean": 0.3,
+          "n": 10
+        },
+        "conditional_completeness": {
+          "mean": 1.0,
+          "n": 5
+        },
+        "context_tokens": {
+          "mean": 756,
+          "n": 10
+        },
+        "evidence_recall": {
+          "mean": 0.37,
+          "n": 10
+        },
+        "evidence_redundancy": {
+          "mean": 0.0625,
+          "n": 8
+        },
+        "judgment_coverage": {
+          "mean": 0.44,
+          "n": 10
+        },
+        "mrr": {
+          "mean": 0.7333333333333333,
+          "n": 10
+        },
+        "ndcg": {
+          "mean": 0.39370290310898653,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.36,
+          "n": 10
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 12.719406670657918,
+        "median_ms": 12.61375000467524,
+        "p95_ms": 16.26739501953125,
+        "sd_ms": 2.008052045374884
+      },
+      "per_query": {
+        "P01": {
+          "complete_clauses": [
+            "P01-sup2.c1",
+            "P01-sup3.c1"
+          ],
+          "completed": [
+            "P01-carrier-mitigations",
+            "P01-restricted-context"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 11.24503334479717,
+            "median_ms": 11.117800022475421,
+            "p95_ms": 12.511179997818545,
+            "sd_ms": 1.3618150504742337
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 657,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.3851150818046634,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "70314746-9cc0-520d-b71f-cb00335ce2a2",
+            "8a54c07f-f780-5483-abf1-94737ba1aba8",
+            "c2e5ba1b-394d-5ff7-a181-42e8e5ff139f",
+            "1688161b-6a7e-5a59-8dc1-f124294c6fb2",
+            "eba785a3-1c0b-5c56-b855-a40b4a3bdb53"
+          ],
+          "ranks": [
+            "relevant",
+            "irrelevant",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P02": {
+          "complete_clauses": [
+            "P02-sup2.c1"
+          ],
+          "completed": [
+            "P02-E_sup2"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 11.565966657750929,
+            "median_ms": 11.434099986217916,
+            "p95_ms": 11.905699988710694,
+            "sd_ms": 0.34561257404885737
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 864,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.28866167924141933,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "61b4ffd2-d12e-55bd-a03b-d0217fcd61fe",
+            "68291e0c-1695-5f2a-b7a6-a2213a0e0cae",
+            "e1c6e05c-6318-589d-8d5e-6f8d4b1b452e",
+            "ced32537-4281-5c0c-883b-6ccf1da6f60e",
+            "1806ceff-e4e2-5b9b-88c4-404ef532583d"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P03": {
+          "complete_clauses": [
+            "P03-eu1.c1",
+            "P03-eu1.c2",
+            "P03-eu2.c1",
+            "P03-eu2.c2",
+            "P03-eu3.c1",
+            "P03-eu3.c2",
+            "P03-eu3.c3",
+            "P03-sup1.c1"
+          ],
+          "completed": [
+            "P03-E1",
+            "P03-E2",
+            "P03-E3",
+            "P03-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 3,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 14.14419999734188,
+            "median_ms": 13.667999999597669,
+            "p95_ms": 15.062999987276271,
+            "sd_ms": 0.9319170033656277
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 806,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 0.6285017966320066,
+            "precision": 0.6
+          },
+          "ranked_ids": [
+            "4aecabdb-07e0-51be-a5ef-44b609ccf10e",
+            "f0e54948-5d67-5efe-9cc7-b42b63ea826e",
+            "33a17415-a817-5632-a544-50539c950496",
+            "1e5be6c8-2f16-5b6b-a860-e22787fc2fd2",
+            "ba94cdf7-8ee7-5872-9410-f69d3cc688c3"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P04": {
+          "complete_clauses": [],
+          "completed": [],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 0,
+            "unjudged": 5
+          },
+          "latency_ms": {
+            "mean_ms": 14.475333349158367,
+            "median_ms": 14.866000012261793,
+            "p95_ms": 15.885250020073727,
+            "sd_ms": 1.7514872516544038
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 773,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": null,
+            "judgment_coverage": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0
+          },
+          "ranked_ids": [
+            "f913143b-6236-5d57-a813-7c5d04b383d3",
+            "3ed3bb77-2235-5001-8925-fcfb2e2ddde5",
+            "da93619d-22c0-54c0-9885-fbfa43921198",
+            "a33da33b-2126-5619-9e39-4f44371475d3",
+            "e43c7e91-1bfe-561d-9d7e-6e422cea99d0"
+          ],
+          "ranks": [
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P05": {
+          "complete_clauses": [
+            "P05-eu1.c1",
+            "P05-eu1.c2",
+            "P05-eu3.c1",
+            "P05-eu3.c2",
+            "P05-eu3.c3"
+          ],
+          "completed": [
+            "P05-E1",
+            "P05-E3"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 13.156433337523291,
+            "median_ms": 12.444899999536574,
+            "p95_ms": 14.625329995760694,
+            "sd_ms": 1.4888985519521971
+          },
+          "metrics": {
+            "aspect_coverage": 0.6666666666666666,
+            "conditional_completeness": 1.0,
+            "context_tokens": 805,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.7043515158965542,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "6d67557f-63e7-503c-8240-6224e953dca4",
+            "70249b5a-d474-51ca-a5ea-fb780af5c82e",
+            "e6c79b96-9890-5ae1-bce8-2e4b224cfcea",
+            "1e5be6c8-2f16-5b6b-a860-e22787fc2fd2",
+            "80c9409f-e036-5679-aa77-a6c0119f840b"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P06": {
+          "complete_clauses": [
+            "P06-alt-decoding.c1",
+            "P06-eu2.c1",
+            "P06-eu3a.c1",
+            "P06-eu3a.c2",
+            "P06-eu3b.c0",
+            "P06-eu3b.c1"
+          ],
+          "completed": [
+            "P06-E3",
+            "P06-E4"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 4,
+            "unjudged": 1
+          },
+          "latency_ms": {
+            "mean_ms": 14.531333339012539,
+            "median_ms": 14.310600003227592,
+            "p95_ms": 16.269720016862266,
+            "sd_ms": 1.8555729402245569
+          },
+          "metrics": {
+            "aspect_coverage": 0.3333333333333333,
+            "conditional_completeness": 1.0,
+            "context_tokens": 394,
+            "evidence_recall": 0.5,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.5855700749881525,
+            "precision": 0.8
+          },
+          "ranked_ids": [
+            "125363ab-3e28-53ee-bf50-bd5717917d8f",
+            "c56c14cc-69f3-5ebd-bfac-7232af669892",
+            "f28f6720-c9f3-56fe-9cfe-d745b5440be3",
+            "3e2540a9-6b80-50f7-904b-e5066662091f",
+            "1ccb91e2-5b5d-5109-a905-fbabbaa2d108"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "relevant",
+            "unjudged",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P07": {
+          "complete_clauses": [],
+          "completed": [],
+          "judgments": {
+            "irrelevant": 2,
+            "relevant": 0,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 9.686666676619401,
+            "median_ms": 9.608800028217956,
+            "p95_ms": 10.828390016104095,
+            "sd_ms": 1.2401348054622028
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 708,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": null,
+            "judgment_coverage": 0.4,
+            "mrr": 0.0,
+            "ndcg": 0.0,
+            "precision": 0.0
+          },
+          "ranked_ids": [
+            "7c73ceaa-489b-52e4-9d91-45463af12909",
+            "138ef9ed-1108-5699-b157-e52bc541eb12",
+            "458bc515-94a3-5214-925f-e2be2b43959f",
+            "6d3675c6-8ac8-58e6-83a7-68dc36b2dab6",
+            "9c293aae-af44-591d-a294-25e5793b5b0a"
+          ],
+          "ranks": [
+            "irrelevant",
+            "irrelevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P08": {
+          "complete_clauses": [
+            "P08-alt-sql-manual.c3",
+            "P08-eu1.c1",
+            "P08-eu1.c2",
+            "P08-eu1.c3"
+          ],
+          "completed": [
+            "P08-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 11.60770000812287,
+            "median_ms": 10.846400022273883,
+            "p95_ms": 13.220960003673099,
+            "sd_ms": 1.635251006883415
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 753,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.5,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.6735439182299785,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "c86288c1-94b6-548e-9304-f548dd0ee7f4",
+            "1956c7f3-2dfc-598c-86af-720d2ddb29d6",
+            "7270bd7c-e270-5464-a663-b2cf7c22f583",
+            "194ebe4c-a987-5277-89ed-a6da8b338607",
+            "d27ce64e-dc3c-5145-a30e-40ebc8b4475e"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P09": {
+          "complete_clauses": [
+            "P09-benchmark.c1",
+            "P09-eu3.argon2i-t1",
+            "P09-eu3.argon2i-t2",
+            "P09-eu3.t1",
+            "P09-eu3.t2",
+            "P09-eu3.t3",
+            "P09-eu3.t4",
+            "P09-eu3.t5",
+            "P09-sup1.c1"
+          ],
+          "completed": [
+            "P09-E3",
+            "P09-E_sup",
+            "P09-benchmark-context"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 13.104233328097811,
+            "median_ms": 13.122299977112561,
+            "p95_ms": 13.937250000890344,
+            "sd_ms": 0.9327312382174039
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 828,
+            "evidence_recall": 0.3333333333333333,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.2758940115181854,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "8671a758-899a-573e-8ce6-33af68f36dbc",
+            "280f63c8-ce37-548b-9292-c1ba5533d240",
+            "367bc616-02f0-5f8a-aaa7-05cd42a81993",
+            "665201fd-5d47-5af1-95f9-32f05731f009",
+            "fbf59fd0-6734-5885-a8d7-7921f0db9547"
+          ],
+          "ranks": [
+            "irrelevant",
+            "unjudged",
+            "relevant",
+            "relevant",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P10": {
+          "complete_clauses": [
+            "P10-eu1a.mac",
+            "P10-eu1a.sig",
+            "P10-rest-none.c1"
+          ],
+          "completed": [
+            "P10-E1",
+            "P10-rest-none-context"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 13.67716666815492,
+            "median_ms": 12.970999989192933,
+            "p95_ms": 16.13918001530692,
+            "sd_ms": 2.5357993785775395
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 972,
+            "evidence_recall": 0.2,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.39539095277890546,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "e90a35c1-0dc7-59bc-a465-be97a5a8b51b",
+            "0ffdde06-d792-5d5b-ae26-541846285895",
+            "7ac13085-b531-54d0-8e46-a6a3646816ba",
+            "fe9ae05a-ceda-5e85-9944-9b2bf88b7770",
+            "c6abee66-5328-5cc3-aedc-b7a041d270f3"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        }
+      }
+    },
+    "mmr": {
+      "aggregate": {
+        "aspect_coverage": {
+          "mean": 0.4666666666666667,
+          "n": 10
+        },
+        "conditional_completeness": {
+          "mean": 1.0,
+          "n": 6
+        },
+        "context_tokens": {
+          "mean": 859.7,
+          "n": 10
+        },
+        "evidence_recall": {
+          "mean": 0.52,
+          "n": 10
+        },
+        "evidence_redundancy": {
+          "mean": 0.0,
+          "n": 10
+        },
+        "judgment_coverage": {
+          "mean": 0.32,
+          "n": 10
+        },
+        "mrr": {
+          "mean": 0.8833333333333333,
+          "n": 10
+        },
+        "ndcg": {
+          "mean": 0.4834086488587402,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.28,
+          "n": 10
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 13.4655500005465,
+        "median_ms": 12.931249992107041,
+        "p95_ms": 17.423840002447832,
+        "sd_ms": 2.6760325048194313
+      },
+      "per_query": {
+        "P01": {
+          "complete_clauses": [
+            "P01-sup1.c1",
+            "P01-sup1.c2"
+          ],
+          "completed": [
+            "P01-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 11.4952333290906,
+            "median_ms": 11.945000005653128,
+            "p95_ms": 11.969659983878955,
+            "sd_ms": 0.8028647064615653
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 841,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.25674338786977563,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "756b5561-e2a8-5251-9931-6cf0225db84b",
+            "3aa70492-ac51-5801-b963-1cb3638051b4",
+            "ee7127c9-14d1-5708-bdbc-9d54566d9500",
+            "e0b914e0-3ed5-57bc-98ff-11f3bfa57ace",
+            "51dfcaca-dcb7-5f36-bd80-6f0896fafa36"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P02": {
+          "complete_clauses": [
+            "P02-eu1.c1",
+            "P02-eu1.c2",
+            "P02-eu1.c3",
+            "P02-sup1.c1"
+          ],
+          "completed": [
+            "P02-E1",
+            "P02-E_sup1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 12.047533324221149,
+            "median_ms": 11.993099993560463,
+            "p95_ms": 12.24788999534212,
+            "sd_ms": 0.20689211084020287
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 919,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.7978637366933587,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "74eb7e2d-4dc7-534c-b707-5c2786d7ee3d",
+            "ddcc167d-fa7a-5aa6-bb1c-c559cd5f8645",
+            "68291e0c-1695-5f2a-b7a6-a2213a0e0cae",
+            "d867386c-eb7c-58f4-b258-e1620fe56080",
+            "e5fa7c59-799e-55dd-a98e-3282b845aa02"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "relevant",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P03": {
+          "complete_clauses": [
+            "P03-sup1.c1"
+          ],
+          "completed": [
+            "P03-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 15.330266682819152,
+            "median_ms": 15.191700018476695,
+            "p95_ms": 17.26656002283562,
+            "sd_ms": 2.1009799089457273
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 1026,
+            "evidence_recall": 0.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.17272055701308803,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "4aecabdb-07e0-51be-a5ef-44b609ccf10e",
+            "9dbb375b-6f6b-5031-be22-c36419c43699",
+            "2d998ce3-3c29-527f-9b54-6f0707604144",
+            "bdb2db16-470d-5748-be30-1ed8375d3103",
+            "e28eb632-25c2-5802-8a62-80516e8db59d"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P04": {
+          "complete_clauses": [
+            "P04-eu1.c1",
+            "P04-eu1.c2"
+          ],
+          "completed": [
+            "P04-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 16.912466671783477,
+            "median_ms": 15.394200017908588,
+            "p95_ms": 22.12142998178024,
+            "sd_ms": 5.3610425568524525
+          },
+          "metrics": {
+            "aspect_coverage": 0.5,
+            "conditional_completeness": 1.0,
+            "context_tokens": 989,
+            "evidence_recall": 0.5,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.6131471927654584,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "e28eb632-25c2-5802-8a62-80516e8db59d",
+            "e869ed75-8536-56d4-bc4c-0e35048ce806",
+            "c9012e83-430d-5d24-b004-ebe4a6e75a0b",
+            "25f36c80-4bb4-5517-98ac-df4f32450dd2",
+            "d280fdb6-e6b7-582b-ac2e-1128f2ad200d"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P05": {
+          "complete_clauses": [
+            "P05-eu1.c1",
+            "P05-eu1.c2"
+          ],
+          "completed": [
+            "P05-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 13.463866664096713,
+            "median_ms": 14.06039998983033,
+            "p95_ms": 14.230139998835512,
+            "sd_ms": 1.2002685380834506
+          },
+          "metrics": {
+            "aspect_coverage": 0.3333333333333333,
+            "conditional_completeness": 1.0,
+            "context_tokens": 785,
+            "evidence_recall": 0.3333333333333333,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.4318711546920674,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "6d67557f-63e7-503c-8240-6224e953dca4",
+            "e6c79b96-9890-5ae1-bce8-2e4b224cfcea",
+            "3aea63bb-f595-5d4e-a006-407259143b99",
+            "0b9f44a8-a36f-5698-81d5-1f96de9857b3",
+            "1e5be6c8-2f16-5b6b-a860-e22787fc2fd2"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P06": {
+          "complete_clauses": [
+            "P06-eu1.c1",
+            "P06-eu1.c2",
+            "P06-eu1.c3",
+            "P06-eu1.c4",
+            "P06-eu3b.c0",
+            "P06-eu3b.c1"
+          ],
+          "completed": [
+            "P06-E1",
+            "P06-E4"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 14.04040000246217,
+            "median_ms": 14.291100000264123,
+            "p95_ms": 15.629940005601384,
+            "sd_ms": 1.8762540337033873
+          },
+          "metrics": {
+            "aspect_coverage": 0.3333333333333333,
+            "conditional_completeness": 1.0,
+            "context_tokens": 638,
+            "evidence_recall": 0.5,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.5855700749881525,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "0a85425b-1bdd-5570-a656-3ff5630b93d4",
+            "837fd6d1-fcf2-5c6f-9aa0-cf78dc94f9ca",
+            "125363ab-3e28-53ee-bf50-bd5717917d8f",
+            "df9f58ef-9c60-57bc-914a-144191180896",
+            "d9bc734d-350c-5162-b939-b8af76987253"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P07": {
+          "complete_clauses": [
+            "P07-eu1.c1",
+            "P07-eu1.c2",
+            "P07-sup1.c1"
+          ],
+          "completed": [
+            "P07-E1",
+            "P07-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 10.18053333973512,
+            "median_ms": 10.12980000814423,
+            "p95_ms": 10.30377002316527,
+            "sd_ms": 0.12516488215758959
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": null,
+            "context_tokens": 725,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5076850214429881,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "7c73ceaa-489b-52e4-9d91-45463af12909",
+            "6d3675c6-8ac8-58e6-83a7-68dc36b2dab6",
+            "962e0a71-2d6e-5450-bcce-4580b46bc334",
+            "3bb7ac30-088d-553a-8196-fd423650ff15",
+            "e6ef4fbe-0797-521a-a258-19c461d64abb"
+          ],
+          "ranks": [
+            "irrelevant",
+            "unjudged",
+            "relevant",
+            "relevant",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P08": {
+          "complete_clauses": [
+            "P08-eu1.c1",
+            "P08-eu1.c2",
+            "P08-eu1.c3"
+          ],
+          "completed": [
+            "P08-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 12.468533338202784,
+            "median_ms": 12.075400009052828,
+            "p95_ms": 14.690440014237538,
+            "sd_ms": 2.3407922220081954
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 894,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.6735439182299785,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "c86288c1-94b6-548e-9304-f548dd0ee7f4",
+            "7ec6fd01-0493-5d4a-835d-df18e157a8fe",
+            "b0e45c75-feec-5bdd-a8eb-468948e8961b",
+            "d24bcb62-377c-54fd-9aa6-2cbf3f6abec9",
+            "2d8968f4-5a09-5659-aa07-f99f08e5f6c1"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P09": {
+          "complete_clauses": [
+            "P09-benchmark.c1",
+            "P09-eu2b.c1",
+            "P09-eu2b.c2",
+            "P09-eu2b.c3",
+            "P09-eu3.argon2i-t1",
+            "P09-eu3.argon2i-t2",
+            "P09-eu3.t1",
+            "P09-eu3.t2",
+            "P09-eu3.t3",
+            "P09-eu3.t4",
+            "P09-eu3.t5"
+          ],
+          "completed": [
+            "P09-E2",
+            "P09-E3",
+            "P09-benchmark-context"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 14.740766656662649,
+            "median_ms": 14.32109999586828,
+            "p95_ms": 17.032979978830554,
+            "sd_ms": 2.4112477519697944
+          },
+          "metrics": {
+            "aspect_coverage": 0.5,
+            "conditional_completeness": 1.0,
+            "context_tokens": 895,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 0.5,
+            "ndcg": 0.45578123961891853,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "8671a758-899a-573e-8ce6-33af68f36dbc",
+            "afec55d8-5c81-54cc-af44-3dbd9a8d8747",
+            "367bc616-02f0-5f8a-aaa7-05cd42a81993",
+            "9d0e595f-33c1-5a90-92ee-3f1ba3718da7",
+            "875167df-eae3-5f93-8f77-953e973a2a58"
+          ],
+          "ranks": [
+            "irrelevant",
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P10": {
+          "complete_clauses": [
+            "P10-eu1a.mac",
+            "P10-eu1a.sig"
+          ],
+          "completed": [
+            "P10-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 1,
+            "unjudged": 4
+          },
+          "latency_ms": {
+            "mean_ms": 13.975899996391187,
+            "median_ms": 13.6114000051748,
+            "p95_ms": 14.879769997787662,
+            "sd_ms": 0.9184975197391517
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 885,
+            "evidence_recall": 0.2,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.2,
+            "mrr": 1.0,
+            "ndcg": 0.3391602052736161,
+            "precision": 0.2
+          },
+          "ranked_ids": [
+            "e90a35c1-0dc7-59bc-a465-be97a5a8b51b",
+            "0b99a53d-7837-5743-95ec-b05d4b73e8fe",
+            "958fb6a7-162c-5fdc-b809-ec88936ddbc9",
+            "0353929b-476a-52bd-8e69-14e2ffb2b3a9",
+            "7ac13085-b531-54d0-8e46-a6a3646816ba"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        }
+      }
+    },
+    "sim": {
+      "aggregate": {
+        "aspect_coverage": {
+          "mean": 0.7333333333333333,
+          "n": 10
+        },
+        "conditional_completeness": {
+          "mean": 1.0,
+          "n": 7
+        },
+        "context_tokens": {
+          "mean": 864.9,
+          "n": 10
+        },
+        "evidence_recall": {
+          "mean": 0.795,
+          "n": 10
+        },
+        "evidence_redundancy": {
+          "mean": 0.1,
+          "n": 10
+        },
+        "judgment_coverage": {
+          "mean": 0.66,
+          "n": 10
+        },
+        "mrr": {
+          "mean": 0.9,
+          "n": 10
+        },
+        "ndcg": {
+          "mean": 0.6764367747210128,
+          "n": 10
+        },
+        "precision": {
+          "mean": 0.52,
+          "n": 10
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 12.785673333564773,
+        "median_ms": 12.7723000041442,
+        "p95_ms": 16.120609996141866,
+        "sd_ms": 2.3740575233843773
+      },
+      "per_query": {
+        "P01": {
+          "complete_clauses": [
+            "P01-eu1.c0",
+            "P01-eu1.c1",
+            "P01-eu1.c2",
+            "P01-eu1.c3",
+            "P01-eu1.c4",
+            "P01-sup1.c1",
+            "P01-sup1.c2",
+            "P01-sup2.c1",
+            "P01-sup3.c1"
+          ],
+          "completed": [
+            "P01-E1",
+            "P01-E_sup",
+            "P01-carrier-mitigations",
+            "P01-restricted-context"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 4,
+            "unjudged": 0
+          },
+          "latency_ms": {
+            "mean_ms": 10.508533334359527,
+            "median_ms": 11.036000010790303,
+            "p95_ms": 11.071010015439242,
+            "sd_ms": 0.9474871312846436
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 899,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 1.0,
+            "mrr": 1.0,
+            "ndcg": 0.8175862831606219,
+            "precision": 0.8
+          },
+          "ranked_ids": [
+            "756b5561-e2a8-5251-9931-6cf0225db84b",
+            "70314746-9cc0-520d-b71f-cb00335ce2a2",
+            "c1936fda-5356-54df-b12d-9e20cb1cf394",
+            "8a54c07f-f780-5483-abf1-94737ba1aba8",
+            "c2e5ba1b-394d-5ff7-a181-42e8e5ff139f"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "relevant",
+            "irrelevant",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P02": {
+          "complete_clauses": [
+            "P02-eu1.c1",
+            "P02-eu1.c2",
+            "P02-eu1.c3",
+            "P02-sup1.c1",
+            "P02-sup2.c1"
+          ],
+          "completed": [
+            "P02-E1",
+            "P02-E_sup1",
+            "P02-E_sup2"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 3,
+            "unjudged": 1
+          },
+          "latency_ms": {
+            "mean_ms": 11.044499997903282,
+            "median_ms": 10.520499985432252,
+            "p95_ms": 11.938180014840327,
+            "sd_ms": 0.9103673279786831
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 962,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.9421945763140684,
+            "precision": 0.6
+          },
+          "ranked_ids": [
+            "74eb7e2d-4dc7-534c-b707-5c2786d7ee3d",
+            "f89ff467-578b-5b16-b71c-66f7ade0e89c",
+            "d867386c-eb7c-58f4-b258-e1620fe56080",
+            "61b4ffd2-d12e-55bd-a03b-d0217fcd61fe",
+            "68291e0c-1695-5f2a-b7a6-a2213a0e0cae"
+          ],
+          "ranks": [
+            "relevant",
+            "irrelevant",
+            "relevant",
+            "relevant",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": [
+            "P02-C1"
+          ]
+        },
+        "P03": {
+          "complete_clauses": [
+            "P03-eu1.c1",
+            "P03-eu1.c2",
+            "P03-eu2.c1",
+            "P03-eu2.c2",
+            "P03-eu3.c1",
+            "P03-eu3.c2",
+            "P03-eu3.c3",
+            "P03-sup1.c1"
+          ],
+          "completed": [
+            "P03-E1",
+            "P03-E2",
+            "P03-E3",
+            "P03-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 3,
+            "unjudged": 1
+          },
+          "latency_ms": {
+            "mean_ms": 13.746533329443386,
+            "median_ms": 13.736599998082966,
+            "p95_ms": 14.456959982635453,
+            "sd_ms": 0.7855470902426013
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 966,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.5829018222611997,
+            "precision": 0.6
+          },
+          "ranked_ids": [
+            "4aecabdb-07e0-51be-a5ef-44b609ccf10e",
+            "f0e54948-5d67-5efe-9cc7-b42b63ea826e",
+            "bdb2db16-470d-5748-be30-1ed8375d3103",
+            "1cc9a6e0-3579-5913-8550-43ba18713892",
+            "33a17415-a817-5632-a544-50539c950496"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "irrelevant",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P04": {
+          "complete_clauses": [
+            "P04-eu1.c1",
+            "P04-eu1.c2",
+            "P04-eu2.c0",
+            "P04-eu2.c1",
+            "P04-eu2.c2"
+          ],
+          "completed": [
+            "P04-E1",
+            "P04-E2"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 14.321966669134175,
+            "median_ms": 14.764000021386892,
+            "p95_ms": 15.537369990488514,
+            "sd_ms": 1.5697434878840526
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 1085,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.6,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "e28eb632-25c2-5802-8a62-80516e8db59d",
+            "53e17b0c-ecda-5b05-90b8-49c1a907541a",
+            "d280fdb6-e6b7-582b-ac2e-1128f2ad200d",
+            "c9012e83-430d-5d24-b004-ebe4a6e75a0b",
+            "470178dd-6635-5837-8eaa-c6f148917830"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "irrelevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P05": {
+          "complete_clauses": [
+            "P05-eu1.c1",
+            "P05-eu1.c2",
+            "P05-eu3.c1",
+            "P05-eu3.c2",
+            "P05-eu3.c3"
+          ],
+          "completed": [
+            "P05-E1",
+            "P05-E3"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 14.050966671978435,
+            "median_ms": 14.778400014620274,
+            "p95_ms": 14.848509998410009,
+            "sd_ms": 1.327986198732567
+          },
+          "metrics": {
+            "aspect_coverage": 0.6666666666666666,
+            "conditional_completeness": 1.0,
+            "context_tokens": 813,
+            "evidence_recall": 0.6666666666666666,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.7043515158965542,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "6d67557f-63e7-503c-8240-6224e953dca4",
+            "70249b5a-d474-51ca-a5ea-fb780af5c82e",
+            "e6c79b96-9890-5ae1-bce8-2e4b224cfcea",
+            "2e933ef6-d501-5824-a693-c89f336218df",
+            "1e5be6c8-2f16-5b6b-a860-e22787fc2fd2"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P06": {
+          "complete_clauses": [
+            "P06-alt-decoding.c1",
+            "P06-eu1.c1",
+            "P06-eu1.c2",
+            "P06-eu1.c3",
+            "P06-eu1.c4",
+            "P06-eu3a.c1",
+            "P06-eu3a.c2",
+            "P06-eu3b.c0",
+            "P06-eu3b.c1"
+          ],
+          "completed": [
+            "P06-E1",
+            "P06-E3",
+            "P06-E4"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 4,
+            "unjudged": 1
+          },
+          "latency_ms": {
+            "mean_ms": 14.006899999609837,
+            "median_ms": 13.130300008924678,
+            "p95_ms": 16.18778000411112,
+            "sd_ms": 2.216369550338311
+          },
+          "metrics": {
+            "aspect_coverage": 0.6666666666666666,
+            "conditional_completeness": 1.0,
+            "context_tokens": 646,
+            "evidence_recall": 0.75,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.8,
+            "mrr": 1.0,
+            "ndcg": 0.7877020569606369,
+            "precision": 0.8
+          },
+          "ranked_ids": [
+            "0a85425b-1bdd-5570-a656-3ff5630b93d4",
+            "125363ab-3e28-53ee-bf50-bd5717917d8f",
+            "617f2dbd-eb3e-578e-9271-fc9dc6ac8ac7",
+            "c56c14cc-69f3-5ebd-bfac-7232af669892",
+            "f28f6720-c9f3-56fe-9cfe-d745b5440be3"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "relevant",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P07": {
+          "complete_clauses": [
+            "P07-eu1.c1",
+            "P07-eu1.c2",
+            "P07-sup1.c1"
+          ],
+          "completed": [
+            "P07-E1",
+            "P07-E_sup"
+          ],
+          "judgments": {
+            "irrelevant": 2,
+            "relevant": 2,
+            "unjudged": 1
+          },
+          "latency_ms": {
+            "mean_ms": 9.06043333816342,
+            "median_ms": 9.155200008535758,
+            "p95_ms": 9.299290005583316,
+            "sd_ms": 0.3131941973235687
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": null,
+            "context_tokens": 628,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.8,
+            "mrr": 0.5,
+            "ndcg": 0.606422698504514,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "7c73ceaa-489b-52e4-9d91-45463af12909",
+            "962e0a71-2d6e-5450-bcce-4580b46bc334",
+            "3bb7ac30-088d-553a-8196-fd423650ff15",
+            "138ef9ed-1108-5699-b157-e52bc541eb12",
+            "458bc515-94a3-5214-925f-e2be2b43959f"
+          ],
+          "ranks": [
+            "irrelevant",
+            "relevant",
+            "relevant",
+            "irrelevant",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P08": {
+          "complete_clauses": [
+            "P08-alt-sql-manual.c3",
+            "P08-eu1.c1",
+            "P08-eu1.c2",
+            "P08-eu1.c3"
+          ],
+          "completed": [
+            "P08-E1"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 12.642366666113958,
+            "median_ms": 10.978400008752942,
+            "p95_ms": 16.707439994206652,
+            "sd_ms": 4.129258999269597
+          },
+          "metrics": {
+            "aspect_coverage": 1.0,
+            "conditional_completeness": 1.0,
+            "context_tokens": 638,
+            "evidence_recall": 1.0,
+            "evidence_redundancy": 0.5,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.6735439182299785,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "c86288c1-94b6-548e-9304-f548dd0ee7f4",
+            "1956c7f3-2dfc-598c-86af-720d2ddb29d6",
+            "7270bd7c-e270-5464-a663-b2cf7c22f583",
+            "194ebe4c-a987-5277-89ed-a6da8b338607",
+            "7129e78c-7e7f-53b2-86f4-21439f9f64df"
+          ],
+          "ranks": [
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P09": {
+          "complete_clauses": [
+            "P09-eu2a.c1",
+            "P09-eu2a.c2",
+            "P09-eu2a.c3",
+            "P09-eu2b.c1",
+            "P09-eu2b.c2",
+            "P09-eu2b.c3"
+          ],
+          "completed": [
+            "P09-E2"
+          ],
+          "judgments": {
+            "irrelevant": 1,
+            "relevant": 2,
+            "unjudged": 2
+          },
+          "latency_ms": {
+            "mean_ms": 14.472200001667565,
+            "median_ms": 15.348099987022579,
+            "p95_ms": 15.547810014686547,
+            "sd_ms": 1.7128714714468667
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 1040,
+            "evidence_recall": 0.3333333333333333,
+            "evidence_redundancy": 0.5,
+            "judgment_coverage": 0.6,
+            "mrr": 0.5,
+            "ndcg": 0.25427392310364916,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "8671a758-899a-573e-8ce6-33af68f36dbc",
+            "afec55d8-5c81-54cc-af44-3dbd9a8d8747",
+            "cd091350-b6a9-5397-aa30-3a2b3e21923a",
+            "875167df-eae3-5f93-8f77-953e973a2a58",
+            "96a6973a-cb0a-5b5e-9bdc-fb034dc2a7d8"
+          ],
+          "ranks": [
+            "irrelevant",
+            "relevant",
+            "relevant",
+            "unjudged",
+            "unjudged"
+          ],
+          "wrong_branch_conditions": []
+        },
+        "P10": {
+          "complete_clauses": [
+            "P10-eu1a.mac",
+            "P10-eu1a.sig",
+            "P10-rest-none.c1"
+          ],
+          "completed": [
+            "P10-E1",
+            "P10-rest-none-context"
+          ],
+          "judgments": {
+            "irrelevant": 0,
+            "relevant": 2,
+            "unjudged": 3
+          },
+          "latency_ms": {
+            "mean_ms": 14.00233332727415,
+            "median_ms": 13.491099991369992,
+            "p95_ms": 14.954769978066906,
+            "sd_ms": 0.9667853501521791
+          },
+          "metrics": {
+            "aspect_coverage": 0.0,
+            "conditional_completeness": null,
+            "context_tokens": 972,
+            "evidence_recall": 0.2,
+            "evidence_redundancy": 0.0,
+            "judgment_coverage": 0.4,
+            "mrr": 1.0,
+            "ndcg": 0.39539095277890546,
+            "precision": 0.4
+          },
+          "ranked_ids": [
+            "e90a35c1-0dc7-59bc-a465-be97a5a8b51b",
+            "0ffdde06-d792-5d5b-ae26-541846285895",
+            "7ac13085-b531-54d0-8e46-a6a3646816ba",
+            "fe9ae05a-ceda-5e85-9944-9b2bf88b7770",
+            "c6abee66-5328-5cc3-aedc-b7a041d270f3"
+          ],
+          "ranks": [
+            "relevant",
+            "unjudged",
+            "unjudged",
+            "unjudged",
+            "relevant"
+          ],
+          "wrong_branch_conditions": []
+        }
+      }
+    }
+  },
+  "cutoff": 5,
+  "fixtures": {
+    "REG-01": {
+      "chunk_ids": [
+        "ed576aae-d3cd-5ad6-b868-82a299ce6a5a",
+        "3bb7ac30-088d-553a-8196-fd423650ff15",
+        "e80f8e15-384e-5ad5-86e3-5b811aa4c736",
+        "92f9fa7b-abe1-5d2d-94cb-4bfe3d58eb74",
+        "c86288c1-94b6-548e-9304-f548dd0ee7f4"
+      ],
+      "implemented": {
+        "complete_clauses": [
+          "P07-eu1.c1",
+          "P07-eu1.c2"
+        ],
+        "completed": [
+          "P07-E1"
+        ],
+        "judgments": {
+          "irrelevant": 0,
+          "relevant": 2,
+          "unjudged": 3
+        },
+        "metrics": {
+          "aspect_coverage": 1.0,
+          "conditional_completeness": null,
+          "context_tokens": 965,
+          "evidence_recall": 1.0,
+          "evidence_redundancy": 0.5,
+          "judgment_coverage": 0.4,
+          "mrr": 1.0,
+          "ndcg": 0.7871546029909718,
+          "precision": 0.4
+        },
+        "ranks": [
+          "relevant",
+          "relevant",
+          "unjudged",
+          "unjudged",
+          "unjudged"
+        ]
+      },
+      "independent": {
+        "canonical_gains": [
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        "canonical_ideal": [
+          7,
+          3
+        ],
+        "completed_by_rank": [
+          [
+            "P07-E1"
+          ],
+          [
+            "P07-E1"
+          ],
+          [
+            "P07-E1"
+          ],
+          [
+            "P07-E1"
+          ],
+          [
+            "P07-E1"
+          ]
+        ],
+        "metrics": {
+          "aspect_coverage": 1.0,
+          "conditional_completeness": null,
+          "context_tokens": 965,
+          "evidence_recall": 1.0,
+          "evidence_redundancy": 0.5,
+          "judgment_coverage": 0.4,
+          "mrr": 1.0,
+          "ndcg": 0.7871546029909718,
+          "precision": 0.4
+        },
+        "rank_labels": [
+          "relevant",
+          "relevant",
+          "unjudged",
+          "unjudged",
+          "unjudged"
+        ]
+      },
+      "query": "P07",
+      "supplied_expected": {
+        "Asp": 1.0,
+        "Cond": null,
+        "E-Rec": 1.0,
+        "MRR": 1.0,
+        "P@5": 0.4,
+        "Red": 0.5,
+        "Tok": 965.0,
+        "nDCG": 0.9073
+      },
+      "supplied_gains": [
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "supplied_ideal": [
+        3,
+        3,
+        1,
+        0,
+        0
+      ],
+      "supplied_vectors_recomputed_linear_ndcg": 0.9072836011519267
+    },
+    "REG-02": {
+      "chunk_ids": [
+        "0a85425b-1bdd-5570-a656-3ff5630b93d4",
+        "e271bd93-78a9-5222-b869-b2c64f439689",
+        "f28f6720-c9f3-56fe-9cfe-d745b5440be3",
+        "125363ab-3e28-53ee-bf50-bd5717917d8f",
+        "5f24b965-a8e8-54fd-b0b5-ef3894b5a6bf"
+      ],
+      "implemented": {
+        "complete_clauses": [
+          "P06-eu1.c1",
+          "P06-eu1.c2",
+          "P06-eu1.c3",
+          "P06-eu1.c4",
+          "P06-eu2.c2a",
+          "P06-eu2.c2b",
+          "P06-eu2.c2c",
+          "P06-eu2.c2d",
+          "P06-eu3a.c1",
+          "P06-eu3a.c2",
+          "P06-eu3b.c0",
+          "P06-eu3b.c1"
+        ],
+        "completed": [
+          "P06-E1",
+          "P06-E3",
+          "P06-E4"
+        ],
+        "judgments": {
+          "irrelevant": 1,
+          "relevant": 4,
+          "unjudged": 0
+        },
+        "metrics": {
+          "aspect_coverage": 0.6666666666666666,
+          "conditional_completeness": 1.0,
+          "context_tokens": 616,
+          "evidence_recall": 0.75,
+          "evidence_redundancy": 0.0,
+          "judgment_coverage": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.75369761125927,
+          "precision": 0.8
+        },
+        "ranks": [
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant",
+          "irrelevant"
+        ]
+      },
+      "independent": {
+        "canonical_gains": [
+          7,
+          0,
+          7,
+          7,
+          0
+        ],
+        "canonical_ideal": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "completed_by_rank": [
+          [
+            "P06-E1"
+          ],
+          [
+            "P06-E1"
+          ],
+          [
+            "P06-E1",
+            "P06-E3"
+          ],
+          [
+            "P06-E1",
+            "P06-E3",
+            "P06-E4"
+          ],
+          [
+            "P06-E1",
+            "P06-E3",
+            "P06-E4"
+          ]
+        ],
+        "metrics": {
+          "aspect_coverage": 0.6666666666666666,
+          "conditional_completeness": 1.0,
+          "context_tokens": 616,
+          "evidence_recall": 0.75,
+          "evidence_redundancy": 0.0,
+          "judgment_coverage": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.75369761125927,
+          "precision": 0.8
+        },
+        "rank_labels": [
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant",
+          "irrelevant"
+        ]
+      },
+      "query": "P06",
+      "supplied_expected": {
+        "Asp": 0.6667,
+        "Cond": 0.8,
+        "E-Rec": 0.75,
+        "MRR": 1.0,
+        "P@5": 0.8,
+        "Red": 0.0,
+        "Tok": 616.0,
+        "nDCG": 0.9269
+      },
+      "supplied_gains": [
+        3,
+        2,
+        3,
+        3,
+        1
+      ],
+      "supplied_ideal": [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "supplied_vectors_recomputed_linear_ndcg": 0.9268663278917765
+    },
+    "REG-03": {
+      "chunk_ids": [
+        "b2334fda-1a6e-5e25-ab4f-0d048105ff11",
+        "afec55d8-5c81-54cc-af44-3dbd9a8d8747",
+        "367bc616-02f0-5f8a-aaa7-05cd42a81993",
+        "cd091350-b6a9-5397-aa30-3a2b3e21923a",
+        "2240b065-0516-5605-97eb-2c0ab3cdaf9c"
+      ],
+      "implemented": {
+        "complete_clauses": [
+          "P09-alt-t2.c1",
+          "P09-benchmark.c1",
+          "P09-eu1.c1",
+          "P09-eu2a.c1",
+          "P09-eu2a.c2",
+          "P09-eu2a.c3",
+          "P09-eu2b.c1",
+          "P09-eu2b.c2",
+          "P09-eu2b.c3",
+          "P09-eu3.argon2i-t1",
+          "P09-eu3.argon2i-t2",
+          "P09-eu3.t1",
+          "P09-eu3.t2",
+          "P09-eu3.t3",
+          "P09-eu3.t4",
+          "P09-eu3.t5"
+        ],
+        "completed": [
+          "P09-E1",
+          "P09-E2",
+          "P09-E3",
+          "P09-benchmark-context"
+        ],
+        "judgments": {
+          "irrelevant": 0,
+          "relevant": 5,
+          "unjudged": 0
+        },
+        "metrics": {
+          "aspect_coverage": 1.0,
+          "conditional_completeness": 1.0,
+          "context_tokens": 1186,
+          "evidence_recall": 1.0,
+          "evidence_redundancy": 0.4,
+          "judgment_coverage": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8587958726494572,
+          "precision": 1.0
+        },
+        "ranks": [
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant"
+        ]
+      },
+      "independent": {
+        "canonical_gains": [
+          7,
+          7,
+          7,
+          0,
+          0
+        ],
+        "canonical_ideal": [
+          7,
+          7,
+          7,
+          3,
+          3
+        ],
+        "completed_by_rank": [
+          [
+            "P09-E1"
+          ],
+          [
+            "P09-E1",
+            "P09-E2"
+          ],
+          [
+            "P09-E1",
+            "P09-E2",
+            "P09-E3",
+            "P09-benchmark-context"
+          ],
+          [
+            "P09-E1",
+            "P09-E2",
+            "P09-E3",
+            "P09-benchmark-context"
+          ],
+          [
+            "P09-E1",
+            "P09-E2",
+            "P09-E3",
+            "P09-benchmark-context"
+          ]
+        ],
+        "metrics": {
+          "aspect_coverage": 1.0,
+          "conditional_completeness": 1.0,
+          "context_tokens": 1186,
+          "evidence_recall": 1.0,
+          "evidence_redundancy": 0.4,
+          "judgment_coverage": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8587958726494572,
+          "precision": 1.0
+        },
+        "rank_labels": [
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant"
+        ]
+      },
+      "query": "P09",
+      "supplied_expected": {
+        "Asp": 1.0,
+        "Cond": 1.0,
+        "E-Rec": 1.0,
+        "MRR": 1.0,
+        "P@5": 1.0,
+        "Red": 0.4,
+        "Tok": 1186.0,
+        "nDCG": 1.0
+      },
+      "supplied_gains": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "supplied_ideal": [
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "supplied_vectors_recomputed_linear_ndcg": 1.0
+    },
+    "REG-04": {
+      "chunk_ids": [
+        "f89ff467-578b-5b16-b71c-66f7ade0e89c",
+        "61b4ffd2-d12e-55bd-a03b-d0217fcd61fe",
+        "d867386c-eb7c-58f4-b258-e1620fe56080",
+        "e5fa7c59-799e-55dd-a98e-3282b845aa02",
+        "5f492fe8-7d77-580d-9e6a-6b8aca7b1403"
+      ],
+      "implemented": {
+        "complete_clauses": [
+          "P02-sup1.c1",
+          "P02-sup2.c1",
+          "P02-sup3.c1"
+        ],
+        "completed": [
+          "P02-E_sup1",
+          "P02-E_sup2"
+        ],
+        "judgments": {
+          "irrelevant": 1,
+          "relevant": 3,
+          "unjudged": 1
+        },
+        "metrics": {
+          "aspect_coverage": 0.0,
+          "conditional_completeness": null,
+          "context_tokens": 982,
+          "evidence_recall": 0.0,
+          "evidence_redundancy": 0.3333333333333333,
+          "judgment_coverage": 0.8,
+          "mrr": 0.5,
+          "ndcg": 0.32645608177002144,
+          "precision": 0.6
+        },
+        "ranks": [
+          "irrelevant",
+          "relevant",
+          "relevant",
+          "unjudged",
+          "relevant"
+        ]
+      },
+      "independent": {
+        "canonical_gains": [
+          0,
+          3,
+          3,
+          0,
+          0
+        ],
+        "canonical_ideal": [
+          7,
+          3,
+          3
+        ],
+        "completed_by_rank": [
+          [],
+          [
+            "P02-E_sup2"
+          ],
+          [
+            "P02-E_sup1",
+            "P02-E_sup2"
+          ],
+          [
+            "P02-E_sup1",
+            "P02-E_sup2"
+          ],
+          [
+            "P02-E_sup1",
+            "P02-E_sup2"
+          ]
+        ],
+        "metrics": {
+          "aspect_coverage": 0.0,
+          "conditional_completeness": null,
+          "context_tokens": 982,
+          "evidence_recall": 0.0,
+          "evidence_redundancy": 0.3333333333333333,
+          "judgment_coverage": 0.8,
+          "mrr": 0.5,
+          "ndcg": 0.32645608177002144,
+          "precision": 0.6
+        },
+        "rank_labels": [
+          "irrelevant",
+          "relevant",
+          "relevant",
+          "unjudged",
+          "relevant"
+        ]
+      },
+      "query": "P02",
+      "supplied_expected": {
+        "Asp": 0.0,
+        "Cond": 0.0,
+        "E-Rec": 0.0,
+        "MRR": 0.0,
+        "P@5": 0.0,
+        "Red": 0.3333,
+        "Tok": 982.0,
+        "nDCG": 0.3327
+      },
+      "supplied_gains": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "supplied_ideal": [
+        3,
+        1,
+        1,
+        1,
+        0
+      ],
+      "supplied_vectors_recomputed_linear_ndcg": 0.3327298449520753
+    },
+    "REG-05": {
+      "chunk_ids": [
+        "e90a35c1-0dc7-59bc-a465-be97a5a8b51b",
+        "7296ac54-7937-5e6a-9b39-e45304ec2b22",
+        "e62bc3de-0988-5ee5-ad4b-8eb74e05d927",
+        "1d5bf0a8-f562-58b1-b85d-c16653553b50",
+        "b253be32-6f56-5deb-b47d-e696de7e3e11"
+      ],
+      "implemented": {
+        "complete_clauses": [
+          "P10-eu1a.mac",
+          "P10-eu1a.sig",
+          "P10-eu1b.c1",
+          "P10-eu1b.c2",
+          "P10-eu1b.c3",
+          "P10-eu2.c0",
+          "P10-eu2.c1",
+          "P10-eu2.c2",
+          "P10-rest-algorithm.c1",
+          "P10-rest-shared-key.c1",
+          "P10-sup1.c1"
+        ],
+        "completed": [
+          "P10-E1",
+          "P10-E2",
+          "P10-E4",
+          "P10-E_sup",
+          "P10-rest-algorithm-context",
+          "P10-rest-shared-key-context"
+        ],
+        "judgments": {
+          "irrelevant": 0,
+          "relevant": 5,
+          "unjudged": 0
+        },
+        "metrics": {
+          "aspect_coverage": 0.0,
+          "conditional_completeness": 1.0,
+          "context_tokens": 993,
+          "evidence_recall": 0.6,
+          "evidence_redundancy": 0.0,
+          "judgment_coverage": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8415580415114009,
+          "precision": 1.0
+        },
+        "ranks": [
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant"
+        ]
+      },
+      "independent": {
+        "canonical_gains": [
+          7,
+          7,
+          7,
+          3,
+          3
+        ],
+        "canonical_ideal": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "completed_by_rank": [
+          [
+            "P10-E1"
+          ],
+          [
+            "P10-E1",
+            "P10-E2"
+          ],
+          [
+            "P10-E1",
+            "P10-E2",
+            "P10-E4"
+          ],
+          [
+            "P10-E1",
+            "P10-E2",
+            "P10-E4",
+            "P10-rest-algorithm-context",
+            "P10-rest-shared-key-context"
+          ],
+          [
+            "P10-E1",
+            "P10-E2",
+            "P10-E4",
+            "P10-E_sup",
+            "P10-rest-algorithm-context",
+            "P10-rest-shared-key-context"
+          ]
+        ],
+        "metrics": {
+          "aspect_coverage": 0.0,
+          "conditional_completeness": 1.0,
+          "context_tokens": 993,
+          "evidence_recall": 0.6,
+          "evidence_redundancy": 0.0,
+          "judgment_coverage": 1.0,
+          "mrr": 1.0,
+          "ndcg": 0.8415580415114009,
+          "precision": 1.0
+        },
+        "rank_labels": [
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant",
+          "relevant"
+        ]
+      },
+      "query": "P10",
+      "supplied_expected": {
+        "Asp": 0.0,
+        "Cond": 0.5,
+        "E-Rec": 0.6,
+        "MRR": 1.0,
+        "P@5": 0.8,
+        "Red": 0.0,
+        "Tok": 993.0,
+        "nDCG": 0.8638
+      },
+      "supplied_gains": [
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "supplied_ideal": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "supplied_vectors_recomputed_linear_ndcg": 0.8638404983775366
+    }
+  },
+  "snapshot": {
+    "points": 5195,
+    "qdrant_version": "1.20.2",
+    "sha256": "b4aa415ddf78c186f426f4c5893d158f430ca6d760db4f2c1dc2548efbebfcbb"
+  },
+  "span_audit": {
+    "P01-eu1": {
+      "declared_group": "P01-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "ef17a01a3607d53d130a624384c6d1249a102b8f35ec1d0a83cdfdb17ff400f8",
+      "declared_tokens": 102,
+      "excluded": null,
+      "listed_groups": [
+        "P01-E1"
+      ],
+      "observed_line_span": {
+        "end": 16672,
+        "sha256": "ef17a01a3607d53d130a624384c6d1249a102b8f35ec1d0a83cdfdb17ff400f8",
+        "start": 16215
+      },
+      "observed_slice_tokens": 102,
+      "original_clause_ids": [
+        "P01-eu1.c1",
+        "P01-eu1.c2",
+        "P01-eu1.c3",
+        "P01-eu1.c4"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P01-eu1.c0",
+        "P01-eu1.c1",
+        "P01-eu1.c2",
+        "P01-eu1.c3",
+        "P01-eu1.c4"
+      ],
+      "validated_group": "P01-E1",
+      "validated_span": {
+        "end": 16672,
+        "sha256": "ef17a01a3607d53d130a624384c6d1249a102b8f35ec1d0a83cdfdb17ff400f8",
+        "start": 16215
+      }
+    },
+    "P01-sup1": {
+      "declared_group": "P01-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "d3f1f75a7a058f62028378fcd86e5e14f43f08cdd027671b8805d51ff58d385d",
+      "declared_tokens": 233,
+      "excluded": null,
+      "listed_groups": [
+        "P01-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 15892,
+        "sha256": "d3f1f75a7a058f62028378fcd86e5e14f43f08cdd027671b8805d51ff58d385d",
+        "start": 15040
+      },
+      "observed_slice_tokens": 233,
+      "original_clause_ids": [
+        "P01-sup1.c1",
+        "P01-sup1.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P01-sup1.c1",
+        "P01-sup1.c2"
+      ],
+      "validated_group": "P01-E_sup",
+      "validated_span": {
+        "end": 15892,
+        "sha256": "d3f1f75a7a058f62028378fcd86e5e14f43f08cdd027671b8805d51ff58d385d",
+        "start": 15040
+      }
+    },
+    "P01-sup2": {
+      "declared_group": "P01-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "ce92c699042a4a5e071ef0d68dcd482249166949968b7626034e72f04c861a5e",
+      "declared_tokens": 233,
+      "excluded": null,
+      "listed_groups": [
+        "P01-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 23932,
+        "sha256": "ce92c699042a4a5e071ef0d68dcd482249166949968b7626034e72f04c861a5e",
+        "start": 22999
+      },
+      "observed_slice_tokens": 233,
+      "original_clause_ids": [
+        "P01-sup1.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P01-sup2.c1"
+      ],
+      "validated_group": "P01-restricted-context",
+      "validated_span": {
+        "end": 23932,
+        "sha256": "ce92c699042a4a5e071ef0d68dcd482249166949968b7626034e72f04c861a5e",
+        "start": 22999
+      }
+    },
+    "P01-sup3": {
+      "declared_group": "P01-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "605135d73f499458fbc4a87eed16a93c56815211cf6949c44c314740849508ce",
+      "declared_tokens": 81,
+      "excluded": null,
+      "listed_groups": [
+        "P01-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 36193,
+        "sha256": "605135d73f499458fbc4a87eed16a93c56815211cf6949c44c314740849508ce",
+        "start": 35838
+      },
+      "observed_slice_tokens": 81,
+      "original_clause_ids": [
+        "P01-sup1.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P01-sup3.c1"
+      ],
+      "validated_group": "P01-carrier-mitigations",
+      "validated_span": {
+        "end": 36193,
+        "sha256": "605135d73f499458fbc4a87eed16a93c56815211cf6949c44c314740849508ce",
+        "start": 35838
+      }
+    },
+    "P02-eu1": {
+      "declared_group": "P02-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "fd2d39efc57d56addfd6f57a6dbf83e477928dad65233b5ba03949c128e20349",
+      "declared_tokens": 121,
+      "excluded": null,
+      "listed_groups": [
+        "P02-E1"
+      ],
+      "observed_line_span": {
+        "end": 8483,
+        "sha256": "fd2d39efc57d56addfd6f57a6dbf83e477928dad65233b5ba03949c128e20349",
+        "start": 7958
+      },
+      "observed_slice_tokens": 121,
+      "original_clause_ids": [
+        "P02-eu1.c1",
+        "P02-eu1.c2",
+        "P02-eu1.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P02-eu1.c1",
+        "P02-eu1.c2",
+        "P02-eu1.c3"
+      ],
+      "validated_group": "P02-E1",
+      "validated_span": {
+        "end": 8483,
+        "sha256": "fd2d39efc57d56addfd6f57a6dbf83e477928dad65233b5ba03949c128e20349",
+        "start": 7958
+      }
+    },
+    "P02-sup1": {
+      "declared_group": "P02-E_sup1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "f1a314864b3cb35454cda136173244dabc7b19f8fbe329d5d4032774b9ab9913",
+      "declared_tokens": 79,
+      "excluded": null,
+      "listed_groups": [
+        "P02-E_sup1"
+      ],
+      "observed_line_span": {
+        "end": 7903,
+        "sha256": "f1a314864b3cb35454cda136173244dabc7b19f8fbe329d5d4032774b9ab9913",
+        "start": 7481
+      },
+      "observed_slice_tokens": 79,
+      "original_clause_ids": [
+        "P02-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P02-sup1.c1"
+      ],
+      "validated_group": "P02-E_sup1",
+      "validated_span": {
+        "end": 7903,
+        "sha256": "f1a314864b3cb35454cda136173244dabc7b19f8fbe329d5d4032774b9ab9913",
+        "start": 7481
+      }
+    },
+    "P02-sup2": {
+      "declared_group": "P02-E_sup2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "e3d742b8ffd985864974e5f007fc4d385bace4a19fba482554de69a62cfcab00",
+      "declared_tokens": 154,
+      "excluded": null,
+      "listed_groups": [
+        "P02-E_sup2"
+      ],
+      "observed_line_span": {
+        "end": 1842,
+        "sha256": "e3d742b8ffd985864974e5f007fc4d385bace4a19fba482554de69a62cfcab00",
+        "start": 1365
+      },
+      "observed_slice_tokens": 154,
+      "original_clause_ids": [
+        "P02-sup2.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P02-sup2.c1"
+      ],
+      "validated_group": "P02-E_sup2",
+      "validated_span": {
+        "end": 1842,
+        "sha256": "e3d742b8ffd985864974e5f007fc4d385bace4a19fba482554de69a62cfcab00",
+        "start": 1365
+      }
+    },
+    "P02-sup3": {
+      "declared_group": "P02-E_sup2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "cba19a47d59fbcf9bdac5cb4a0f8e50abac89ad1be7fbfb92b05a4e4401f0c99",
+      "declared_tokens": 209,
+      "excluded": null,
+      "listed_groups": [
+        "P02-E_sup2"
+      ],
+      "observed_line_span": {
+        "end": 24712,
+        "sha256": "cba19a47d59fbcf9bdac5cb4a0f8e50abac89ad1be7fbfb92b05a4e4401f0c99",
+        "start": 23844
+      },
+      "observed_slice_tokens": 209,
+      "original_clause_ids": [
+        "P02-sup2.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P02-sup3.c1"
+      ],
+      "validated_group": "P02-E_sup2",
+      "validated_span": {
+        "end": 24712,
+        "sha256": "cba19a47d59fbcf9bdac5cb4a0f8e50abac89ad1be7fbfb92b05a4e4401f0c99",
+        "start": 23844
+      }
+    },
+    "P03-eu1": {
+      "declared_group": "P03-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "9178920f79710c794153c4316023cdc4a6398530cde1db1f9d2b45f889205ec7",
+      "declared_tokens": 98,
+      "excluded": null,
+      "listed_groups": [
+        "P03-E1"
+      ],
+      "observed_line_span": {
+        "end": 7593,
+        "sha256": "9178920f79710c794153c4316023cdc4a6398530cde1db1f9d2b45f889205ec7",
+        "start": 7274
+      },
+      "observed_slice_tokens": 98,
+      "original_clause_ids": [
+        "P03-eu1.c1",
+        "P03-eu1.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P03-eu1.c1",
+        "P03-eu1.c2"
+      ],
+      "validated_group": "P03-E1",
+      "validated_span": {
+        "end": 7593,
+        "sha256": "9178920f79710c794153c4316023cdc4a6398530cde1db1f9d2b45f889205ec7",
+        "start": 7274
+      }
+    },
+    "P03-eu2": {
+      "declared_group": "P03-E2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "740d9d1470a3eed4f014656935e7e1bfb70d6c6ea3820ff19cecdb5e3b0bd5b5",
+      "declared_tokens": 110,
+      "excluded": null,
+      "listed_groups": [
+        "P03-E2"
+      ],
+      "observed_line_span": {
+        "end": 7942,
+        "sha256": "740d9d1470a3eed4f014656935e7e1bfb70d6c6ea3820ff19cecdb5e3b0bd5b5",
+        "start": 7594
+      },
+      "observed_slice_tokens": 110,
+      "original_clause_ids": [
+        "P03-eu2.c1",
+        "P03-eu2.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P03-eu2.c1",
+        "P03-eu2.c2"
+      ],
+      "validated_group": "P03-E2",
+      "validated_span": {
+        "end": 7942,
+        "sha256": "740d9d1470a3eed4f014656935e7e1bfb70d6c6ea3820ff19cecdb5e3b0bd5b5",
+        "start": 7594
+      }
+    },
+    "P03-eu3": {
+      "declared_group": "P03-E3",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "6df592e47593a73296e84ae842024e695a849dcc944229007573277e02fbfc47",
+      "declared_tokens": 143,
+      "excluded": null,
+      "listed_groups": [
+        "P03-E3"
+      ],
+      "observed_line_span": {
+        "end": 8494,
+        "sha256": "6df592e47593a73296e84ae842024e695a849dcc944229007573277e02fbfc47",
+        "start": 7943
+      },
+      "observed_slice_tokens": 143,
+      "original_clause_ids": [
+        "P03-eu3.c1",
+        "P03-eu3.c2",
+        "P03-eu3.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P03-eu3.c1",
+        "P03-eu3.c2",
+        "P03-eu3.c3"
+      ],
+      "validated_group": "P03-E3",
+      "validated_span": {
+        "end": 8494,
+        "sha256": "6df592e47593a73296e84ae842024e695a849dcc944229007573277e02fbfc47",
+        "start": 7943
+      }
+    },
+    "P03-sup1": {
+      "declared_group": "P03-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "27fe85b47545d2b51f8ff0a427a58c635e14b82c6aa7a79e8036d3377dfe9906",
+      "declared_tokens": 75,
+      "excluded": null,
+      "listed_groups": [
+        "P03-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 7272,
+        "sha256": "27fe85b47545d2b51f8ff0a427a58c635e14b82c6aa7a79e8036d3377dfe9906",
+        "start": 6931
+      },
+      "observed_slice_tokens": 75,
+      "original_clause_ids": [
+        "P03-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P03-sup1.c1"
+      ],
+      "validated_group": "P03-E_sup",
+      "validated_span": {
+        "end": 7272,
+        "sha256": "27fe85b47545d2b51f8ff0a427a58c635e14b82c6aa7a79e8036d3377dfe9906",
+        "start": 6931
+      }
+    },
+    "P03-sup2": {
+      "declared_group": "P03-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "6fec0a7d96064e4740dc18870ba80acc8ca8782b2a05ec12e619458e511cc80e",
+      "declared_tokens": 50,
+      "excluded": null,
+      "listed_groups": [
+        "P03-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 13178,
+        "sha256": "6fec0a7d96064e4740dc18870ba80acc8ca8782b2a05ec12e619458e511cc80e",
+        "start": 13008
+      },
+      "observed_slice_tokens": 50,
+      "original_clause_ids": [
+        "P03-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P03-sup2.c1"
+      ],
+      "validated_group": "P03-asvs-once",
+      "validated_span": {
+        "end": 13178,
+        "sha256": "6fec0a7d96064e4740dc18870ba80acc8ca8782b2a05ec12e619458e511cc80e",
+        "start": 13008
+      }
+    },
+    "P04-eu1": {
+      "declared_group": "P04-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "b0d8377b912ef57045450249fb3e9aaef29a57c452e941c09c78b9370ae20266",
+      "declared_tokens": 50,
+      "excluded": null,
+      "listed_groups": [
+        "P04-E1"
+      ],
+      "observed_line_span": {
+        "end": 10774,
+        "sha256": "b0d8377b912ef57045450249fb3e9aaef29a57c452e941c09c78b9370ae20266",
+        "start": 10591
+      },
+      "observed_slice_tokens": 50,
+      "original_clause_ids": [
+        "P04-eu1.c1",
+        "P04-eu1.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P04-eu1.c1",
+        "P04-eu1.c2"
+      ],
+      "validated_group": "P04-E1",
+      "validated_span": {
+        "end": 10774,
+        "sha256": "b0d8377b912ef57045450249fb3e9aaef29a57c452e941c09c78b9370ae20266",
+        "start": 10591
+      }
+    },
+    "P04-eu2": {
+      "declared_group": "P04-E2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "7d729d5b9c4a0a3f5c637275689038a1473a8ae2b9946ad2bb210970823752df",
+      "declared_tokens": 82,
+      "excluded": null,
+      "listed_groups": [
+        "P04-E2"
+      ],
+      "observed_line_span": {
+        "end": 10590,
+        "sha256": "7d729d5b9c4a0a3f5c637275689038a1473a8ae2b9946ad2bb210970823752df",
+        "start": 10195
+      },
+      "observed_slice_tokens": 82,
+      "original_clause_ids": [
+        "P04-eu2.c1",
+        "P04-eu2.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P04-eu2.c0",
+        "P04-eu2.c1",
+        "P04-eu2.c2"
+      ],
+      "validated_group": "P04-E2",
+      "validated_span": {
+        "end": 10590,
+        "sha256": "7d729d5b9c4a0a3f5c637275689038a1473a8ae2b9946ad2bb210970823752df",
+        "start": 10195
+      }
+    },
+    "P05-eu1": {
+      "declared_group": "P05-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "d92ce01429bf0aeb0833f09efe431f5f01f535f9eaa05daaf398efa1250acedc",
+      "declared_tokens": 123,
+      "excluded": null,
+      "listed_groups": [
+        "P05-E1"
+      ],
+      "observed_line_span": {
+        "end": 12492,
+        "sha256": "d92ce01429bf0aeb0833f09efe431f5f01f535f9eaa05daaf398efa1250acedc",
+        "start": 12018
+      },
+      "observed_slice_tokens": 123,
+      "original_clause_ids": [
+        "P05-eu1.c1",
+        "P05-eu1.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P05-eu1.c1",
+        "P05-eu1.c2"
+      ],
+      "validated_group": "P05-E1",
+      "validated_span": {
+        "end": 12492,
+        "sha256": "d92ce01429bf0aeb0833f09efe431f5f01f535f9eaa05daaf398efa1250acedc",
+        "start": 12018
+      }
+    },
+    "P05-eu2": {
+      "declared_group": "P05-E2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "ecbd57de707fb4dcc9e316d6f174d897b54b9ec9dd497795dde2b418450f68c9",
+      "declared_tokens": 148,
+      "excluded": null,
+      "listed_groups": [
+        "P05-E2"
+      ],
+      "observed_line_span": {
+        "end": 13111,
+        "sha256": "ecbd57de707fb4dcc9e316d6f174d897b54b9ec9dd497795dde2b418450f68c9",
+        "start": 12494
+      },
+      "observed_slice_tokens": 148,
+      "original_clause_ids": [
+        "P05-eu2.c1",
+        "P05-eu2.c2",
+        "P05-eu2.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P05-eu2.c1",
+        "P05-eu2.c2",
+        "P05-eu2.c3"
+      ],
+      "validated_group": "P05-E2",
+      "validated_span": {
+        "end": 13111,
+        "sha256": "ecbd57de707fb4dcc9e316d6f174d897b54b9ec9dd497795dde2b418450f68c9",
+        "start": 12494
+      }
+    },
+    "P05-eu3": {
+      "declared_group": "P05-E3",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "d965a4d6b4a071a5dc51473da4a2448eef64cbed8d6642ac1da8ea8a690ebd38",
+      "declared_tokens": 165,
+      "excluded": null,
+      "listed_groups": [
+        "P05-E3"
+      ],
+      "observed_line_span": {
+        "end": 13773,
+        "sha256": "d965a4d6b4a071a5dc51473da4a2448eef64cbed8d6642ac1da8ea8a690ebd38",
+        "start": 13113
+      },
+      "observed_slice_tokens": 165,
+      "original_clause_ids": [
+        "P05-eu3.c1",
+        "P05-eu3.c2",
+        "P05-eu3.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P05-eu3.c1",
+        "P05-eu3.c2",
+        "P05-eu3.c3"
+      ],
+      "validated_group": "P05-E3",
+      "validated_span": {
+        "end": 13773,
+        "sha256": "d965a4d6b4a071a5dc51473da4a2448eef64cbed8d6642ac1da8ea8a690ebd38",
+        "start": 13113
+      }
+    },
+    "P05-sup1": {
+      "declared_group": "P05-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "34f4515a5c87df754031b574134436691115da4adb457f0334c30d8a9183c41d",
+      "declared_tokens": 57,
+      "excluded": null,
+      "listed_groups": [
+        "P05-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 3852,
+        "sha256": "34f4515a5c87df754031b574134436691115da4adb457f0334c30d8a9183c41d",
+        "start": 3619
+      },
+      "observed_slice_tokens": 57,
+      "original_clause_ids": [
+        "P05-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P05-sup1.c1"
+      ],
+      "validated_group": "P05-E_sup",
+      "validated_span": {
+        "end": 3852,
+        "sha256": "34f4515a5c87df754031b574134436691115da4adb457f0334c30d8a9183c41d",
+        "start": 3619
+      }
+    },
+    "P06-eu1": {
+      "declared_group": "P06-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "df37e7e7a21cbe950326f9b9e6a4ef10ee9d6b1397ab63218b620d9aecad3d01",
+      "declared_tokens": 131,
+      "excluded": null,
+      "listed_groups": [
+        "P06-E1"
+      ],
+      "observed_line_span": {
+        "end": 1962,
+        "sha256": "df37e7e7a21cbe950326f9b9e6a4ef10ee9d6b1397ab63218b620d9aecad3d01",
+        "start": 1358
+      },
+      "observed_slice_tokens": 131,
+      "original_clause_ids": [
+        "P06-eu1.c1",
+        "P06-eu1.c2",
+        "P06-eu1.c3",
+        "P06-eu1.c4"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P06-eu1.c1",
+        "P06-eu1.c2",
+        "P06-eu1.c3",
+        "P06-eu1.c4"
+      ],
+      "validated_group": "P06-E1",
+      "validated_span": {
+        "end": 1962,
+        "sha256": "df37e7e7a21cbe950326f9b9e6a4ef10ee9d6b1397ab63218b620d9aecad3d01",
+        "start": 1358
+      }
+    },
+    "P06-eu2": {
+      "declared_group": "P06-E2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "f2997b528d877451413b95fe4104a3f2ba41756a7b96423901f22c0ba3a0379e",
+      "declared_tokens": 351,
+      "excluded": null,
+      "listed_groups": [
+        "P06-E2"
+      ],
+      "observed_line_span": {
+        "end": 4552,
+        "sha256": "f2997b528d877451413b95fe4104a3f2ba41756a7b96423901f22c0ba3a0379e",
+        "start": 3473
+      },
+      "observed_slice_tokens": 351,
+      "original_clause_ids": [
+        "P06-eu2.c1",
+        "P06-eu2.c2",
+        "P06-eu2.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P06-eu2.c1",
+        "P06-eu2.c2a",
+        "P06-eu2.c2b",
+        "P06-eu2.c2c",
+        "P06-eu2.c2d",
+        "P06-eu2.c3",
+        "P06-eu2.c4"
+      ],
+      "validated_group": "P06-E2",
+      "validated_span": {
+        "end": 4703,
+        "sha256": "2a3874eed037ca62659fb3edd6a4f72c7198b253a36dd68dc1987fd733309faf",
+        "start": 3473
+      }
+    },
+    "P06-eu3a": {
+      "declared_group": "P06-E3",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "5ade615cc599bb20e7fa94670f946f4b5373bac94fcfb6f9d9aba02db995dbb9",
+      "declared_tokens": 115,
+      "excluded": null,
+      "listed_groups": [
+        "P06-E3"
+      ],
+      "observed_line_span": {
+        "end": 6210,
+        "sha256": "5ade615cc599bb20e7fa94670f946f4b5373bac94fcfb6f9d9aba02db995dbb9",
+        "start": 5681
+      },
+      "observed_slice_tokens": 115,
+      "original_clause_ids": [
+        "P06-eu3a.c1",
+        "P06-eu3a.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P06-eu3a.c1",
+        "P06-eu3a.c2"
+      ],
+      "validated_group": "P06-E3",
+      "validated_span": {
+        "end": 6210,
+        "sha256": "5ade615cc599bb20e7fa94670f946f4b5373bac94fcfb6f9d9aba02db995dbb9",
+        "start": 5681
+      }
+    },
+    "P06-eu3b": {
+      "declared_group": "P06-E4",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "e5d50ef7d0e69036c1296771a3367b49723c9219396a264d9a2edd53cb0e2dbd",
+      "declared_tokens": 65,
+      "excluded": null,
+      "listed_groups": [
+        "P06-E4"
+      ],
+      "observed_line_span": {
+        "end": 6508,
+        "sha256": "e5d50ef7d0e69036c1296771a3367b49723c9219396a264d9a2edd53cb0e2dbd",
+        "start": 6212
+      },
+      "observed_slice_tokens": 65,
+      "original_clause_ids": [
+        "P06-eu3b.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P06-eu3b.c0",
+        "P06-eu3b.c1"
+      ],
+      "validated_group": "P06-E4",
+      "validated_span": {
+        "end": 6508,
+        "sha256": "e5d50ef7d0e69036c1296771a3367b49723c9219396a264d9a2edd53cb0e2dbd",
+        "start": 6212
+      }
+    },
+    "P06-sup1": {
+      "declared_group": "P06-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "c02e93c4b24427ed43ac1bf1683b7b0b555aee76b00a2424a704a088923d8f09",
+      "declared_tokens": 28,
+      "excluded": "Standalone referral has no substantive clause for this query.",
+      "listed_groups": [
+        "P06-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 4817,
+        "sha256": "c02e93c4b24427ed43ac1bf1683b7b0b555aee76b00a2424a704a088923d8f09",
+        "start": 4705
+      },
+      "observed_slice_tokens": 28,
+      "original_clause_ids": [
+        "P06-sup1.c1"
+      ],
+      "revision_match": true
+    },
+    "P07-eu1": {
+      "declared_group": "P07-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "e46b66aad9c3a2ed7ac8469a06b1bb0a2e8fff73faacc61648fba5e163322337",
+      "declared_tokens": 44,
+      "excluded": null,
+      "listed_groups": [
+        "P07-E1"
+      ],
+      "observed_line_span": {
+        "end": 9859,
+        "sha256": "e46b66aad9c3a2ed7ac8469a06b1bb0a2e8fff73faacc61648fba5e163322337",
+        "start": 9618
+      },
+      "observed_slice_tokens": 44,
+      "original_clause_ids": [
+        "P07-eu1.c1",
+        "P07-eu1.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P07-eu1.c1",
+        "P07-eu1.c2"
+      ],
+      "validated_group": "P07-E1",
+      "validated_span": {
+        "end": 9859,
+        "sha256": "e46b66aad9c3a2ed7ac8469a06b1bb0a2e8fff73faacc61648fba5e163322337",
+        "start": 9618
+      }
+    },
+    "P07-sup1": {
+      "declared_group": "P07-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "d8307a380e1ebbeac55b73ca6cbe1e4a6e5172a98ef40c56d20b7426e5ccae8a",
+      "declared_tokens": 86,
+      "excluded": null,
+      "listed_groups": [
+        "P07-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 540,
+        "sha256": "d8307a380e1ebbeac55b73ca6cbe1e4a6e5172a98ef40c56d20b7426e5ccae8a",
+        "start": 0
+      },
+      "observed_slice_tokens": 86,
+      "original_clause_ids": [
+        "P07-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P07-sup1.c1"
+      ],
+      "validated_group": "P07-E_sup",
+      "validated_span": {
+        "end": 540,
+        "sha256": "d8307a380e1ebbeac55b73ca6cbe1e4a6e5172a98ef40c56d20b7426e5ccae8a",
+        "start": 0
+      }
+    },
+    "P08-eu1": {
+      "declared_group": "P08-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "8ae8f19fdd50e3a7dce4368ddb795de01cc8e27c596c33fdca988d0283c90540",
+      "declared_tokens": 131,
+      "excluded": null,
+      "listed_groups": [
+        "P08-E1"
+      ],
+      "observed_line_span": {
+        "end": 2269,
+        "sha256": "8ae8f19fdd50e3a7dce4368ddb795de01cc8e27c596c33fdca988d0283c90540",
+        "start": 1737
+      },
+      "observed_slice_tokens": 131,
+      "original_clause_ids": [
+        "P08-eu1.c1",
+        "P08-eu1.c2",
+        "P08-eu1.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P08-eu1.c1",
+        "P08-eu1.c2",
+        "P08-eu1.c3"
+      ],
+      "validated_group": "P08-E1",
+      "validated_span": {
+        "end": 2269,
+        "sha256": "8ae8f19fdd50e3a7dce4368ddb795de01cc8e27c596c33fdca988d0283c90540",
+        "start": 1737
+      }
+    },
+    "P08-sup1": {
+      "declared_group": "P08-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "76f6e2810f4ee58691b95991369f9fb16261455b77434e77549b470a546cd68e",
+      "declared_tokens": 55,
+      "excluded": null,
+      "listed_groups": [
+        "P08-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 1087,
+        "sha256": "76f6e2810f4ee58691b95991369f9fb16261455b77434e77549b470a546cd68e",
+        "start": 838
+      },
+      "observed_slice_tokens": 55,
+      "original_clause_ids": [
+        "P08-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P08-sup1.c1"
+      ],
+      "validated_group": "P08-E_sup",
+      "validated_span": {
+        "end": 1087,
+        "sha256": "76f6e2810f4ee58691b95991369f9fb16261455b77434e77549b470a546cd68e",
+        "start": 838
+      }
+    },
+    "P08-sup2": {
+      "declared_group": "P08-E_sup",
+      "declared_offsets_match_lines": false,
+      "declared_prefix_match": false,
+      "declared_sha256": "26ef255093d5d6e97659e05a59e678da612049df382b38dbb7e1d25c7851d22f",
+      "declared_tokens": 110,
+      "excluded": null,
+      "listed_groups": [
+        "P08-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 6984,
+        "sha256": "9002116e06d990dd1bb5b0accb836abc6d0e404a37168d1c400a003a9cdd9ee3",
+        "start": 6221
+      },
+      "observed_slice_tokens": 115,
+      "original_clause_ids": [
+        "P08-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P08-sup2.c1"
+      ],
+      "validated_group": "P08-asvs-context",
+      "validated_span": {
+        "end": 2426,
+        "sha256": "16b30c59c969d5ea0785ef88c1dbc2c6c57b3670bd7030f357788ce85d70187c",
+        "start": 2014
+      }
+    },
+    "P09-eu1": {
+      "declared_group": "P09-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "3deb3272cf1cb0ae0416fdddabd1c00a078817b5da4a3a69fc61e95c55d1f005",
+      "declared_tokens": 75,
+      "excluded": null,
+      "listed_groups": [
+        "P09-E1"
+      ],
+      "observed_line_span": {
+        "end": 8061,
+        "sha256": "3deb3272cf1cb0ae0416fdddabd1c00a078817b5da4a3a69fc61e95c55d1f005",
+        "start": 7687
+      },
+      "observed_slice_tokens": 75,
+      "original_clause_ids": [
+        "P09-eu1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P09-eu1.c1"
+      ],
+      "validated_group": "P09-E1",
+      "validated_span": {
+        "end": 8061,
+        "sha256": "3deb3272cf1cb0ae0416fdddabd1c00a078817b5da4a3a69fc61e95c55d1f005",
+        "start": 7687
+      }
+    },
+    "P09-eu2a": {
+      "declared_group": "P09-E2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+      "declared_tokens": 94,
+      "excluded": null,
+      "listed_groups": [
+        "P09-E2"
+      ],
+      "observed_line_span": {
+        "end": 14002,
+        "sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+        "start": 13825
+      },
+      "observed_slice_tokens": 94,
+      "original_clause_ids": [
+        "P09-eu2.c1",
+        "P09-eu2.c2",
+        "P09-eu2.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P09-eu2a.c1",
+        "P09-eu2a.c2",
+        "P09-eu2a.c3"
+      ],
+      "validated_group": "P09-E2",
+      "validated_span": {
+        "end": 14002,
+        "sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+        "start": 13825
+      }
+    },
+    "P09-eu2b": {
+      "declared_group": "P09-E2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+      "declared_tokens": 94,
+      "excluded": null,
+      "listed_groups": [
+        "P09-E2"
+      ],
+      "observed_line_span": {
+        "end": 16121,
+        "sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+        "start": 15944
+      },
+      "observed_slice_tokens": 94,
+      "original_clause_ids": [
+        "P09-eu2.c1",
+        "P09-eu2.c2",
+        "P09-eu2.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P09-eu2b.c1",
+        "P09-eu2b.c2",
+        "P09-eu2b.c3"
+      ],
+      "validated_group": "P09-E2",
+      "validated_span": {
+        "end": 16121,
+        "sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+        "start": 15944
+      }
+    },
+    "P09-eu3": {
+      "declared_group": "P09-E3",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "87be9489cc58862c0dc67407cbba7314eb58ce32e249621a8fc294ed64fa9e27",
+      "declared_tokens": 213,
+      "excluded": null,
+      "listed_groups": [
+        "P09-E2",
+        "P09-E3"
+      ],
+      "observed_line_span": {
+        "end": 12098,
+        "sha256": "87be9489cc58862c0dc67407cbba7314eb58ce32e249621a8fc294ed64fa9e27",
+        "start": 11415
+      },
+      "observed_slice_tokens": 213,
+      "original_clause_ids": [
+        "P09-eu2.c1",
+        "P09-eu2.c2",
+        "P09-eu2.c3",
+        "P09-eu3.c1",
+        "P09-eu3.c2",
+        "P09-eu3.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P09-eu3.argon2i-t1",
+        "P09-eu3.argon2i-t2",
+        "P09-eu3.t1",
+        "P09-eu3.t2",
+        "P09-eu3.t3",
+        "P09-eu3.t4",
+        "P09-eu3.t5"
+      ],
+      "validated_group": "P09-E3",
+      "validated_span": {
+        "end": 12098,
+        "sha256": "87be9489cc58862c0dc67407cbba7314eb58ce32e249621a8fc294ed64fa9e27",
+        "start": 11415
+      }
+    },
+    "P09-sup1": {
+      "declared_group": "P09-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "8b0c45e1a76826fd200fc1fb8517445ad268734572994ff593230e6760cf1b69",
+      "declared_tokens": 209,
+      "excluded": null,
+      "listed_groups": [
+        "P09-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 11413,
+        "sha256": "8b0c45e1a76826fd200fc1fb8517445ad268734572994ff593230e6760cf1b69",
+        "start": 10686
+      },
+      "observed_slice_tokens": 209,
+      "original_clause_ids": [
+        "P09-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P09-sup1.c1"
+      ],
+      "validated_group": "P09-E_sup",
+      "validated_span": {
+        "end": 11413,
+        "sha256": "8b0c45e1a76826fd200fc1fb8517445ad268734572994ff593230e6760cf1b69",
+        "start": 10686
+      }
+    },
+    "P10-eu1a": {
+      "declared_group": "P10-E1",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "eea19fd9b8a198331f1e1de09b6efcc006b9f368e48521be57485dba4e2823ca",
+      "declared_tokens": 133,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E1"
+      ],
+      "observed_line_span": {
+        "end": 5889,
+        "sha256": "eea19fd9b8a198331f1e1de09b6efcc006b9f368e48521be57485dba4e2823ca",
+        "start": 5298
+      },
+      "observed_slice_tokens": 133,
+      "original_clause_ids": [
+        "P10-eu1a.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-eu1a.mac",
+        "P10-eu1a.sig"
+      ],
+      "validated_group": "P10-E1",
+      "validated_span": {
+        "end": 5889,
+        "sha256": "eea19fd9b8a198331f1e1de09b6efcc006b9f368e48521be57485dba4e2823ca",
+        "start": 5298
+      }
+    },
+    "P10-eu1b": {
+      "declared_group": "P10-E2",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "d00ab5e11e8aac334d79471a48e9effe2ac6ed5c0b9594d831f53d38f491f7b2",
+      "declared_tokens": 197,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E2"
+      ],
+      "observed_line_span": {
+        "end": 6757,
+        "sha256": "d00ab5e11e8aac334d79471a48e9effe2ac6ed5c0b9594d831f53d38f491f7b2",
+        "start": 5950
+      },
+      "observed_slice_tokens": 197,
+      "original_clause_ids": [
+        "P10-eu1b.c1",
+        "P10-eu1b.c2",
+        "P10-eu1b.c3"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-eu1b.c1",
+        "P10-eu1b.c2",
+        "P10-eu1b.c3"
+      ],
+      "validated_group": "P10-E2",
+      "validated_span": {
+        "end": 6757,
+        "sha256": "d00ab5e11e8aac334d79471a48e9effe2ac6ed5c0b9594d831f53d38f491f7b2",
+        "start": 5950
+      }
+    },
+    "P10-eu1c": {
+      "declared_group": "P10-E3",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "0e62ad0dca42da4f6840e5d9a3bf4740558606d429b11b3efe71cd37fa3898b3",
+      "declared_tokens": 97,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E3"
+      ],
+      "observed_line_span": {
+        "end": 7200,
+        "sha256": "0e62ad0dca42da4f6840e5d9a3bf4740558606d429b11b3efe71cd37fa3898b3",
+        "start": 6759
+      },
+      "observed_slice_tokens": 97,
+      "original_clause_ids": [
+        "P10-eu1c.c1",
+        "P10-eu1c.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-eu1c.c1",
+        "P10-eu1c.c2"
+      ],
+      "validated_group": "P10-E3",
+      "validated_span": {
+        "end": 7200,
+        "sha256": "0e62ad0dca42da4f6840e5d9a3bf4740558606d429b11b3efe71cd37fa3898b3",
+        "start": 6759
+      }
+    },
+    "P10-eu2": {
+      "declared_group": "P10-E4",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "af422f148fa9e514c47cddc7cc6f911d620b7d121691148ec15db94fe80592f5",
+      "declared_tokens": 90,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E4"
+      ],
+      "observed_line_span": {
+        "end": 1722,
+        "sha256": "af422f148fa9e514c47cddc7cc6f911d620b7d121691148ec15db94fe80592f5",
+        "start": 1317
+      },
+      "observed_slice_tokens": 90,
+      "original_clause_ids": [
+        "P10-eu2.c1",
+        "P10-eu2.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-eu2.c0",
+        "P10-eu2.c1",
+        "P10-eu2.c2"
+      ],
+      "validated_group": "P10-E4",
+      "validated_span": {
+        "end": 1722,
+        "sha256": "af422f148fa9e514c47cddc7cc6f911d620b7d121691148ec15db94fe80592f5",
+        "start": 1317
+      }
+    },
+    "P10-eu3": {
+      "declared_group": "P10-E5",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "71392171b7260f08794cd8decb159db767d355f6e3fbcc63c9a3f1945a5e510b",
+      "declared_tokens": 102,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E5"
+      ],
+      "observed_line_span": {
+        "end": 3899,
+        "sha256": "71392171b7260f08794cd8decb159db767d355f6e3fbcc63c9a3f1945a5e510b",
+        "start": 3433
+      },
+      "observed_slice_tokens": 102,
+      "original_clause_ids": [
+        "P10-eu3.c1",
+        "P10-eu3.c2"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-eu3.c1",
+        "P10-eu3.c2"
+      ],
+      "validated_group": "P10-E5",
+      "validated_span": {
+        "end": 3899,
+        "sha256": "71392171b7260f08794cd8decb159db767d355f6e3fbcc63c9a3f1945a5e510b",
+        "start": 3433
+      }
+    },
+    "P10-sup1": {
+      "declared_group": "P10-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "800465f746848861bfc3ea8d1bb635f2610200b73a530ccec88d147a990f4af3",
+      "declared_tokens": 236,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 16862,
+        "sha256": "800465f746848861bfc3ea8d1bb635f2610200b73a530ccec88d147a990f4af3",
+        "start": 15946
+      },
+      "observed_slice_tokens": 236,
+      "original_clause_ids": [
+        "P10-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-sup1.c1"
+      ],
+      "validated_group": "P10-E_sup",
+      "validated_span": {
+        "end": 16862,
+        "sha256": "800465f746848861bfc3ea8d1bb635f2610200b73a530ccec88d147a990f4af3",
+        "start": 15946
+      }
+    },
+    "P10-sup2": {
+      "declared_group": "P10-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "733ff0a93dc86b0ce8d6be145ed3798496df6df0721efec7c88b8e8582a6939c",
+      "declared_tokens": 215,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 21974,
+        "sha256": "733ff0a93dc86b0ce8d6be145ed3798496df6df0721efec7c88b8e8582a6939c",
+        "start": 21004
+      },
+      "observed_slice_tokens": 215,
+      "original_clause_ids": [
+        "P10-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-sup2.c1"
+      ],
+      "validated_group": "P10-substitution-context",
+      "validated_span": {
+        "end": 21974,
+        "sha256": "733ff0a93dc86b0ce8d6be145ed3798496df6df0721efec7c88b8e8582a6939c",
+        "start": 21004
+      }
+    },
+    "P10-sup3": {
+      "declared_group": "P10-E_sup",
+      "declared_offsets_match_lines": true,
+      "declared_prefix_match": true,
+      "declared_sha256": "68874a936344aa58b59cc7c4802b82f405a0d0c0c81a76ac8367e6f1448f3fb4",
+      "declared_tokens": 217,
+      "excluded": null,
+      "listed_groups": [
+        "P10-E_sup"
+      ],
+      "observed_line_span": {
+        "end": 10705,
+        "sha256": "68874a936344aa58b59cc7c4802b82f405a0d0c0c81a76ac8367e6f1448f3fb4",
+        "start": 9856
+      },
+      "observed_slice_tokens": 217,
+      "original_clause_ids": [
+        "P10-sup1.c1"
+      ],
+      "revision_match": true,
+      "validated_clause_ids": [
+        "P10-sup3.c1"
+      ],
+      "validated_group": "P10-mac-context",
+      "validated_span": {
+        "end": 10705,
+        "sha256": "68874a936344aa58b59cc7c4802b82f405a0d0c0c81a76ac8367e6f1448f3fb4",
+        "start": 9856
+      }
+    }
+  }
+}

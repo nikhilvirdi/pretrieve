@@ -1,0 +1,2361 @@
+{
+  "evidence": {
+    "P01-eu1": {
+      "asvs": {
+        "identifier": "6.6.1",
+        "level": 2
+      },
+      "clauses": {
+        "P01-eu1.c0": {
+          "end": 16393,
+          "kind": "content",
+          "sha256": "bc610c986cec7dfad6222e94256767a7dc2e453685f4deee7c65a3ad8a7d5703",
+          "start": 16229
+        },
+        "P01-eu1.c1": {
+          "end": 16440,
+          "kind": "condition",
+          "sha256": "30be97407b6c596dd8cd733beaf9fb0353bd94f02512187b3e2d0a111db37c95",
+          "start": 16394
+        },
+        "P01-eu1.c2": {
+          "end": 16525,
+          "kind": "condition",
+          "sha256": "530d699a7b047e6922d69302f6d341546cea04f4ad7eb3bd3d49170829774088",
+          "start": 16442
+        },
+        "P01-eu1.c3": {
+          "end": 16596,
+          "kind": "condition",
+          "sha256": "f766c084bbbd9bf0e4decd1aafb1e5297efb2d8e9ed443e5088018e6ea27fe7d",
+          "start": 16531
+        },
+        "P01-eu1.c4": {
+          "end": 16666,
+          "kind": "condition",
+          "sha256": "659d2ce8f8a4e7203685f4a7d4bcc7c460696eff5b3dd0553a56c5f18e30ba5d",
+          "start": 16598
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 16672,
+        "sha256": "ef17a01a3607d53d130a624384c6d1249a102b8f35ec1d0a83cdfdb17ff400f8",
+        "start": 16215
+      }
+    },
+    "P01-sup1": {
+      "asvs": null,
+      "clauses": {
+        "P01-sup1.c1": {
+          "end": 15127,
+          "kind": "content",
+          "sha256": "bbd61e2c1f1363337bda0166593206cf46560351c42d348ce5fe1fa99c0d8ab1",
+          "start": 15040
+        },
+        "P01-sup1.c2": {
+          "end": 15392,
+          "kind": "content",
+          "sha256": "ca5d79b93dd7e0e88bc0c7ccec17c41ab19e0849608a35f30e769475b14f96f9",
+          "start": 15128
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 15892,
+        "sha256": "d3f1f75a7a058f62028378fcd86e5e14f43f08cdd027671b8805d51ff58d385d",
+        "start": 15040
+      }
+    },
+    "P01-sup2": {
+      "asvs": null,
+      "clauses": {
+        "P01-sup2.c1": {
+          "end": 23170,
+          "kind": "content",
+          "sha256": "6c7b2c97d666563ec3d03fc8b272705dc804f3eb2de5db7f33200ece666f140b",
+          "start": 23014
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 23932,
+        "sha256": "ce92c699042a4a5e071ef0d68dcd482249166949968b7626034e72f04c861a5e",
+        "start": 22999
+      }
+    },
+    "P01-sup3": {
+      "asvs": null,
+      "clauses": {
+        "P01-sup3.c1": {
+          "end": 36118,
+          "kind": "content",
+          "sha256": "c3fa8c6c89f4f2e77e41672d1a5990e5dd03db2cb3d668c64f86e4472e284b8a",
+          "start": 35856
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 36193,
+        "sha256": "605135d73f499458fbc4a87eed16a93c56815211cf6949c44c314740849508ce",
+        "start": 35838
+      }
+    },
+    "P02-eu1": {
+      "asvs": {
+        "identifier": "3.5.1",
+        "level": 1
+      },
+      "clauses": {
+        "P02-eu1.c1": {
+          "end": 8124,
+          "kind": "condition",
+          "sha256": "fc20aef334af43dafbc4b450c10390b4e1382b8032e038b392f4c79948005324",
+          "start": 7985
+        },
+        "P02-eu1.c2": {
+          "end": 8208,
+          "kind": "content",
+          "sha256": "28b851f88921b20298f987df39c19fbfd6e8096fa845bcd05d94691957dca388",
+          "start": 8126
+        },
+        "P02-eu1.c3": {
+          "end": 8359,
+          "kind": "condition",
+          "sha256": "293a90a1b029b2af293ce3b35b84556e51adc2f9b9e6a1791683746bfb40bc55",
+          "start": 8229
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 8483,
+        "sha256": "fd2d39efc57d56addfd6f57a6dbf83e477928dad65233b5ba03949c128e20349",
+        "start": 7958
+      }
+    },
+    "P02-sup1": {
+      "asvs": null,
+      "clauses": {
+        "P02-sup1.c1": {
+          "end": 7670,
+          "kind": "content",
+          "sha256": "8f090c2a344af08c6649563ee728131a4fadc00a2ca07d38989101790bb14420",
+          "start": 7481
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 7903,
+        "sha256": "f1a314864b3cb35454cda136173244dabc7b19f8fbe329d5d4032774b9ab9913",
+        "start": 7481
+      }
+    },
+    "P02-sup2": {
+      "asvs": null,
+      "clauses": {
+        "P02-sup2.c1": {
+          "end": 1542,
+          "kind": "content",
+          "sha256": "10ca91a3bf5d6145420a89675dfd53bca77f77cf3be0a0e7e7bb2c68c9eda4df",
+          "start": 1398
+        }
+      },
+      "document": {
+        "path": "cheatsheets/CORS_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 1842,
+        "sha256": "e3d742b8ffd985864974e5f007fc4d385bace4a19fba482554de69a62cfcab00",
+        "start": 1365
+      }
+    },
+    "P02-sup3": {
+      "asvs": null,
+      "clauses": {
+        "P02-sup3.c1": {
+          "end": 24178,
+          "kind": "content",
+          "sha256": "9d50ba5fb28fbedadc0544165ce09e3acf9f3e3a8da34b187219cb974aa0871a",
+          "start": 23876
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 24712,
+        "sha256": "cba19a47d59fbcf9bdac5cb4a0f8e50abac89ad1be7fbfb92b05a4e4401f0c99",
+        "start": 23844
+      }
+    },
+    "P03-eu1": {
+      "asvs": null,
+      "clauses": {
+        "P03-eu1.c1": {
+          "end": 7456,
+          "kind": "content",
+          "sha256": "48935449ef53728712ab367acfb2e4661820b05f3ba2400147ad6d45875ecb8e",
+          "start": 7276
+        },
+        "P03-eu1.c2": {
+          "end": 7593,
+          "kind": "content",
+          "sha256": "3d4c91c1d017b3637c88bc8e69612810f46db7a5fa88465d37101b81115a8b71",
+          "start": 7540
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 7593,
+        "sha256": "9178920f79710c794153c4316023cdc4a6398530cde1db1f9d2b45f889205ec7",
+        "start": 7274
+      }
+    },
+    "P03-eu2": {
+      "asvs": null,
+      "clauses": {
+        "P03-eu2.c1": {
+          "end": 7672,
+          "kind": "content",
+          "sha256": "87e0ba742be9ebe757d45ad3a6eea2e1ca86148d50dfc57ef388c032f8baabbb",
+          "start": 7596
+        },
+        "P03-eu2.c2": {
+          "end": 7863,
+          "kind": "condition",
+          "sha256": "7a32dc0ddd56572a3009a8abc0a00382f0a40862146c4162c77e2b12235de658",
+          "start": 7756
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 7942,
+        "sha256": "740d9d1470a3eed4f014656935e7e1bfb70d6c6ea3820ff19cecdb5e3b0bd5b5",
+        "start": 7594
+      }
+    },
+    "P03-eu3": {
+      "asvs": null,
+      "clauses": {
+        "P03-eu3.c1": {
+          "end": 8042,
+          "kind": "content",
+          "sha256": "5c8d3ec1328c42010b52f234e6114bb3a70b8597fb1d4e4ece44f27fb4d589e4",
+          "start": 7945
+        },
+        "P03-eu3.c2": {
+          "end": 8318,
+          "kind": "condition",
+          "sha256": "0d1f63ab765d32559e792f8c2977d99a8d10971adfd0a58cd08d27efb8065cf0",
+          "start": 8139
+        },
+        "P03-eu3.c3": {
+          "end": 8494,
+          "kind": "condition",
+          "sha256": "b5ac4d2b92f637aac2d737f13fe5063674e653765f7b311512d86abb489c41e3",
+          "start": 8319
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 8494,
+        "sha256": "6df592e47593a73296e84ae842024e695a849dcc944229007573277e02fbfc47",
+        "start": 7943
+      }
+    },
+    "P03-sup1": {
+      "asvs": null,
+      "clauses": {
+        "P03-sup1.c1": {
+          "end": 7272,
+          "kind": "content",
+          "sha256": "dbbbf88375352122dae95bfe32eae70094a466da072306b955461a8c314b6ff5",
+          "start": 7002
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 7272,
+        "sha256": "27fe85b47545d2b51f8ff0a427a58c635e14b82c6aa7a79e8036d3377dfe9906",
+        "start": 6931
+      }
+    },
+    "P03-sup2": {
+      "asvs": {
+        "identifier": "6.5.1",
+        "level": 2
+      },
+      "clauses": {
+        "P03-sup2.c1": {
+          "end": 13178,
+          "kind": "content",
+          "sha256": "6fec0a7d96064e4740dc18870ba80acc8ca8782b2a05ec12e619458e511cc80e",
+          "start": 13008
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 13178,
+        "sha256": "6fec0a7d96064e4740dc18870ba80acc8ca8782b2a05ec12e619458e511cc80e",
+        "start": 13008
+      }
+    },
+    "P04-eu1": {
+      "asvs": {
+        "identifier": "10.4.3",
+        "level": 1
+      },
+      "clauses": {
+        "P04-eu1.c1": {
+          "end": 10728,
+          "kind": "content",
+          "sha256": "3a6eb1aae586dfb3e76deb71461d49d329d09ed664a9e99e70836a6a674e40ce",
+          "start": 10657
+        },
+        "P04-eu1.c2": {
+          "end": 10768,
+          "kind": "condition",
+          "sha256": "0098584998afbabea5773777c2b65118023bfea1737392b19e7d367ecc9e6b07",
+          "start": 10733
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 10774,
+        "sha256": "b0d8377b912ef57045450249fb3e9aaef29a57c452e941c09c78b9370ae20266",
+        "start": 10591
+      }
+    },
+    "P04-eu2": {
+      "asvs": {
+        "identifier": "10.4.2",
+        "level": 1
+      },
+      "clauses": {
+        "P04-eu2.c0": {
+          "end": 10311,
+          "kind": "condition",
+          "sha256": "75b91a03a5fc7a6e34ed39ed9fdebe326fdcc6dc02b940fde82087ef211118a9",
+          "start": 10223
+        },
+        "P04-eu2.c1": {
+          "end": 10520,
+          "kind": "content",
+          "sha256": "6df935f908e7b07792a31ea60e62b15795fab4b5ea5482fe759606ed9f2021a7",
+          "start": 10313
+        },
+        "P04-eu2.c2": {
+          "end": 10584,
+          "kind": "condition",
+          "sha256": "f370588adc84dfe1379c42d17442d0dddc19937a9d9c417dd1372d801a4695a2",
+          "start": 10525
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 10590,
+        "sha256": "7d729d5b9c4a0a3f5c637275689038a1473a8ae2b9946ad2bb210970823752df",
+        "start": 10195
+      }
+    },
+    "P05-eu1": {
+      "asvs": null,
+      "clauses": {
+        "P05-eu1.c1": {
+          "end": 12244,
+          "kind": "content",
+          "sha256": "a598893ad97b5fee86f910dc0dd1b350e7e81d4bd75bdaf6aff3ffa3a5f33e9e",
+          "start": 12169
+        },
+        "P05-eu1.c2": {
+          "end": 12340,
+          "kind": "condition",
+          "sha256": "8dc6489bc7a7fcefbacc192507d9ade5541cc3c961d79a2c76f209c7df8a417f",
+          "start": 12245
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 12492,
+        "sha256": "d92ce01429bf0aeb0833f09efe431f5f01f535f9eaa05daaf398efa1250acedc",
+        "start": 12018
+      }
+    },
+    "P05-eu2": {
+      "asvs": null,
+      "clauses": {
+        "P05-eu2.c1": {
+          "end": 12716,
+          "kind": "content",
+          "sha256": "91a832f9305f06fc13d777a64487de80b1e60d27869d1c694111fba859a6fe3e",
+          "start": 12595
+        },
+        "P05-eu2.c2": {
+          "end": 13012,
+          "kind": "condition",
+          "sha256": "4ab456f2877bfd31ca5f938193c20d2fb264db0515528197cb03fb34567f116d",
+          "start": 12717
+        },
+        "P05-eu2.c3": {
+          "end": 13111,
+          "kind": "content",
+          "sha256": "c2ab2a039b781617ac27a0c673750fbf7c155c20484caf9864463f8f218ac788",
+          "start": 13013
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 13111,
+        "sha256": "ecbd57de707fb4dcc9e316d6f174d897b54b9ec9dd497795dde2b418450f68c9",
+        "start": 12494
+      }
+    },
+    "P05-eu3": {
+      "asvs": null,
+      "clauses": {
+        "P05-eu3.c1": {
+          "end": 13489,
+          "kind": "content",
+          "sha256": "eed6908670c7ddf4c99588dd71ecf375383dfa9d13328d74cd600812f6416693",
+          "start": 13113
+        },
+        "P05-eu3.c2": {
+          "end": 13773,
+          "kind": "condition",
+          "sha256": "a2ddcf27393994cc9ae769767c7ab526a934476a0aed1fd5d628a92f6315dfbb",
+          "start": 13722
+        },
+        "P05-eu3.c3": {
+          "end": 13721,
+          "kind": "condition",
+          "sha256": "6c2ae8bfd12ca0abae468d081445456c9de55f6807a36aba6b497dac0d1c9441",
+          "start": 13491
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 13773,
+        "sha256": "d965a4d6b4a071a5dc51473da4a2448eef64cbed8d6642ac1da8ea8a690ebd38",
+        "start": 13113
+      }
+    },
+    "P05-sup1": {
+      "asvs": {
+        "identifier": "7.2.3",
+        "level": 1
+      },
+      "clauses": {
+        "P05-sup1.c1": {
+          "end": 3852,
+          "kind": "content",
+          "sha256": "34f4515a5c87df754031b574134436691115da4adb457f0334c30d8a9183c41d",
+          "start": 3619
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 3852,
+        "sha256": "34f4515a5c87df754031b574134436691115da4adb457f0334c30d8a9183c41d",
+        "start": 3619
+      }
+    },
+    "P06-alt-decoding": {
+      "asvs": null,
+      "clauses": {
+        "P06-alt-decoding.c1": {
+          "end": 5752,
+          "kind": "condition",
+          "sha256": "0a73ccf2872543ab69d49281e1e6c77d9a60ae35c067ff9f7376348699497a80",
+          "start": 5710
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Input_Validation_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 6101,
+        "sha256": "4fbc593aa93e1d7d894dbc720ebcb9c0980bc01fc38c0cd7347d4b9758be30c4",
+        "start": 5641
+      }
+    },
+    "P06-eu1": {
+      "asvs": {
+        "identifier": "5.2.2",
+        "level": 1
+      },
+      "clauses": {
+        "P06-eu1.c1": {
+          "end": 1478,
+          "kind": "content",
+          "sha256": "52b7f86f65e83c7a8771c077ea10751869fdf6023f8c6f17e33caae2de38bf27",
+          "start": 1384
+        },
+        "P06-eu1.c2": {
+          "end": 1795,
+          "kind": "content",
+          "sha256": "3b01f332a204347069ca3082e0f48ea3b9433f590943c515d99988bf25bbf70c",
+          "start": 1480
+        },
+        "P06-eu1.c3": {
+          "end": 1896,
+          "kind": "condition",
+          "sha256": "31a9ba0a4e27543095b59c039a35d6a54b7366039412d16d3496fc2e0c5e4b87",
+          "start": 1796
+        },
+        "P06-eu1.c4": {
+          "end": 1956,
+          "kind": "condition",
+          "sha256": "8183d09c78180369729115e1771c883ba0276cc8de1bc9a27417b87c23218066",
+          "start": 1897
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 1962,
+        "sha256": "df37e7e7a21cbe950326f9b9e6a4ef10ee9d6b1397ab63218b620d9aecad3d01",
+        "start": 1358
+      }
+    },
+    "P06-eu2": {
+      "asvs": null,
+      "clauses": {
+        "P06-eu2.c2a": {
+          "end": 3728,
+          "kind": "content",
+          "sha256": "ab493c1a67ebb5d87eb48051fafb680a753c3ee19af824de67622518a810f9ad",
+          "start": 3643
+        },
+        "P06-eu2.c2b": {
+          "end": 3829,
+          "kind": "content",
+          "sha256": "a9ac12dea14b3042bb5211e5fb15962328d5157613797dfa936685c393b2fd74",
+          "start": 3729
+        },
+        "P06-eu2.c2c": {
+          "end": 3916,
+          "kind": "content",
+          "sha256": "36b5b02056ecb7afb1b32a87d2bc5fcda43b1ffca2a710b6e7b145d7b8df943b",
+          "start": 3830
+        },
+        "P06-eu2.c2d": {
+          "end": 4180,
+          "kind": "content",
+          "sha256": "8a1c9955f381bd9988789ea1af8cf8035aa2e06b96f4bef4b3cb4bb2f12033e0",
+          "start": 3917
+        },
+        "P06-eu2.c3": {
+          "end": 4552,
+          "kind": "content",
+          "sha256": "e85ec0e732df24cc81cf33434c3f4164ee3703d0257adf741b2ea11452591339",
+          "start": 4181
+        },
+        "P06-eu2.c4": {
+          "end": 4703,
+          "kind": "content",
+          "sha256": "8e45c806514b476bb0b4a6721aaf42538f5e8ab59b1e1106fb6430abf3f81e86",
+          "start": 4553
+        }
+      },
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 4703,
+        "sha256": "2a3874eed037ca62659fb3edd6a4f72c7198b253a36dd68dc1987fd733309faf",
+        "start": 3473
+      }
+    },
+    "P06-eu2-condition": {
+      "asvs": null,
+      "clauses": {
+        "P06-eu2.c1": {
+          "end": 3534,
+          "kind": "condition",
+          "sha256": "5dfc87a57d0b822a19a395da6c4492800ca84418b70770439166c8b0681632fa",
+          "start": 3485
+        }
+      },
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 3534,
+        "sha256": "5dfc87a57d0b822a19a395da6c4492800ca84418b70770439166c8b0681632fa",
+        "start": 3485
+      }
+    },
+    "P06-eu3a": {
+      "asvs": null,
+      "clauses": {
+        "P06-eu3a.c1": {
+          "end": 5800,
+          "kind": "content",
+          "sha256": "82e88ea3bd3dbac63d7196ca4fe8f0e48294c6aaff1cfac7dfa0c8484be219bf",
+          "start": 5682
+        },
+        "P06-eu3a.c2": {
+          "end": 5957,
+          "kind": "condition",
+          "sha256": "16b2aec7840b45c175cfd4a8c9803916a2c8cf8062615d997903970a48eb10cc",
+          "start": 5801
+        }
+      },
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 6210,
+        "sha256": "5ade615cc599bb20e7fa94670f946f4b5373bac94fcfb6f9d9aba02db995dbb9",
+        "start": 5681
+      }
+    },
+    "P06-eu3b": {
+      "asvs": null,
+      "clauses": {
+        "P06-eu3b.c0": {
+          "end": 6426,
+          "kind": "content",
+          "sha256": "72ce1274fccf419015d187d61ad140348cb938f747e464f29d385199843fc86c",
+          "start": 6243
+        },
+        "P06-eu3b.c1": {
+          "end": 6508,
+          "kind": "condition",
+          "sha256": "2693a382fc733d44c5eb6e280408220979e10dd063f822ed5d7c9bc0bc94d467",
+          "start": 6428
+        }
+      },
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 6508,
+        "sha256": "e5d50ef7d0e69036c1296771a3367b49723c9219396a264d9a2edd53cb0e2dbd",
+        "start": 6212
+      }
+    },
+    "P06-spoof-summary": {
+      "asvs": null,
+      "clauses": {
+        "P06-spoof-summary.c1": {
+          "end": 850,
+          "kind": "content",
+          "sha256": "b998cebedc7f347487ddc539de6968c887161c3a14371ab179481a53cd647169",
+          "start": 720
+        }
+      },
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 852,
+        "sha256": "dc5025b502b14f27fb71e2403ec4e1776cedaa6ff03c5bf8fae9111f4e537b3d",
+        "start": 692
+      }
+    },
+    "P07-eu1": {
+      "asvs": null,
+      "clauses": {
+        "P07-eu1.c1": {
+          "end": 9760,
+          "kind": "content",
+          "sha256": "de1c9c6632737427fd1348ad982bc40b8be872cd497aa654cd6aa047c98659b7",
+          "start": 9648
+        },
+        "P07-eu1.c2": {
+          "end": 9859,
+          "kind": "content",
+          "sha256": "18dcf797cc4f17a37770298266f7cdec6ec7c5ae3f076d6bd58b6c0f60cd8915",
+          "start": 9771
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 9859,
+        "sha256": "e46b66aad9c3a2ed7ac8469a06b1bb0a2e8fff73faacc61648fba5e163322337",
+        "start": 9618
+      }
+    },
+    "P07-sup1": {
+      "asvs": null,
+      "clauses": {
+        "P07-sup1.c1": {
+          "end": 540,
+          "kind": "content",
+          "sha256": "9b745c4f766bd21e769c7d44a3609144b0654052c86d1d94caf0ea5077d849df",
+          "start": 269
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 540,
+        "sha256": "d8307a380e1ebbeac55b73ca6cbe1e4a6e5172a98ef40c56d20b7426e5ccae8a",
+        "start": 0
+      }
+    },
+    "P08-alt-sql": {
+      "asvs": null,
+      "clauses": {
+        "P08-alt-sql.c3": {
+          "end": 5677,
+          "kind": "condition",
+          "sha256": "99dfa39fa92d9c8ec6aac94e932576083be010d0e33558a13f04e2a8696c5108",
+          "start": 5339
+        }
+      },
+      "document": {
+        "path": "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 5677,
+        "sha256": "99dfa39fa92d9c8ec6aac94e932576083be010d0e33558a13f04e2a8696c5108",
+        "start": 5339
+      }
+    },
+    "P08-alt-sql-manual": {
+      "asvs": null,
+      "clauses": {
+        "P08-alt-sql-manual.c3": {
+          "end": 7323,
+          "kind": "condition",
+          "sha256": "c7e57d1699d1ead053bb51c673f2cae36d9ff794843cec5cfaeae90756281902",
+          "start": 7219
+        }
+      },
+      "document": {
+        "path": "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 7323,
+        "sha256": "c7e57d1699d1ead053bb51c673f2cae36d9ff794843cec5cfaeae90756281902",
+        "start": 7219
+      }
+    },
+    "P08-eu1": {
+      "asvs": null,
+      "clauses": {
+        "P08-eu1.c1": {
+          "end": 1887,
+          "kind": "content",
+          "sha256": "36501f2ae73d21666db106fc0a8ef01be9e24c779fe3d41363c6ed9a3a223212",
+          "start": 1751
+        },
+        "P08-eu1.c2": {
+          "end": 1980,
+          "kind": "content",
+          "sha256": "feb0c2399b9cd1b9ec4c9cfaddcd305f19fcfe727d61521483e92ec9400acf44",
+          "start": 1889
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 2269,
+        "sha256": "8ae8f19fdd50e3a7dce4368ddb795de01cc8e27c596c33fdca988d0283c90540",
+        "start": 1737
+      }
+    },
+    "P08-eu1-condition": {
+      "asvs": null,
+      "clauses": {
+        "P08-eu1.c3": {
+          "end": 2269,
+          "kind": "condition",
+          "sha256": "53c4f71cc6f87150563e18c22547b165a7f9c532538d73af8efdf8415f5d8ef4",
+          "start": 2045
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 2269,
+        "sha256": "53c4f71cc6f87150563e18c22547b165a7f9c532538d73af8efdf8415f5d8ef4",
+        "start": 2045
+      }
+    },
+    "P08-sup1": {
+      "asvs": null,
+      "clauses": {
+        "P08-sup1.c1": {
+          "end": 1087,
+          "kind": "content",
+          "sha256": "680851c6d7c2a556b902b0f9cc3d26cf5c0229006a24a8a1b689fbb3bfd1b8bf",
+          "start": 909
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 1087,
+        "sha256": "76f6e2810f4ee58691b95991369f9fb16261455b77434e77549b470a546cd68e",
+        "start": 838
+      }
+    },
+    "P08-sup2": {
+      "asvs": null,
+      "clauses": {
+        "P08-sup2.c1": {
+          "end": 2426,
+          "kind": "content",
+          "sha256": "16b30c59c969d5ea0785ef88c1dbc2c6c57b3670bd7030f357788ce85d70187c",
+          "start": 2014
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 2426,
+        "sha256": "16b30c59c969d5ea0785ef88c1dbc2c6c57b3670bd7030f357788ce85d70187c",
+        "start": 2014
+      }
+    },
+    "P09-alt-t2": {
+      "asvs": null,
+      "clauses": {
+        "P09-alt-t2.c1": {
+          "end": 1105,
+          "kind": "content",
+          "sha256": "a06eae510e6e593adf0dd737c06d9ed1bef570fbb844c774e7fd63dc86b316c7",
+          "start": 970
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 1105,
+        "sha256": "a06eae510e6e593adf0dd737c06d9ed1bef570fbb844c774e7fd63dc86b316c7",
+        "start": 970
+      }
+    },
+    "P09-benchmark": {
+      "asvs": null,
+      "clauses": {
+        "P09-benchmark.c1": {
+          "end": 11724,
+          "kind": "content",
+          "sha256": "2c19f635736ee03753bf238616705657dad19e84f78646ebe35e9714b826dbdc",
+          "start": 11415
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 11773,
+        "sha256": "6c3d25c94766e4a9b8a9f73b36b8360d337683099aed2665b145f5f7313796fc",
+        "start": 11415
+      }
+    },
+    "P09-eu1": {
+      "asvs": {
+        "identifier": "11.4.2",
+        "level": 2
+      },
+      "clauses": {
+        "P09-eu1.c1": {
+          "end": 8061,
+          "kind": "content",
+          "sha256": "3deb3272cf1cb0ae0416fdddabd1c00a078817b5da4a3a69fc61e95c55d1f005",
+          "start": 7687
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x20-V11-Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 8061,
+        "sha256": "3deb3272cf1cb0ae0416fdddabd1c00a078817b5da4a3a69fc61e95c55d1f005",
+        "start": 7687
+      }
+    },
+    "P09-eu2a": {
+      "asvs": null,
+      "clauses": {
+        "P09-eu2a.c1": {
+          "end": 13924,
+          "kind": "content",
+          "sha256": "b7df52574eba8efae2455ddce3ae2cc926af1d673468d95c8df52dc88c0272b2",
+          "start": 13892
+        },
+        "P09-eu2a.c2": {
+          "end": 13960,
+          "kind": "content",
+          "sha256": "4adf17a21c0251744c56b6152514e92e7aeb0aeb69d5bf6d75d1c102c1749b93",
+          "start": 13928
+        },
+        "P09-eu2a.c3": {
+          "end": 13996,
+          "kind": "content",
+          "sha256": "6a822130f258d9787d401c69e7a4e81312a213b444ff80a64a0821cd39127c5b",
+          "start": 13964
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x92-Appendix-C_Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 14002,
+        "sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+        "start": 13825
+      }
+    },
+    "P09-eu2b": {
+      "asvs": null,
+      "clauses": {
+        "P09-eu2b.c1": {
+          "end": 16043,
+          "kind": "content",
+          "sha256": "b7df52574eba8efae2455ddce3ae2cc926af1d673468d95c8df52dc88c0272b2",
+          "start": 16011
+        },
+        "P09-eu2b.c2": {
+          "end": 16079,
+          "kind": "content",
+          "sha256": "4adf17a21c0251744c56b6152514e92e7aeb0aeb69d5bf6d75d1c102c1749b93",
+          "start": 16047
+        },
+        "P09-eu2b.c3": {
+          "end": 16115,
+          "kind": "content",
+          "sha256": "6a822130f258d9787d401c69e7a4e81312a213b444ff80a64a0821cd39127c5b",
+          "start": 16083
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x92-Appendix-C_Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 16121,
+        "sha256": "0b6307606fe9df91de7d4d6a7ed0e5eeb5af7d16ce3f0a05e8298846f3836e48",
+        "start": 15944
+      }
+    },
+    "P09-eu3": {
+      "asvs": null,
+      "clauses": {
+        "P09-eu3.argon2i-t1": {
+          "end": 11828,
+          "kind": "condition",
+          "sha256": "138963dd7a75af8e964ba3afa02ed619f70dee9723576faf43d42f1b4807ab2f",
+          "start": 11805
+        },
+        "P09-eu3.argon2i-t2": {
+          "end": 11883,
+          "kind": "condition",
+          "sha256": "138963dd7a75af8e964ba3afa02ed619f70dee9723576faf43d42f1b4807ab2f",
+          "start": 11860
+        },
+        "P09-eu3.t1": {
+          "end": 11803,
+          "kind": "content",
+          "sha256": "af4c8663dcaff01be2f7f54e11576576d5c0183e2cd0f05297b131cbfab971d6",
+          "start": 11777
+        },
+        "P09-eu3.t2": {
+          "end": 11858,
+          "kind": "content",
+          "sha256": "c936b65efb1d7237c9581808c8ccdbed827686eb76e7e305cc27195193b6e0ee",
+          "start": 11832
+        },
+        "P09-eu3.t3": {
+          "end": 11913,
+          "kind": "content",
+          "sha256": "e7c8f378d8eb4eb3ac4982718215752df8a76103ec22ccc6c306e81e6de57b4c",
+          "start": 11885
+        },
+        "P09-eu3.t4": {
+          "end": 11940,
+          "kind": "content",
+          "sha256": "6df3ba019a7af5f4913ba37c76f48548cb0e6d0cd777f4394e50ab034dd7e0f1",
+          "start": 11914
+        },
+        "P09-eu3.t5": {
+          "end": 11967,
+          "kind": "content",
+          "sha256": "492b5f4410034f17077991805e464b9cd600de285b879d3f3faa4d78466e0969",
+          "start": 11941
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 12098,
+        "sha256": "87be9489cc58862c0dc67407cbba7314eb58ce32e249621a8fc294ed64fa9e27",
+        "start": 11415
+      }
+    },
+    "P09-sup1": {
+      "asvs": null,
+      "clauses": {
+        "P09-sup1.c1": {
+          "end": 11413,
+          "kind": "content",
+          "sha256": "2f4c432f056427c5a68f02a0d5afc5f940f1d11ae271bdf76676b00902c9c381",
+          "start": 10700
+        }
+      },
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 11413,
+        "sha256": "8b0c45e1a76826fd200fc1fb8517445ad268734572994ff593230e6760cf1b69",
+        "start": 10686
+      }
+    },
+    "P10-eu1a": {
+      "asvs": null,
+      "clauses": {
+        "P10-eu1a.mac": {
+          "end": 5889,
+          "kind": "content",
+          "sha256": "6937a2c9ac8de5b3b6b853df52ff9a01592f21399c405496a18385640e80ca40",
+          "start": 5673
+        },
+        "P10-eu1a.sig": {
+          "end": 5672,
+          "kind": "content",
+          "sha256": "71282b10bc2b30dcfe2b057ffc5a7e8e203da25dea47d95e19fdbf73db302851",
+          "start": 5376
+        }
+      },
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 5889,
+        "sha256": "eea19fd9b8a198331f1e1de09b6efcc006b9f368e48521be57485dba4e2823ca",
+        "start": 5298
+      }
+    },
+    "P10-eu1b": {
+      "asvs": null,
+      "clauses": {
+        "P10-eu1b.c1": {
+          "end": 6205,
+          "kind": "content",
+          "sha256": "6708e6180101d8e708a79b59b10eec624de06a2e1d3f407c62b848ec08fdb51e",
+          "start": 5983
+        },
+        "P10-eu1b.c2": {
+          "end": 6376,
+          "kind": "content",
+          "sha256": "1888632e5a2a1c3c001ce6c1e35b4944523a0e2bf93531e0204921221b31b59f",
+          "start": 6206
+        },
+        "P10-eu1b.c3": {
+          "end": 6757,
+          "kind": "content",
+          "sha256": "2981d90b3e621a566a2f5e1ade1ce5ff38372465309a20b67cf5e5035822e974",
+          "start": 6377
+        }
+      },
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 6757,
+        "sha256": "d00ab5e11e8aac334d79471a48e9effe2ac6ed5c0b9594d831f53d38f491f7b2",
+        "start": 5950
+      }
+    },
+    "P10-eu1c": {
+      "asvs": null,
+      "clauses": {
+        "P10-eu1c.c1": {
+          "end": 6973,
+          "kind": "content",
+          "sha256": "44cfa9fcb8bee0236945f0ab9da892db508a5284dcb8117cc70dfe3b32b143a1",
+          "start": 6778
+        },
+        "P10-eu1c.c2": {
+          "end": 7108,
+          "kind": "condition",
+          "sha256": "c2d109a06495fd5603591de3a0a1bbd4250cebb7f9e9ce722091a4ff4556312a",
+          "start": 6974
+        }
+      },
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 7200,
+        "sha256": "0e62ad0dca42da4f6840e5d9a3bf4740558606d429b11b3efe71cd37fa3898b3",
+        "start": 6759
+      }
+    },
+    "P10-eu2": {
+      "asvs": {
+        "identifier": "9.1.2",
+        "level": 1
+      },
+      "clauses": {
+        "P10-eu2.c0": {
+          "end": 1451,
+          "kind": "content",
+          "sha256": "2c7c9cff381ea11e39d887540c156e33a8f8088abcc69c71cfe1d6393317180f",
+          "start": 1343
+        },
+        "P10-eu2.c1": {
+          "end": 1603,
+          "kind": "condition",
+          "sha256": "7a4f551686c8250f1e136208c6e0a1586ae0296d081fcdfbe79fe98c7aff6054",
+          "start": 1565
+        },
+        "P10-eu2.c2": {
+          "end": 1716,
+          "kind": "condition",
+          "sha256": "e8da5ba50657f88855227f00640e81bde8fabd0d4da66d81af90efa2932df3f5",
+          "start": 1505
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x18-V9-Self-contained-Tokens.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 1722,
+        "sha256": "af422f148fa9e514c47cddc7cc6f911d620b7d121691148ec15db94fe80592f5",
+        "start": 1317
+      }
+    },
+    "P10-eu3": {
+      "asvs": {
+        "identifier": "9.2.4",
+        "level": 2
+      },
+      "clauses": {
+        "P10-eu3.c1": {
+          "end": 3645,
+          "kind": "content",
+          "sha256": "01959359378aad668d86a3ba74014bda69521cb879b71fef86a189f8761f717c",
+          "start": 3460
+        },
+        "P10-eu3.c2": {
+          "end": 3893,
+          "kind": "condition",
+          "sha256": "3c063b6596e1a889c9b48ba6de74df95bdc2ba024ecfc8c9de40126e0fdddc2f",
+          "start": 3719
+        }
+      },
+      "document": {
+        "path": "5.0/en/0x18-V9-Self-contained-Tokens.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "span": {
+        "end": 3899,
+        "sha256": "71392171b7260f08794cd8decb159db767d355f6e3fbcc63c9a3f1945a5e510b",
+        "start": 3433
+      }
+    },
+    "P10-mac-checklist": {
+      "asvs": null,
+      "clauses": {
+        "P10-mac-checklist.disclosure": {
+          "end": 10484,
+          "kind": "condition",
+          "sha256": "0d5f593b7d175f7ac1ff7c3bc4fe566579c36edca657580eaa384565ac93e30e",
+          "start": 10451
+        },
+        "P10-mac-checklist.separation": {
+          "end": 10193,
+          "kind": "content",
+          "sha256": "7c3cb6c28a66bf8776c38679da0acff086f8ec60fbc74dad7661bf19f0afe53a",
+          "start": 10088
+        }
+      },
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 10484,
+        "sha256": "33814d1fb8310ed4956577029c0b12f89ee3c9d8323b1e3a5dfd6a30c87fbe04",
+        "start": 10088
+      }
+    },
+    "P10-rest-algorithm": {
+      "asvs": null,
+      "clauses": {
+        "P10-rest-algorithm.c1": {
+          "end": 5445,
+          "kind": "content",
+          "sha256": "327070f8ce6661a3098627844973c4a37c42a176c6d8a9bcfd174166411f9d27",
+          "start": 5249
+        }
+      },
+      "document": {
+        "path": "cheatsheets/REST_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 5585,
+        "sha256": "8556b0921f45d88861613188c71de192f1cc2ba3ff5c787181e3eaf37ccfa5ca",
+        "start": 5247
+      }
+    },
+    "P10-rest-none": {
+      "asvs": null,
+      "clauses": {
+        "P10-rest-none.c1": {
+          "end": 4561,
+          "kind": "content",
+          "sha256": "93ae625d95fc601039e4c360eb47f25d7ad55f77927b3c45478b18598e26a2f4",
+          "start": 4441
+        }
+      },
+      "document": {
+        "path": "cheatsheets/REST_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 4561,
+        "sha256": "93ae625d95fc601039e4c360eb47f25d7ad55f77927b3c45478b18598e26a2f4",
+        "start": 4441
+      }
+    },
+    "P10-rest-shared-key": {
+      "asvs": null,
+      "clauses": {
+        "P10-rest-shared-key.c1": {
+          "end": 4849,
+          "kind": "content",
+          "sha256": "eaffb6f419098bf09ff3af39ebc5658032f13df9502a1449a6b97c6935f70858",
+          "start": 4718
+        }
+      },
+      "document": {
+        "path": "cheatsheets/REST_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 5143,
+        "sha256": "22a51f30436a7090b85cd39477ef248d425db172c5cee809c6b4802b7dd1e94c",
+        "start": 4718
+      }
+    },
+    "P10-sup1": {
+      "asvs": null,
+      "clauses": {
+        "P10-sup1.c1": {
+          "end": 16249,
+          "kind": "content",
+          "sha256": "0b9599f0b5670bdfee13f94c8fdb6a53f5f38c69014da21ddb489cd790f9b949",
+          "start": 15970
+        }
+      },
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 16862,
+        "sha256": "800465f746848861bfc3ea8d1bb635f2610200b73a530ccec88d147a990f4af3",
+        "start": 15946
+      }
+    },
+    "P10-sup2": {
+      "asvs": null,
+      "clauses": {
+        "P10-sup2.c1": {
+          "end": 21900,
+          "kind": "content",
+          "sha256": "efe6a3e76a8fdd73bd0441e78bdf7f81baff22b6faa0e28a3c372f50503290fa",
+          "start": 21464
+        }
+      },
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 21974,
+        "sha256": "733ff0a93dc86b0ce8d6be145ed3798496df6df0721efec7c88b8e8582a6939c",
+        "start": 21004
+      }
+    },
+    "P10-sup3": {
+      "asvs": null,
+      "clauses": {
+        "P10-sup3.c1": {
+          "end": 10484,
+          "kind": "content",
+          "sha256": "33814d1fb8310ed4956577029c0b12f89ee3c9d8323b1e3a5dfd6a30c87fbe04",
+          "start": 10088
+        }
+      },
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "span": {
+        "end": 10705,
+        "sha256": "68874a936344aa58b59cc7c4802b82f405a0d0c0c81a76ac8367e6f1448f3fb4",
+        "start": 9856
+      }
+    }
+  },
+  "queries": {
+    "P01": {
+      "aspects": {
+        "P01-A1": [
+          "P01-E1"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": false,
+        "exact_identifier": true,
+        "intent": "policy",
+        "multi_aspect": false,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": false,
+        "source_scope": "asvs_only"
+      },
+      "family": "v6_oob_pstn_sms",
+      "groups": {
+        "P01-E1": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P01-eu1.c1",
+                "P01-eu1.c2",
+                "P01-eu1.c3",
+                "P01-eu1.c4"
+              ],
+              "content": [
+                "P01-eu1.c0"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P01-E_sup": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P01-sup1.c1",
+                "P01-sup1.c2"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P01-carrier-mitigations": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P01-sup3.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P01-restricted-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P01-sup2.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [
+        "8a54c07f-f780-5483-abf1-94737ba1aba8"
+      ],
+      "irrelevant_clauses": [],
+      "question": "What conditions must an application satisfy to deliver OTPs via phone or SMS under ASVS 6.6.1, and when is PSTN/SMS prohibited?",
+      "split": "pilot"
+    },
+    "P02": {
+      "aspects": {
+        "P02-A1": [
+          "P02-E1"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": false,
+        "exact_identifier": false,
+        "intent": "policy",
+        "multi_aspect": false,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": false,
+        "source_scope": "asvs_only"
+      },
+      "family": "v3_origin_separation_csrf",
+      "groups": {
+        "P02-E1": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P02-eu1.c1",
+                "P02-eu1.c3"
+              ],
+              "content": [
+                "P02-eu1.c2"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P02-E_sup1": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P02-sup1.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P02-E_sup2": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P02-sup2.c1"
+              ]
+            },
+            {
+              "conditions": [],
+              "content": [
+                "P02-sup3.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [
+        "f89ff467-578b-5b16-b71c-66f7ade0e89c"
+      ],
+      "irrelevant_clauses": [],
+      "question": "Under ASVS, what validation controls are required if an application does not rely on CORS preflight to prevent disallowed cross-origin requests to sensitive functionality?",
+      "split": "pilot"
+    },
+    "P03": {
+      "aspects": {
+        "P03-A1": [
+          "P03-E1"
+        ],
+        "P03-A2": [
+          "P03-E2"
+        ],
+        "P03-A3": [
+          "P03-E3"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": false,
+        "exact_identifier": false,
+        "intent": "howto",
+        "multi_aspect": true,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": true,
+        "source_scope": "cheatsheets_only"
+      },
+      "family": "cs_mfa_totp_validation",
+      "groups": {
+        "P03-E1": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P03-eu1.c1",
+                "P03-eu1.c2"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P03-E2": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P03-eu2.c2"
+              ],
+              "content": [
+                "P03-eu2.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P03-E3": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P03-eu3.c2",
+                "P03-eu3.c3"
+              ],
+              "content": [
+                "P03-eu3.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P03-E_sup": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P03-sup1.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P03-asvs-once": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P03-sup2.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [
+        "1cc9a6e0-3579-5913-8550-43ba18713892"
+      ],
+      "irrelevant_clauses": [],
+      "question": "According to the OWASP Multifactor Authentication Cheat Sheet, how should TOTP seeds be stored, how should validation handle network delay and per-token clock drift, and how should code replay be stopped including what attack it fails to prevent?",
+      "split": "pilot"
+    },
+    "P04": {
+      "aspects": {
+        "P04-A1": [
+          "P04-E1"
+        ],
+        "P04-A2": [
+          "P04-E2"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": false,
+        "exact_identifier": false,
+        "intent": "deadline",
+        "multi_aspect": true,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": true,
+        "source_scope": "asvs_only"
+      },
+      "family": "v10_oauth_auth_code_lifetime",
+      "groups": {
+        "P04-E1": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P04-eu1.c2"
+              ],
+              "content": [
+                "P04-eu1.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P04-E2": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P04-eu2.c0",
+                "P04-eu2.c2"
+              ],
+              "content": [
+                "P04-eu2.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        }
+      },
+      "irrelevant_chunks": [
+        "470178dd-6635-5837-8eaa-c6f148917830",
+        "c1338583-c9b4-57a9-ad72-7b3d7802e4e7"
+      ],
+      "irrelevant_clauses": [],
+      "question": "Under ASVS, what is the maximum allowed lifetime for an OAuth authorization code across L1/L2 versus L3 applications, and how must the authorization server respond if an already-used code is resubmitted?",
+      "split": "pilot"
+    },
+    "P05": {
+      "aspects": {
+        "P05-A1": [
+          "P05-E1"
+        ],
+        "P05-A2": [
+          "P05-E2"
+        ],
+        "P05-A3": [
+          "P05-E3"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": false,
+        "exact_identifier": false,
+        "intent": "howto",
+        "multi_aspect": true,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": true,
+        "source_scope": "cheatsheets_only"
+      },
+      "family": "cs_session_token_verifier_split",
+      "groups": {
+        "P05-E1": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P05-eu1.c2"
+              ],
+              "content": [
+                "P05-eu1.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P05-E2": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P05-eu2.c2"
+              ],
+              "content": [
+                "P05-eu2.c1",
+                "P05-eu2.c3"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P05-E3": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P05-eu3.c2",
+                "P05-eu3.c3"
+              ],
+              "content": [
+                "P05-eu3.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P05-E_sup": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P05-sup1.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [],
+      "irrelevant_clauses": [],
+      "question": "When protecting against read-only session-store or backup disclosure, how does OWASP recommend splitting and hashing random server-side session tokens, what CSPRNG entropy and comparison rules apply, and which threats remain out of scope?",
+      "split": "pilot"
+    },
+    "P06": {
+      "aspects": {
+        "P06-A1": [
+          "P06-E1"
+        ],
+        "P06-A2": [
+          "P06-E2"
+        ],
+        "P06-A3": [
+          "P06-E3",
+          "P06-E4"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": true,
+        "exact_identifier": true,
+        "intent": "howto",
+        "multi_aspect": true,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": true,
+        "source_scope": "cross_source"
+      },
+      "family": "file_upload_type_validation",
+      "groups": {
+        "P06-E1": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P06-eu1.c3",
+                "P06-eu1.c4"
+              ],
+              "content": [
+                "P06-eu1.c1",
+                "P06-eu1.c2"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P06-E2": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P06-eu2.c1"
+              ],
+              "content": [
+                "P06-eu2.c2a",
+                "P06-eu2.c2b",
+                "P06-eu2.c2c",
+                "P06-eu2.c2d",
+                "P06-eu2.c3",
+                "P06-eu2.c4"
+              ]
+            },
+            {
+              "conditions": [
+                "P06-alt-decoding.c1"
+              ],
+              "content": [
+                "P06-eu2.c2a",
+                "P06-eu2.c2b",
+                "P06-eu2.c2c",
+                "P06-eu2.c2d",
+                "P06-eu2.c3",
+                "P06-eu2.c4"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P06-E3": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P06-eu3a.c2"
+              ],
+              "content": [
+                "P06-eu3a.c1"
+              ]
+            },
+            {
+              "conditions": [
+                "P06-eu3a.c2"
+              ],
+              "content": [
+                "P06-spoof-summary.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P06-E4": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P06-eu3b.c1"
+              ],
+              "content": [
+                "P06-eu3b.c0"
+              ]
+            }
+          ],
+          "role": "required"
+        }
+      },
+      "irrelevant_chunks": [
+        "5f24b965-a8e8-54fd-b0b5-ef3894b5a6bf"
+      ],
+      "irrelevant_clauses": [],
+      "question": "When validating uploaded files, what extension and content checks does ASVS 5.2.2 require for L1 versus L2+ applications, what filename validation bypasses must be prevented, and why are Content-Type headers and file signatures insufficient alone?",
+      "split": "pilot"
+    },
+    "P07": {
+      "aspects": {
+        "P07-A1": [
+          "P07-E1"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": false,
+        "cross_source": false,
+        "exact_identifier": false,
+        "intent": "definition",
+        "multi_aspect": false,
+        "multi_constraint": false,
+        "overlap_or_dup_risk": true,
+        "source_scope": "asvs_only"
+      },
+      "family": "asvs_glossary_security_architecture",
+      "groups": {
+        "P07-E1": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P07-eu1.c1",
+                "P07-eu1.c2"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P07-E_sup": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P07-sup1.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [
+        "138ef9ed-1108-5699-b157-e52bc541eb12",
+        "7c73ceaa-489b-52e4-9d91-45463af12909"
+      ],
+      "irrelevant_clauses": [],
+      "question": "How does the ASVS glossary define Security Architecture?",
+      "split": "pilot"
+    },
+    "P08": {
+      "aspects": {
+        "P08-A1": [
+          "P08-E1"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": false,
+        "exact_identifier": false,
+        "intent": "definition",
+        "multi_aspect": false,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": false,
+        "source_scope": "cheatsheets_only"
+      },
+      "family": "cs_terminology_escaping",
+      "groups": {
+        "P08-E1": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P08-eu1.c3"
+              ],
+              "content": [
+                "P08-eu1.c1",
+                "P08-eu1.c2"
+              ]
+            },
+            {
+              "conditions": [
+                "P08-alt-sql.c3"
+              ],
+              "content": [
+                "P08-eu1.c1",
+                "P08-eu1.c2"
+              ]
+            },
+            {
+              "conditions": [
+                "P08-alt-sql-manual.c3"
+              ],
+              "content": [
+                "P08-eu1.c1",
+                "P08-eu1.c2"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P08-E_sup": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P08-sup1.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P08-asvs-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P08-sup2.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [
+        "b779cec0-3325-510b-b313-3f6c1f53e987"
+      ],
+      "irrelevant_clauses": [],
+      "question": "In security terminology, what is escaping, what is its purpose, and when should parameterized queries be used instead of escaped strings?",
+      "split": "pilot"
+    },
+    "P09": {
+      "aspects": {
+        "P09-A1": [
+          "P09-E1"
+        ],
+        "P09-A2": [
+          "P09-E2",
+          "P09-E3"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": true,
+        "exact_identifier": false,
+        "intent": "policy",
+        "multi_aspect": true,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": true,
+        "source_scope": "cross_source"
+      },
+      "family": "password_kdf_argon2id",
+      "groups": {
+        "P09-E1": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P09-eu1.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P09-E2": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P09-eu2a.c1",
+                "P09-eu2a.c2",
+                "P09-eu2a.c3"
+              ]
+            },
+            {
+              "conditions": [],
+              "content": [
+                "P09-eu2b.c1",
+                "P09-eu2b.c2",
+                "P09-eu2b.c3"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P09-E3": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P09-eu3.argon2i-t1",
+                "P09-eu3.argon2i-t2"
+              ],
+              "content": [
+                "P09-eu3.t1",
+                "P09-eu3.t2",
+                "P09-eu3.t3",
+                "P09-eu3.t4",
+                "P09-eu3.t5"
+              ]
+            },
+            {
+              "conditions": [
+                "P09-eu3.argon2i-t1",
+                "P09-eu3.argon2i-t2"
+              ],
+              "content": [
+                "P09-alt-t2.c1",
+                "P09-eu3.t1",
+                "P09-eu3.t3",
+                "P09-eu3.t4",
+                "P09-eu3.t5"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P09-E_sup": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P09-sup1.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P09-benchmark-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P09-benchmark.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [
+        "8671a758-899a-573e-8ce6-33af68f36dbc"
+      ],
+      "irrelevant_clauses": [],
+      "question": "Under ASVS 5.0 and OWASP password storage guidance, what computationally intensive KDF rule applies to password storage, what are the minimum Argon2id parameter configurations as t varies from 1 to 5, and which settings must never be used with Argon2i?",
+      "split": "pilot"
+    },
+    "P10": {
+      "aspects": {
+        "P10-A1": [
+          "P10-E1",
+          "P10-E2",
+          "P10-E3"
+        ],
+        "P10-A2": [
+          "P10-E4",
+          "P10-E5"
+        ]
+      },
+      "attributes": {
+        "annotation_status": "model-annotated, provisionally validated",
+        "conditional": true,
+        "cross_source": true,
+        "exact_identifier": false,
+        "intent": "comparison",
+        "multi_aspect": true,
+        "multi_constraint": true,
+        "overlap_or_dup_risk": true,
+        "source_scope": "cross_source"
+      },
+      "family": "jwt_signatures_vs_mac_controls",
+      "groups": {
+        "P10-E1": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-eu1a.mac",
+                "P10-eu1a.sig"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P10-E2": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-eu1b.c1",
+                "P10-eu1b.c2",
+                "P10-eu1b.c3"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P10-E3": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P10-eu1c.c2"
+              ],
+              "content": [
+                "P10-eu1c.c1"
+              ]
+            },
+            {
+              "conditions": [
+                "P10-mac-checklist.disclosure"
+              ],
+              "content": [
+                "P10-mac-checklist.separation"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P10-E4": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P10-eu2.c1",
+                "P10-eu2.c2"
+              ],
+              "content": [
+                "P10-eu2.c0"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P10-E5": {
+          "alternatives": [
+            {
+              "conditions": [
+                "P10-eu3.c2"
+              ],
+              "content": [
+                "P10-eu3.c1"
+              ]
+            }
+          ],
+          "role": "required"
+        },
+        "P10-E_sup": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-sup1.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P10-mac-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-sup3.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P10-rest-algorithm-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-rest-algorithm.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P10-rest-none-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-rest-none.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P10-rest-shared-key-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-rest-shared-key.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        },
+        "P10-substitution-context": {
+          "alternatives": [
+            {
+              "conditions": [],
+              "content": [
+                "P10-sup2.c1"
+              ]
+            }
+          ],
+          "role": "supporting"
+        }
+      },
+      "irrelevant_chunks": [],
+      "irrelevant_clauses": [],
+      "question": "Compare digital signatures and MACs for authenticating signed JWTs with respect to secret sharing, public URI key distribution, per-audience secret or audience-claim restrictions, algorithm allowlisting to prevent key confusion, and post-quantum implications.",
+      "split": "pilot"
+    }
+  },
+  "sources": {
+    "asvs": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+    "cheatsheets": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89"
+  },
+  "version": 1
+}

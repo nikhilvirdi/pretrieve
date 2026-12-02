@@ -11,7 +11,7 @@ uv run python -m app.ingestion.ingest
 
 The acquisition module fetches the pinned revisions into `data/corpus/asvs/` and `data/corpus/cheatsheets/`. Both directories are Git-ignored. It verifies the commit and working-tree status of each checkout on subsequent runs.
 
-Ingestion uses `QDRANT_URL` from the environment or `.env`. Its local default is `http://localhost:6333`. Set `--batch-size` on the ingestion command to change the default of 32.
+Ingestion uses `QDRANT_URL` from the environment or `.env`. Its local default is `http://127.0.0.1:6333`. Set `--batch-size` on the ingestion command to change the default of 32.
 
 ## Sources and attribution
 
@@ -43,11 +43,11 @@ uv run python -m app.ingestion.ingest --rebuild
 
 ## Inspect Qdrant
 
-Open `http://localhost:6333/dashboard` or run the following commands to inspect the collection and count ASVS points.
+Open `http://127.0.0.1:6333/dashboard` or run the following commands to inspect the collection and count ASVS points.
 
 ```bash
-curl -fsS http://localhost:6333/collections/pretrieve_docs
-curl -fsS http://localhost:6333/collections/pretrieve_docs/points/count \
+curl -fsS http://127.0.0.1:6333/collections/pretrieve_docs
+curl -fsS http://127.0.0.1:6333/collections/pretrieve_docs/points/count \
   -H 'Content-Type: application/json' \
   --data '{"exact":true,"filter":{"must":[{"key":"metadata.source","match":{"value":"asvs"}}]}}'
 ```

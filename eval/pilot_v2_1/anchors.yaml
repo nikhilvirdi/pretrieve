@@ -1,0 +1,276 @@
+# Model-annotated and provisionally validated. Selectors are exact pinned source spans.
+# A selector is a whole line, an inclusive line range, a line substring, or a line with start/end cues.
+units:
+  P01-eu1:
+    clauses:
+      P01-eu1.c0: [content, [123, "Verify that authentication mechanisms", "are offered only when"]]
+      P01-eu1.c1: [condition, [123, "the phone number has previously been validated"]]
+      P01-eu1.c2: [condition, [123, "alternate stronger methods", "are also offered"]]
+      P01-eu1.c3: [condition, [123, "the service provides information on their security risks to users"]]
+      P01-eu1.c4: [condition, [123, "For L3 applications, phone and SMS must not be available as options."]]
+  P01-sup1:
+    clauses:
+      P01-sup1.c1: [content, [117, "Unsafe out-of-band authentication mechanisms such as e-mail and VOIP are not permitted."]]
+      P01-sup1.c2: [content, [117, "PSTN and SMS authentication", "a cryptographic mechanism, or similar."]]
+  P01-sup2:
+    group: P01-restricted-context
+    clauses:
+      P01-sup2.c1: [content, [316, "NIST SP 800-63B-4 designates SMS and PSTN-delivered codes as a *restricted* authenticator because of SS7 interception, SIM-swap, and number-porting attacks."]]
+  P01-sup3:
+    group: P01-carrier-mitigations
+    clauses:
+      P01-sup3.c1: [content, [537, 539]]
+  P02-eu1:
+    clauses:
+      P02-eu1.c1: [condition, [62, "if the application does not rely", "use sensitive functionality"]]
+      P02-eu1.c2: [content, [62, "these requests are validated to ensure they originate from the application itself."]]
+      P02-eu1.c3: [condition, [62, "using and validating anti-forgery tokens", "not CORS-safelisted request-header fields."]]
+  P02-sup1:
+    clauses:
+      P02-sup1.c1: [content, [58, "The key protections here", "the CORS preflight mechanism."]]
+  P02-sup2:
+    clauses:
+      P02-sup2.c1: [content, [12, "Some cross-origin requests", "if the response can't be read"]]
+  P02-sup3:
+    clauses:
+      P02-sup3.c1: [content, [236, "When a", "to any origin."]]
+  P03-eu1:
+    clauses:
+      P03-eu1.c1: [content, [103, "Store TOTP seeds encrypted", "while verifying a code"]]
+      P03-eu1.c2: [content, [103, "Never return the seed to the client after enrollment."]]
+  P03-eu2:
+    clauses:
+      P03-eu2.c1: [content, [104, "Accept the current time step and at most one previous step for network delay"]]
+      P03-eu2.c2: [condition, [104, "To handle clock drift", "widening the window for everyone"]]
+  P03-eu3:
+    clauses:
+      P03-eu3.c1: [content, [105, "Reject a code", "still inside the window"]]
+      P03-eu3.c2: [condition, [105, "store the last accepted time step", "can't both accept the same code."]]
+      P03-eu3.c3: [condition, [105, "This stops a code", "before the user submits it."]]
+  P03-sup1:
+    clauses:
+      P03-sup1.c1: [content, [101, "With TOTP", "Strict attempt limits still apply to TOTP verification."]]
+  P03-sup2:
+    group: P03-asvs-once
+    clauses:
+      P03-sup2.c1: [content, 104]
+  P04-eu1:
+    clauses:
+      P04-eu1.c1: [content, [91, "The maximum lifetime can be up to 10 minutes for L1 and L2 applications"]]
+      P04-eu1.c2: [condition, [91, "up to 1 minute for L3 applications."]]
+  P04-eu2:
+    clauses:
+      P04-eu2.c0: [condition, [90, "if the authorization server returns the authorization code in the authorization response"]]
+      P04-eu2.c1: [content, [90, "it can be used only once", "must reject a token request"]]
+      P04-eu2.c2: [condition, [90, "revoke any issued tokens related to the authorization code."]]
+  P05-eu1:
+    clauses:
+      P05-eu1.c1: [content, [89, "High entropy protects against guessing; it does not protect exposed tokens."]]
+      P05-eu1.c2: [condition, [89, "If read-only disclosure of the store is in your threat model, store a one-way verifier instead."]]
+  P05-eu2:
+    clauses:
+      P05-eu2.c1: [content, [91, "The cookie carries both values", "the full SHA-256 hash of the verifier."]]
+      P05-eu2.c2: [condition, [91, "On every request", "when creating and validating the session."]]
+      P05-eu2.c3: [content, [91, "A fast hash is sufficient for these random verifiers; password hashing algorithms are unnecessary."]]
+  P05-eu3:
+    clauses:
+      P05-eu3.c1: [content, 93]
+      P05-eu3.c2: [condition, [95, "Do not persist the raw verifier alongside its hash."]]
+      P05-eu3.c3: [condition, [95, "One-way storage protects against", "compromise of the application."]]
+  P05-sup1:
+    clauses:
+      P05-sup1.c1: [content, 37]
+  P06-eu1:
+    clauses:
+      P06-eu1.c1: [content, [22, "when the application accepts a file, either on its own or within an archive such as a zip file"]]
+      P06-eu1.c2: [content, [22, "it checks if the file extension", "specialized libraries for file content validation."]]
+      P06-eu1.c3: [condition, [22, "For L1, this can focus just on files which are used to make specific business or security decisions."]]
+      P06-eu1.c4: [condition, [22, "For L2 and up, this must apply to all files being accepted."]]
+  P06-eu2:
+    lines: [51, 58]
+    detach_conditions: [P06-eu2.c1]
+    clauses:
+      P06-eu2.c1: [condition, [51, "the validation occurs after decoding the filename"]]
+      P06-eu2.c2a: [content, 53]
+      P06-eu2.c2b: [content, 54]
+      P06-eu2.c2c: [content, 55]
+      P06-eu2.c2d: [content, 56]
+      P06-eu2.c3: [content, 57]
+      P06-eu2.c4: [content, 58]
+  P06-eu3a:
+    clauses:
+      P06-eu3a.c1: [content, [80, "The Content-Type for uploaded files is provided by the user", "it is trivial to spoof."]]
+      P06-eu3a.c2: [condition, [80, "Although it should not be relied upon for security", "the incorrect type."]]
+  P06-eu3b:
+    clauses:
+      P06-eu3b.c0: [content, 88]
+      P06-eu3b.c1: [condition, 90]
+  P06-sup1:
+    exclude: "Standalone referral has no substantive clause for this query."
+  P07-eu1:
+    clauses:
+      P07-eu1.c1: [content, [52, "An abstraction", "how security controls are used"]]
+      P07-eu1.c2: [content, [52, "identifies and describes the location and sensitivity", "application data."]]
+  P07-sup1:
+    clauses:
+      P07-sup1.c1: [content, 7]
+  P08-eu1:
+    detach_conditions: [P08-eu1.c3]
+    clauses:
+      P08-eu1.c1: [content, 30]
+      P08-eu1.c2: [content, 32]
+      P08-eu1.c3: [condition, 34]
+  P08-sup1:
+    clauses:
+      P08-sup1.c1: [content, 17]
+  P08-sup2:
+    group: P08-asvs-context
+    lines: [22, 22]
+    clauses:
+      P08-sup2.c1: [content, 22]
+  P09-eu1:
+    clauses:
+      P09-eu1.c1: [content, 67]
+  P09-eu2a:
+    clauses:
+      P09-eu2a.c1: [content, [185, "t = 1: m ≥ 47104 (46 MiB), p = 1"]]
+      P09-eu2a.c2: [content, [185, "t = 2: m ≥ 19456 (19 MiB), p = 1"]]
+      P09-eu2a.c3: [content, [185, "t ≥ 3: m ≥ 12288 (12 MiB), p = 1"]]
+  P09-eu2b:
+    clauses:
+      P09-eu2b.c1: [content, [209, "t = 1: m ≥ 47104 (46 MiB), p = 1"]]
+      P09-eu2b.c2: [content, [209, "t = 2: m ≥ 19456 (19 MiB), p = 1"]]
+      P09-eu2b.c3: [content, [209, "t ≥ 3: m ≥ 12288 (12 MiB), p = 1"]]
+  P09-eu3:
+    clauses:
+      P09-eu3.t1: [content, [112, "m=47104 (46 MiB), t=1, p=1"]]
+      P09-eu3.t2: [content, [113, "m=19456 (19 MiB), t=2, p=1"]]
+      P09-eu3.t3: [content, 114]
+      P09-eu3.t4: [content, 115]
+      P09-eu3.t5: [content, 116]
+      P09-eu3.argon2i-t1: [condition, [112, "Do not use with Argon2i"]]
+      P09-eu3.argon2i-t2: [condition, [113, "Do not use with Argon2i"]]
+  P09-sup1:
+    clauses:
+      P09-sup1.c1: [content, [106, 108]]
+  P10-eu1a:
+    clauses:
+      P10-eu1a.sig: [content, 88]
+      P10-eu1a.mac: [content, 89]
+  P10-eu1b:
+    clauses:
+      P10-eu1b.c1: [content, [95, 96]]
+      P10-eu1b.c2: [content, [97, 98]]
+      P10-eu1b.c3: [content, 99]
+  P10-eu1c:
+    clauses:
+      P10-eu1c.c1: [content, 103]
+      P10-eu1c.c2: [condition, 104]
+  P10-eu2:
+    clauses:
+      P10-eu2.c0: [content, [16, "only algorithms on an allowlist can be used to create and verify self-contained tokens, for a given context."]]
+      P10-eu2.c1: [condition, [16, "must not include the 'None' algorithm."]]
+      P10-eu2.c2: [condition, [16, "ideally only either symmetric or asymmetric algorithms", "prevent key confusion."]]
+  P10-eu3:
+    clauses:
+      P10-eu3.c1: [content, [30, "if a token issuer uses the same private key", "uniquely identifies the intended audiences."]]
+      P10-eu3.c2: [condition, [30, "If the audience identifier is dynamically provisioned", "audience impersonation."]]
+  P10-sup1:
+    clauses:
+      P10-sup1.c1: [content, 251]
+  P10-sup2:
+    group: P10-substitution-context
+    clauses:
+      P10-sup2.c1: [content, [331, "Where a key does speak", "calls this a substitution attack."]]
+  P10-sup3:
+    group: P10-mac-context
+    clauses:
+      P10-sup3.c1: [content, [146, 151]]
+
+additional_units:
+  P06-alt-decoding:
+    query: P06
+    file: cheatsheets/cheatsheets/Input_Validation_Cheat_Sheet.md
+    lines: [60, 60]
+    clauses:
+      P06-alt-decoding.c1: [condition, [60, "Validate filenames after protocol decoding"]]
+  P06-spoof-summary:
+    query: P06
+    file: cheatsheets/cheatsheets/File_Upload_Cheat_Sheet.md
+    lines: [11, 11]
+    clauses:
+      P06-spoof-summary.c1: [content, [11, "don't trust the [Content-Type header]", "as it can be spoofed"]]
+  P08-alt-sql:
+    query: P08
+    file: cheatsheets/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md
+    lines: [106, 109]
+    clauses:
+      P08-alt-sql.c3: [condition, [106, 109]]
+  P08-alt-sql-manual:
+    query: P08
+    file: cheatsheets/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md
+    lines: [139, 139]
+    clauses:
+      P08-alt-sql-manual.c3: [condition, 139]
+  P09-alt-t2:
+    query: P09
+    file: cheatsheets/cheatsheets/Password_Storage_Cheat_Sheet.md
+    lines: [11, 11]
+    clauses:
+      P09-alt-t2.c1: [content, 11]
+  P09-benchmark:
+    query: P09
+    file: cheatsheets/cheatsheets/Password_Storage_Cheat_Sheet.md
+    lines: [110, 110]
+    group: P09-benchmark-context
+    clauses:
+      P09-benchmark.c1: [content, [110, "Tune memory and iteration costs", "increasing parallelism is not a guarantee of slower password guessing."]]
+  P10-rest-none:
+    query: P10
+    file: cheatsheets/cheatsheets/REST_Security_Cheat_Sheet.md
+    lines: [46, 46]
+    group: P10-rest-none-context
+    clauses:
+      P10-rest-none.c1: [content, 46]
+  P10-rest-shared-key:
+    query: P10
+    file: cheatsheets/cheatsheets/REST_Security_Cheat_Sheet.md
+    lines: [50, 50]
+    group: P10-rest-shared-key-context
+    clauses:
+      P10-rest-shared-key.c1: [content, [50, "If MACs are used", "using the same key."]]
+  P10-rest-algorithm:
+    query: P10
+    file: cheatsheets/cheatsheets/REST_Security_Cheat_Sheet.md
+    lines: [54, 54]
+    group: P10-rest-algorithm-context
+    clauses:
+      P10-rest-algorithm.c1: [content, [54, "A relying party", "select the verification algorithm."]]
+  P10-mac-checklist:
+    query: P10
+    file: cheatsheets/cheatsheets/JSON_Web_Token_Cheat_Sheet.md
+    lines: [146, 151]
+    clauses:
+      P10-mac-checklist.separation: [content, [146, 147]]
+      P10-mac-checklist.disclosure: [condition, 151]
+
+additional_alternatives:
+  P06-E2:
+    - from_unit: P06-eu2
+      substitute: {P06-eu2.c1: P06-alt-decoding.c1}
+  P06-E3:
+    - from_unit: P06-eu3a
+      substitute: {P06-eu3a.c1: P06-spoof-summary.c1}
+  P08-E1:
+    - from_unit: P08-eu1
+      substitute: {P08-eu1.c3: P08-alt-sql.c3}
+    - from_unit: P08-eu1
+      substitute: {P08-eu1.c3: P08-alt-sql-manual.c3}
+  P09-E3:
+    - from_unit: P09-eu3
+      substitute: {P09-eu3.t2: P09-alt-t2.c1}
+  P10-E3:
+    - from_unit: P10-eu1c
+      substitute:
+        P10-eu1c.c1: P10-mac-checklist.separation
+        P10-eu1c.c2: P10-mac-checklist.disclosure
