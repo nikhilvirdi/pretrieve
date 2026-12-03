@@ -1,0 +1,73 @@
+name: Verify Pretrieve
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  serving:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      UV_PYTHON: 3.12.16
+      UV_PYTHON_DOWNLOADS: never
+      LANGFUSE_TRACING_ENABLED: "false"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.9"
+          enable-cache: false
+
+      - name: Install the pinned Python and locked development dependencies
+        run: |
+          UV_PYTHON_DOWNLOADS=automatic uv python install "${UV_PYTHON}"
+          uv sync --locked
+
+      - name: Check source and documentation
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked python .github/scripts/check_docs.py
+
+      - name: Acquire the pinned corpus and tokenizer
+        run: |
+          uv run --locked python -m app.ingestion.corpus
+          uv run --locked --group index-build hf download \
+            sentence-transformers/all-MiniLM-L6-v2 README.md config.json tokenizer.json \
+            tokenizer_config.json vocab.txt special_tokens_map.json \
+            --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 \
+            --local-dir build/lexical/tokenizer
+
+      - name: Build and verify the lexical artifact
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+        run: |
+          uv run --locked --offline --group index-build python -m app.lexical.build \
+            build/lexical/pretrieve-v1.zip --tokenizer build/lexical/tokenizer
+          uv sync --locked --offline
+          uv run --locked --offline pytest \
+            tests/test_health.py tests/test_query.py tests/test_lexical_production.py \
+            tests/test_production_boundary.py tests/test_serving_reliability.py
+
+      - name: Build the serving image and exercise HTTP without network access
+        run: |
+          docker compose config --quiet
+          docker build --tag pretrieve:ci .
+          docker run --rm -i --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            -e INFERENCE_PROVIDER=groq -e GROQ_API_KEY=local-test-double \
+            -e LANGFUSE_TRACING_ENABLED=false \
+            --entrypoint .venv/bin/python pretrieve:ci - < diagnostics/lexical_container.py
