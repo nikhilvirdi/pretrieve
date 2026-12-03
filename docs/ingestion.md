@@ -1,12 +1,14 @@
-# Corpus ingestion
+# Historical dense corpus ingestion
 
-Run these commands from the repository root with Git, Python 3.12, uv, and Docker Compose available.
+These commands build the historical dense collection. Use an isolated research project for ingestion and rebuilds. See the [offline lexical build](local-deployment.md#offline-index-build) for the production index.
+
+Run from the repository root with Git, Python 3.12, uv, and Docker Compose.
 
 ```bash
-uv sync --frozen
-docker compose up -d
-uv run python -m app.ingestion.corpus
-uv run python -m app.ingestion.ingest
+uv sync --locked --group research
+docker compose -p pretrieve-research -f compose.research.yml -f compose.local-data.yml up -d qdrant
+uv run --locked --group research python -m app.ingestion.corpus
+uv run --locked --group research python -m app.ingestion.ingest
 ```
 
 The acquisition module fetches the pinned revisions into `data/corpus/asvs/` and `data/corpus/cheatsheets/`. Both directories are Git-ignored. It verifies the commit and working-tree status of each checkout on subsequent runs.
@@ -38,7 +40,7 @@ Qdrant collection `pretrieve_docs` holds 5,195 dense 384-dimensional vectors wit
 Reruns upsert the same deterministic IDs. If the corpus changes and leaves obsolete points in the dedicated collection, run the explicit rebuild. It writes the current corpus before removing stale points.
 
 ```bash
-uv run python -m app.ingestion.ingest --rebuild
+uv run --locked --group research python -m app.ingestion.ingest --rebuild
 ```
 
 ## Inspect Qdrant

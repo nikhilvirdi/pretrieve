@@ -1,4 +1,6 @@
-# Phase 5 pipeline verification
+# Historical pipeline verification
+
+The endpoints, limits, and verification commands below refer to the original dense retrieval application. Run them only against the matching archived checkout. The current `/query` alias implements the [version 2 contract](api.md).
 
 ## API
 

@@ -1,4 +1,6 @@
-# Retrieval planner and plan cache
+# Historical retrieval planner and plan cache
+
+The interfaces below belong to the original retrieval-planning architecture. See the [research environment](research-environment.md) to run them with the historical Redis and Qdrant services.
 
 Call `get_or_create_plan` with a validated `QueryType` and the query.
 
@@ -30,13 +32,13 @@ Invalid JSON, wrong query types, and unsupported search modes raise `PlanCacheVa
 From the repository root, invalidate one plan by passing its query type. The return value is the number of removed keys.
 
 ```bash
-uv run python -c "from app.cache.plan_cache import invalidate_plan; from app.models.plan import QueryType; print(invalidate_plan(QueryType.POLICY))"
+uv run --locked --group research python -c "from app.cache.plan_cache import invalidate_plan; from app.models.plan import QueryType; print(invalidate_plan(QueryType.POLICY))"
 ```
 
 Omit the type to remove all five Pretrieve plan keys from the configured Redis database.
 
 ```bash
-uv run python -c "from app.cache.plan_cache import invalidate_plan; print(invalidate_plan())"
+uv run --locked --group research python -c "from app.cache.plan_cache import invalidate_plan; print(invalidate_plan())"
 ```
 
 The next query for a removed type generates a fresh plan. Invalidation coordinates with any in-progress fill for that type.
