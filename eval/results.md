@@ -36,7 +36,7 @@ Citation ID validity and exact abstentions are checked automatically for all ans
 - **Completeness** measures coverage of the requested reference elements. Score each measure 1 for full, 0.5 for partial, or 0 for absent, unsupported, or materially wrong.
 - **Abstention** is appropriate when the retrieved evidence cannot answer the question. A refusal lacks answer correctness and completeness credit. Grounding and citation support are inapplicable to an abstention.
 
-The implementing assistant rated answers by inspecting each response against the reference and retrieved text. This unblinded audit uses a single reviewer and no separate judge API. Reviewer judgments can favor explicit phrasing and can miss valid paraphrases. The small question sample, incomplete relevance labels, and provider variability limit comparisons. This evaluation does not test statistical significance or represent real-world user traffic.
+A single model-assisted reviewer rated answers against the reference and retrieved text. The review was unblinded and used no separate judge API. Reviewer judgments can favor explicit phrasing and can miss valid paraphrases. The small question sample, incomplete relevance labels, and provider variability limit comparisons. This evaluation does not test statistical significance or represent real-world user traffic.
 
 ### Reproduce the tables
 

@@ -2,7 +2,7 @@
 
 **Status: model-annotated and provisionally validated.** The review checked pinned sources and stored chunks. It used no independent human judgments and provides no inter-annotator agreement.
 
-The five supplied files are preserved verbatim. The source ZIP's SHA-256 is `0c2b409f4eabccfcc0d621d58eb53a681db5a21a2eccdf4014ba8ee8457d114f`. The reported tables and selected rank positions are available. Complete original rankings, candidate pools, judgment logs, and latency measurements were absent. [Original report](supplied/gemini-report.txt) · [Export limitations](supplied/EXPORT-NOTES.md) · [Reported measurements](supplied/reported-measurements.md)
+The five supplied files are preserved verbatim in the restricted research archive under their original paths. The source ZIP's SHA-256 is `0c2b409f4eabccfcc0d621d58eb53a681db5a21a2eccdf4014ba8ee8457d114f`. This report retains the measurement comparison. The preserved export included selected rank positions. Complete original rankings, candidate pools, judgment logs, and latency measurements were absent. The replay uses the supplied YAML and regression fixtures retained in this checkout.
 
 ## Corrections
 
