@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source_queue_sha256": "4f41ff685321dcdba4d5c6aecbab6e26a10281b3ad93a21f334cc9ddbf7e4c25",
+  "selection": "First ten distinct questions in the hash-ordered open final queue, using full passages of at most 780 characters. No method, rank or score was shown.",
+  "reviewer": "Codex model, manual semantic review. Independent human review pending.",
+  "decisions": [
+    {"query": "D06", "id": "175ef706-2602-556d-bcf4-d610497ef4c1", "label": "irrelevant", "reason": "Limits request rates and query cost. It gives neither resolver deadlines nor proxy timeout behavior or DataLoader deduplication."},
+    {"query": "D41", "id": "762a370e-a28f-553b-9419-0f59ea82bf99", "label": "irrelevant", "reason": "Configures extension content security policy rather than host permissions, optional URL access or reducing grants."},
+    {"query": "D20", "id": "e368e3bd-1a70-5c28-aca5-d8fbed940049", "label": "irrelevant", "reason": "Recommends dependency audits and maintained libraries. It gives no ASVS remediation schedule or routine-update deadline."},
+    {"query": "D49", "id": "42175b8d-6618-52c2-8a97-a1b78d6c80a9", "label": "irrelevant", "reason": "Describes testing and performance cautions without distinguishing the two result types or explaining truncated identifier results."},
+    {"query": "D15", "id": "ffed47a1-0c77-5f19-911b-122a891ddaab", "label": "irrelevant", "reason": "Defines escaping generally. It gives neither LDAP escaping rules, LDAP filter notation nor the encoder pitfalls in the question."},
+    {"query": "D21", "id": "df30ad8d-79cb-58e5-b2f9-263840ff5e8b", "label": "irrelevant", "reason": "Advises against storing sensitive data. It does not establish when existing data must be deleted or how ASVS sets that timing."},
+    {"query": "D40", "id": "3576021f-81c9-51f4-9d95-67a121d7763d", "label": "irrelevant", "reason": "Introduces the guide and threat categories without giving storage or preproduction verification controls."},
+    {"query": "D27", "id": "cf3958d2-1b62-5b2b-ba27-1dac0e50a24e", "label": "irrelevant", "reason": "Gives injection-prevention cautions for ORMs and names HQL. It neither defines ORM as the ASVS glossary does nor explains the requested HQL relationship."},
+    {"query": "D30", "id": "eaa139d1-b63d-5168-b50a-4cf305d4d1da", "label": "irrelevant", "reason": "Addresses the logging inventory in ASVS 16.1 and does not describe production debug modes or intentionally exposed endpoints."},
+    {"query": "D35", "id": "8fa8df73-bfcb-5982-b702-5eaee1a30260", "label": "irrelevant", "reason": "Lists gRPC monitoring metrics and alerts. It does not show the Go timeout example, deadline inheritance or the fallback budget."}
+  ]
+}

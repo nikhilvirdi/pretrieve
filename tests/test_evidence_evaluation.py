@@ -116,6 +116,7 @@ def fixture_data():
                     "difficulty": 2,
                 },
                 "groups": gold,
+                "required_conditions": {"managed-devices": ["key-scope", "alt-scope"]},
                 "aspects": {
                     "key": ["required-key"],
                     "notification": ["required-notice"],
@@ -129,6 +130,7 @@ def fixture_data():
                 "family": "notification",
                 "split": "dev",
                 "groups": {"required-notice": gold["required-notice"]},
+                "required_conditions": {},
             },
         },
     }
@@ -244,10 +246,10 @@ def test_composition_and_missing_condition(fixture_data):
     at = report["rows"][0]["at_k"]
     assert at["1"]["complete_clauses"] == []
     assert at["2"]["complete_clauses"] == ["key"]
-    assert at["2"]["metrics"]["conditional_completeness"] == 0
+    assert at["2"]["metrics"]["required_condition_coverage"] == 0
     assert at["2"]["metrics"]["evidence_recall"] == 0
     assert at["3"]["metrics"]["evidence_recall"] == 0.5
-    assert at["3"]["metrics"]["conditional_completeness"] == 1
+    assert at["3"]["metrics"]["required_condition_coverage"] == 1
     assert at["3"]["metrics"]["mrr"] == pytest.approx(1 / 3)
     assert at["4"]["metrics"]["evidence_recall"] == 1
     assert at["4"]["metrics"]["aspect_coverage"] == 1
@@ -315,6 +317,75 @@ def test_graded_ndcg_and_optional_evidence(fixture_data):
     ]
 
 
+def test_missing_primary_cannot_raise_required_condition_coverage(fixture_data):
+    data = fixture_data[0]
+    query = data["queries"]["q-test"]
+    query["groups"]["required-notice"] = deepcopy(query["groups"]["required-notice"])
+    data["evidence"]["unrelated"]["clauses"]["blue"]["kind"] = "condition"
+    query["irrelevant_clauses"] = []
+    query["groups"]["required-notice"]["alternatives"][0]["conditions"] = ["blue"]
+    query["required_conditions"]["blue-labels-only"] = ["blue"]
+    both, _ = evaluate_ranking(fixture_data, ["key", "condition", "notify"], [3])
+    missing, _ = evaluate_ranking(fixture_data, ["key", "condition"], [3])
+    empty, _ = evaluate_ranking(fixture_data, [], [3])
+    for result, primary, secondary in (
+        (both, (1, 2), (1, 2)),
+        (missing, (1, 2), (1, 1)),
+        (empty, (0, 2), (0, 0)),
+    ):
+        row = result["rows"][0]["at_k"]["3"]
+        for name, pair in (
+            ("required_condition_coverage", primary),
+            ("primary_evidence_conditioned_completeness", secondary),
+        ):
+            counts = row["completeness"][name]
+            assert (counts["numerator"], counts["denominator"]) == pair
+            assert row["metrics"][name] == (pair[0] / pair[1] if pair[1] else None)
+            assert (
+                result["aggregate"]["3"]["completeness"][name]["denominator"] == pair[1]
+            )
+
+
+def test_condition_witnesses_count_once_without_swapping_group_branches(fixture_data):
+    report, _ = evaluate_ranking(
+        fixture_data, ["key", "alt-condition", "condition"], [2, 3]
+    )
+    first = report["rows"][0]["at_k"]["2"]
+    second = report["rows"][0]["at_k"]["3"]
+    assert first["metrics"]["required_condition_coverage"] == 1
+    assert first["metrics"]["primary_evidence_conditioned_completeness"] == 0
+    assert first["metrics"]["evidence_recall"] == 0
+    assert second["completeness"]["required_condition_coverage"]["numerator"] == 1
+    assert second["metrics"]["primary_evidence_conditioned_completeness"] == 1
+
+
+@pytest.mark.parametrize(
+    "witnesses",
+    (
+        {},
+        {"unknown": ["key"]},
+        {"first": ["key-scope"], "second": ["alt-scope"]},
+        {"first": ["key-scope", "alt-scope"], "duplicate": ["key-scope"]},
+    ),
+)
+def test_condition_contract_rejects_missing_untyped_or_split_witnesses(
+    fixture_data, witnesses
+):
+    dataset = fixture_data[0]
+    dataset["queries"]["q-test"]["required_conditions"] = witnesses
+    with pytest.raises(ValidationError, match="condition|Condition"):
+        Dataset.model_validate(dataset)
+
+
+def test_required_source_authority_rejects_cross_source_alternative(fixture_data):
+    dataset = fixture_data[0]
+    dataset["queries"]["q-test"]["groups"]["required-key"]["authority_sources"] = [
+        "asvs"
+    ]
+    with pytest.raises(ValidationError, match="outside its declared authority"):
+        Dataset.model_validate(dataset)
+
+
 def test_empty_rankings_and_split_isolation(fixture_data):
     report, calls = evaluate_ranking(fixture_data, [], [1, 5], repeats=2, split="dev")
     assert calls == ["Who needs notice?"] * 2
@@ -329,7 +400,8 @@ def test_empty_rankings_and_split_isolation(fixture_data):
         "ndcg": 0.0,
         "mrr": 0.0,
         "aspect_coverage": None,
-        "conditional_completeness": None,
+        "required_condition_coverage": None,
+        "primary_evidence_conditioned_completeness": None,
         "evidence_redundancy": None,
         "context_tokens": 0,
         "judgment_coverage": None,

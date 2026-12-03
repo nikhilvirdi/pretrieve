@@ -1,0 +1,37 @@
+{
+  "status": "historical diagnostic only",
+  "runs": {
+    "retrieval-ablation-20261130.json": {
+      "archive": "retrieval-ablation-20261130.json.gz",
+      "original_sha256": "a8df92bafc50394d41d662988fb53b6e3a1e87346099b95b4082c5705ec03a85",
+      "archive_sha256": "befa018aed04aa167634e9361fc02fcd060e9f17625d3d11cc9b5ea31e0f3199",
+      "bytes_uncompressed": 9796377,
+      "trials": 2700,
+      "order_seed": 20261130
+    },
+    "retrieval-ablation-20261137.json": {
+      "archive": "retrieval-ablation-20261137.json.gz",
+      "original_sha256": "8fe05568a2e6281bc7aa015465bdfeaaa80e50b4613d0dbd9822c73683fdcd58",
+      "archive_sha256": "bb703df61614bec5789019dfb185b7ead0d6f1950e30f3e53f61cd85fc97c227",
+      "bytes_uncompressed": 2395457,
+      "trials": 600,
+      "order_seed": 20261137
+    },
+    "ablation-20261130-verified.json": {
+      "archive": "ablation-20261130-verified.json.gz",
+      "original_sha256": "1a1c08dc286e4db987f4377ade5dac5c61f67f819fb7f2d7a279c8af1f4bd50f",
+      "archive_sha256": "a32b055b9d0b2f4bb2cecf53718949eadef5725fc97518d114dba314528cfc05",
+      "bytes_uncompressed": 10203444,
+      "trials": 2700,
+      "order_seed": 20261130
+    },
+    "ablation-20261137-verified.json": {
+      "archive": "ablation-20261137-verified.json.gz",
+      "original_sha256": "48947a068581685c0a3114f868c3ab59883e4184d87e6da31120a1259479dcd9",
+      "archive_sha256": "07534fecc39a5a13e034dd0cb9b12cc133d16a64f6d445d12df89d15e25ba280",
+      "bytes_uncompressed": 2516725,
+      "trials": 600,
+      "order_seed": 20261137
+    }
+  }
+}

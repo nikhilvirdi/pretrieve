@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from eval.evidence_mapping import RankedChunk
-from eval.evidence_metrics import evaluate
+from eval.evidence_metrics import evaluate_legacy as evaluate
 from eval.evidence_schema import ChunkManifest, Dataset
 
 PILOT = Path(__file__).resolve().parents[1] / "eval" / "pilot_v2_1"

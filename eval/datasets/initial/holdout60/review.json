@@ -1,0 +1,1370 @@
+{
+  "H33": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        4,
+        6,
+        7,
+        10,
+        12,
+        15,
+        19
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Related material covers lifetime, paths, script access, CSRF or general transport but contributes no scoped Secure and prefix rule for the shared versus host-only cookie.",
+      "positions": [
+        1,
+        3,
+        5,
+        8,
+        9,
+        11,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "It gives browser support and pointers only.",
+      "positions": [
+        2
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Host and path attribute hardening discusses cookie scope without assigning the Secure flag or requested prefixes.",
+      "positions": [
+        28
+      ]
+    }
+  ],
+  "H34": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        12
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Client scopes, token checks, identity propagation and authorization behavior here do not establish explicit prompting for an unverified client, consent disclosure, or later consent management.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    }
+  ],
+  "H35": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        14,
+        20,
+        29
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "General storage, credential rotation, pointer-only references and key management do not add a usable claim about the required vault lifecycle, source/build exclusion or L3 hardware backing.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    }
+  ],
+  "H36": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        10,
+        11,
+        16,
+        27
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Other factors, enrollment, suspicious authentication, generic reset links and legacy recovery steps do not supply the ASVS rules for help desk initiation, preserving enabled MFA or matching enrollment proofing on factor loss.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "This is a legacy knowledge-question flow for a different branch. It does not meet the named ASVS proofing and MFA obligations.",
+      "positions": [
+        20
+      ]
+    }
+  ],
+  "H37": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        16,
+        17
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "General CDN threats, sandboxing, CORS responses and browser headers do not provide the required static/versioned/SRI combination, its documented exception or the vendor-host CORS prerequisite.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    }
+  ],
+  "H38": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        6,
+        10,
+        25,
+        27
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "General reset token handling, side-channel delivery, reset documentation and other authentication rules do not establish the required indistinguishable request response, status or timing.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26
+      ]
+    }
+  ],
+  "H39": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        20
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Other token, cookie, certificate and password lifetime guidance concerns different credential types. This passage does not give the gRPC application-token refresh period or metadata location.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    }
+  ],
+  "H40": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        9,
+        14
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "DNS inventories, incident remediation and generic expiry or offboarding advice do not give the normal DNS TTL wait and the order of planned resource release.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "H41": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        1
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Delivery security, replay, duplicate processing and other provider details do not establish GitHub's successful acknowledgment deadline or asynchronous processing for the normal success path.",
+      "positions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "The queue is mentioned in a 429 rate-limiting checklist. This is not the normal GitHub 2xx acknowledgment path.",
+      "positions": [
+        13
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "It addresses authenticated duplicate deliveries. It does not give the ordinary successful acknowledgment deadline or the normal asynchronous-processing recommendation.",
+      "positions": [
+        16
+      ]
+    }
+  ],
+  "H42": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        11
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "At-rest or in-transit encryption, key algorithms and unrelated privacy obligations do not specify timing after processing or full memory encryption during processing.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "H43": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        18
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Other authentication and session expiration guidance does not establish renewal notice before expiry or the conditional reminder instruction.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    }
+  ],
+  "H44": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        13,
+        17
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "General ID token validation, browser logout, token expiry and replay advice do not supply the required type, event, nonce or suggested expiration for this OIDC back-channel logout token.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "The adjacent ID-token nonce checks address login replay, not the logout token's no-nonce rule.",
+      "positions": [
+        11
+      ]
+    }
+  ],
+  "H45": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        1,
+        2,
+        11,
+        24,
+        25
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Logging policy, dependency remediation, framework wiring and general exception details do not supply the selected failure behavior, caller response or preservation of diagnostics in a catch-all handler.",
+      "positions": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "H46": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        3,
+        22
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Browser-only logout, session expiry, cookie setup, other token checks and administrator controls do not give the required backend invalidation mechanism or account disablement rule.",
+      "positions": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        23
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Browser cache clearing concerns local data rather than the server accepting a terminated session.",
+      "positions": [
+        12
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "An OIDC logout-message validation rule does not describe backend invalidation of an application session.",
+      "positions": [
+        19
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "These rows cover logout UI and administrator controls, not account disablement or internal invalidation.",
+      "positions": [
+        21
+      ]
+    }
+  ],
+  "H47": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Issuer identifiers for different controls, generic flow advice and scope/audience validation do not establish the two-server mix-up defense or the distinct-redirect fallback.",
+      "positions": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "H48": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        4,
+        16,
+        30
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Retrieval-time ACLs, answer citations, source deletion and generic pipeline controls do not supply source approval or the required provenance fields at intake.",
+      "positions": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31
+      ]
+    }
+  ],
+  "H49": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        28
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "General expiry, credential rotation, generic policy and webhook signing rollover do not establish AWS version-state checks, database identity verification or test-before-promotion.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        30
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "The example introduction does not contain the credential validation or version promotion rules.",
+      "positions": [
+        18
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "This piece describes rotation workflow stages without the specific target and version validation checks asked for.",
+      "positions": [
+        27
+      ]
+    }
+  ],
+  "H50": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        19
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Upload checks, unrelated network or tenant isolation, and engine-specific configuration examples do not substantiate the requested defaults for the conversion sandbox, egress and resource limits.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    }
+  ],
+  "H51": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        18
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "General artifact signing, dependency inventory and package metadata do not establish an attested relationship between the inventory and the digest of the final artifact.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    }
+  ],
+  "H52": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        7
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Ordinary vault deployment, account recovery, secret transport and password recovery do not define emergency service restoration with routinely tested credentials in a secondary system.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    }
+  ],
+  "H53": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Role descriptions, token validation, linking accounts and authentication deployment do not establish what OAuth delegates or which identity capability OIDC adds.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "H54": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        6,
+        7,
+        23,
+        26,
+        27
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Other sink contexts, server-side sanitization and references do not substantiate text insertion into a div or distinguish it from parsing HTML in that context.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "The example concerns a script element. Text assignment in an executable element does not establish safe output to a div.",
+      "positions": [
+        22
+      ]
+    }
+  ],
+  "H55": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        7,
+        11
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Conventional patching, tooling and rule authoring examples do not independently define temporary policy-level protection or identify what stays vulnerable.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "H56": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        13,
+        16,
+        20
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Credential workflows, other cryptographic keys and general MFA behavior do not establish the requested discoverable credential, relevant key ownership or RP scope.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    }
+  ],
+  "H57": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        5,
+        27
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "General key handling, algorithm catalogs, unrelated certificates and TLS mechanisms do not explain how the named ASVS requirements distinguish generation and signing from exchange.",
+      "positions": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "The algorithm catalog gives examples but no requirement about use and weak-key generation.",
+      "positions": [
+        3
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "The appendix heading points to V11.6 without giving the requirement.",
+      "positions": [
+        17
+      ]
+    }
+  ],
+  "H58": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        5
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Local idle timeouts, cookie or session renewal and other federated claims do not establish the documented RP–IdP lifetime and the user-action rule for session creation.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    }
+  ],
+  "H59": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        18,
+        19
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Marketing of general authorization, resource allowlists and ACL implementation do not specify separate backend identity and least-privilege database permissions.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    }
+  ],
+  "H60": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        8,
+        11,
+        15,
+        19,
+        25
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Generic caching policy, references and browser-only behavior do not supply the two shared-cache mechanisms or their corresponding controls.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27
+      ]
+    }
+  ],
+  "H61": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        15,
+        24
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Audience checks, token types, signatures and assurance claims are different from identifiers that remain unique across providers or cannot be reassigned in the resource server.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "Issuer and audience validation of an ID token is distinct from binding an issuer and a non-reassignable user identifier.",
+      "positions": [
+        25
+      ]
+    }
+  ],
+  "H62": [
+    {
+      "label": "relevant",
+      "reason": "The candidate contains a reviewed required or corroborating source passage for the stated question.",
+      "positions": [
+        19
+      ]
+    },
+    {
+      "label": "irrelevant",
+      "reason": "TLS, key-management variants and storage-layer encryption locations do not specify where each delivery mode turns the secret back to plaintext.",
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    }
+  ]
+}

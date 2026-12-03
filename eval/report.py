@@ -63,18 +63,31 @@ def calls(rows):
     ]
 
 
+def known_sum(values):
+    values = list(values)
+    known = [value for value in values if value is not None]
+    return sum(known) if known or not values else None
+
+
+def missing_counts(records, field):
+    return sum(
+        coverage["expected"] - coverage["known"]
+        if (coverage := record.get("metadata", {}).get("usage_coverage", {}).get(field))
+        else (
+            "total" not in record["cost"]
+            if field == "cost"
+            else field not in record["usage"]
+        )
+        for record in records
+    )
+
+
 def token_cost(records):
-    tokens = [record["usage"].get("total") for record in records]
-    costs = [record["cost"].get("total") for record in records]
     return (
-        sum(value for value in tokens if value is not None)
-        if not records or any(value is not None for value in tokens)
-        else None,
-        sum(value for value in costs if value is not None)
-        if not records or any(value is not None for value in costs)
-        else None,
-        sum(value is None for value in tokens),
-        sum(value is None for value in costs),
+        known_sum(record["usage"].get("total") for record in records),
+        known_sum(record["cost"].get("total") for record in records),
+        missing_counts(records, "total"),
+        missing_counts(records, "cost"),
     )
 
 
@@ -105,12 +118,11 @@ def read_results(path: Path) -> dict:
         : len(result["rows"])
     ]:
         raise ValueError("Results do not match the frozen schedule.")
+    models = config.get("provider_models", {config["provider"]: config["model"]})
     for row in result["rows"]:
         for call in calls([row]):
-            if (
-                call["model"] != config["model"]
-                or call["metadata"]["provider"] != config["provider"]
-            ):
+            provider = call["metadata"]["provider"]
+            if provider not in models or call["model"] != models[provider]:
                 raise ValueError("Provider or model mixture detected.")
     return result
 
@@ -139,30 +151,55 @@ def render_suite(result, expected, reviews) -> list[str]:
     timing = [distribution(row["latency_ms"] for row in rows) for rows in successes]
     usage = [token_cost(calls(rows)) for rows in groups]
     all_calls = calls(complete)
-    tokens, cost, missing_usage, _ = token_cost(all_calls)
+    tokens, cost, missing_usage, missing_cost = token_cost(all_calls)
+    coverage_unit = (
+        "attempts" if config.get("instrumentation_version") == 2 else "invocations"
+    )
     lines = [
-        f"Completed {len(complete)} of {len(config['schedule'])} scheduled requests using `{config['model']}` through {config['provider']}.",
-        f"Recorded {len(all_calls)} model invocations with {display(tokens, 0)} reported tokens and a USD {display(cost, 6)} list-price estimate. "
-        f"Token usage was missing for {missing_usage} of them.",
+        f"Recorded {len(complete)} of {len(config['schedule'])} scheduled requests in {config['provider']} mode.",
+        f"Recorded {len(all_calls)} model invocations with {display(tokens, 0)} known reported tokens and USD {display(cost, 6)} in known list-price estimates. "
+        f"Total usage was missing for {missing_usage} {coverage_unit}, and a complete cost estimate was unavailable for {missing_cost} {coverage_unit}.",
         "",
         "| Metric | Static RAG | Dynamic RAG | Pretrieve |",
         "| --- | ---: | ---: | ---: |",
-        cell_row("Completed cold-pass requests", [len(rows) for rows in groups]),
+        cell_row("Attempted cold-pass requests", [len(rows) for rows in groups]),
+        cell_row("Successful cold-pass requests", [len(rows) for rows in successes]),
+        cell_row(
+            "Failed cold-pass requests",
+            [len(a) - len(b) for a, b in zip(groups, successes, strict=True)],
+        ),
     ]
     for index, label in enumerate(("Mean latency", "Median latency", "P95 latency")):
         lines.append(
-            cell_row(f"{label} (ms)", [display(value[index], 2) for value in timing])
+            cell_row(
+                f"{label}, successful requests (ms)",
+                [display(value[index], 2) for value in timing],
+            )
         )
+    lines.append(
+        cell_row(
+            "Mean latency, failed requests (ms)",
+            [
+                display(
+                    average(
+                        row["latency_ms"] for row in rows if row["failure"] is not None
+                    ),
+                    2,
+                )
+                for rows in groups
+            ],
+        )
+    )
     lines += [
         cell_row(
-            "Total reported tokens",
+            "Known reported tokens, all requests",
             [
                 display(value[0], 0) if rows else "—"
                 for rows, value in zip(groups, usage, strict=True)
             ],
         ),
         cell_row(
-            "Estimated USD on reported tokens",
+            "Known estimated USD, all requests",
             [
                 display(value[1], 6) if rows else "—"
                 for rows, value in zip(groups, usage, strict=True)
@@ -172,8 +209,8 @@ def render_suite(result, expected, reviews) -> list[str]:
             "Provider-reported cached input tokens",
             [
                 display(
-                    sum(
-                        obs["metadata"].get("cached_input_tokens", 0)
+                    known_sum(
+                        obs["metadata"].get("cached_input_tokens")
                         for obs in calls(rows)
                     ),
                     0,
@@ -191,6 +228,45 @@ def render_suite(result, expected, reviews) -> list[str]:
             ],
         ),
     ]
+    for index, label in (
+        (2, "Missing total-token counts"),
+        (3, "Incomplete cost estimates"),
+    ):
+        lines.append(
+            cell_row(f"{label} ({coverage_unit})", [value[index] for value in usage])
+        )
+    for outcome, cohorts in (
+        ("successful requests", successes),
+        (
+            "failed requests",
+            [[row for row in rows if row["failure"] is not None] for rows in groups],
+        ),
+    ):
+        measured = [token_cost(calls(rows)) for rows in cohorts]
+        lines.append(
+            cell_row(
+                f"Known tokens, {outcome}",
+                [
+                    display(value[0], 0) if rows else "—"
+                    for rows, value in zip(cohorts, measured, strict=True)
+                ],
+            )
+        )
+        lines.append(
+            cell_row(
+                f"Known estimated USD, {outcome}",
+                [
+                    display(value[1], 6) if rows else "—"
+                    for rows, value in zip(cohorts, measured, strict=True)
+                ],
+            )
+        )
+    lines.append(
+        cell_row(
+            "Requests with successful retrieval",
+            [sum("retrieval" in row for row in rows) for rows in groups],
+        )
+    )
     for metric in ("recall", "precision", "mrr", "ndcg", "hit"):
         for cutoff, name in (("actual", "actual K"), ("at_5", "@5")):
             lines.append(
@@ -297,53 +373,7 @@ def render_suite(result, expected, reviews) -> list[str]:
             )
         )
 
-    lines += [
-        "",
-        "### Stages and provider usage",
-        "",
-        "| System | Stage | Mean (ms) | Median (ms) | P95 (ms) | Stages | LLM invocations | Input tokens | Output tokens | Missing total usage | SDK retries | Provider failures |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    for system, rows in grouped.items():
-        for stage in (
-            "classification",
-            "plan_cache",
-            "planning",
-            "retrieval",
-            "generation",
-        ):
-            times = [
-                obs["metadata"].get(
-                    "lookup_ms" if stage == "plan_cache" else "latency_ms"
-                )
-                for row in rows
-                for obs in row["observations"]
-                if obs["name"] == stage
-            ]
-            times = [value for value in times if value is not None]
-            providers = [
-                obs for obs in calls(rows) if obs["metadata"]["operation"] == stage
-            ]
-            if times or providers:
-                lines.append(
-                    cell_row(
-                        system,
-                        [
-                            stage,
-                            *[display(value, 2) for value in distribution(times)],
-                            len(times),
-                            len(providers),
-                            sum(obs["usage"].get("input", 0) for obs in providers),
-                            sum(obs["usage"].get("output", 0) for obs in providers),
-                            sum("total" not in obs["usage"] for obs in providers),
-                            sum(
-                                obs["metadata"].get("retry_count", 0)
-                                for obs in providers
-                            ),
-                            sum(obs["failure"] is not None for obs in providers),
-                        ],
-                    )
-                )
+    lines.extend(render_stages(grouped, coverage_unit))
     lines += [
         "",
         "### Per-query-type comparison",
@@ -403,6 +433,106 @@ def render_suite(result, expected, reviews) -> list[str]:
         lines.append(
             "The controlled comparison ran once. Repeated-run latency variability is unavailable."
         )
+    return lines
+
+
+def render_stages(grouped, coverage_unit):
+    lines = [
+        "",
+        "### Stage timing",
+        "",
+        "Cache time includes planning on misses. Lookup time sums reads and validation within that stage. "
+        "Planning time is reported separately. Retrieval scores use completed retrievals even if generation later fails.",
+        "",
+        "| System | Stage | Outcome | Mean (ms) | Median (ms) | P95 (ms) | Measured stages |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: |",
+    ]
+    for system, rows in grouped.items():
+        for name, field in (
+            ("classification", "latency_ms"),
+            ("plan_cache", "latency_ms"),
+            ("plan_cache", "lookup_ms"),
+            ("planning", "latency_ms"),
+            ("retrieval", "latency_ms"),
+            ("generation", "latency_ms"),
+        ):
+            for failed in (False, True):
+                times = [
+                    obs["metadata"][field]
+                    for row in rows
+                    for obs in row["observations"]
+                    if obs["name"] == name
+                    and (obs["failure"] is not None) == failed
+                    and field in obs["metadata"]
+                ]
+                if times:
+                    stage = "cache lookups" if field == "lookup_ms" else name
+                    lines.append(
+                        cell_row(
+                            system,
+                            [
+                                stage,
+                                "failed" if failed else "succeeded",
+                                *[display(value, 2) for value in distribution(times)],
+                                len(times),
+                            ],
+                        )
+                    )
+
+    lines.extend(
+        [
+            "",
+            "### Provider attempts",
+            "",
+            "| System | Operation | Provider | Invocations | Provider failures | Fallback invocations | HTTP sends | Retries | Unknown retry counts | Known input | Known output | Missing total usage |",
+            "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for system, rows in grouped.items():
+        groups = {}
+        for obs in calls(rows):
+            meta = obs["metadata"]
+            groups.setdefault((meta["operation"], meta["provider"]), []).append(obs)
+        for (operation, provider), records in sorted(groups.items()):
+            retry = [obs["metadata"].get("retry_count") for obs in records]
+            sends = [
+                obs["metadata"].get(
+                    "http_attempt_count",
+                    len(obs["metadata"]["http_attempts"])
+                    if "http_attempts" in obs["metadata"]
+                    else None,
+                )
+                for obs in records
+            ]
+            lines.append(
+                cell_row(
+                    system,
+                    [
+                        operation,
+                        provider,
+                        len(records),
+                        sum(obs["failure"] is not None for obs in records),
+                        sum(obs["metadata"].get("fallback", False) for obs in records),
+                        display(known_sum(sends), 0),
+                        display(known_sum(retry), 0),
+                        retry.count(None),
+                        *[
+                            display(
+                                known_sum(obs["usage"].get(field) for obs in records), 0
+                            )
+                            for field in ("input", "output")
+                        ],
+                        missing_counts(records, "total"),
+                    ],
+                )
+            )
+    lines.extend(
+        [
+            "",
+            f"Missing usage is counted by {coverage_unit}. HTTP sends include redirects. "
+            "Retries exclude redirects and fallback invocations.",
+        ]
+    )
     return lines
 
 
@@ -480,7 +610,11 @@ def render_cache(primary, alternates) -> list[str]:
                     len(rows),
                     classified,
                     len(hits),
-                    pct(len(hits) / classified if classified else None),
+                    pct(
+                        len(hits) / (len(hits) + len(misses))
+                        if hits or misses
+                        else None
+                    ),
                     latency(misses),
                     latency(hits),
                     display(retrieval_average(rows, "recall", "at_5")),
@@ -497,7 +631,7 @@ def render_cache(primary, alternates) -> list[str]:
             creators[label] = [row for row in misses if row["plan"]]
     lines += [
         "",
-        "Each hit avoided one planner call relative to rerunning the planner for that classified request.",
+        "Hit rate uses resolved cache outcomes. Planning invocations are counted from observations.",
         "",
         "| Pass | Repetition | Predicted type | First query | Sources | K | Mode |",
         "| --- | ---: | --- | --- | --- | ---: | --- |",
@@ -613,15 +747,15 @@ def main() -> None:
     parser.add_argument("--alternate", type=Path, action="append", default=[])
     parser.add_argument("--review", type=Path)
     parser.add_argument("--replay", type=Path)
-    parser.add_argument(
-        "--output", type=Path, default=Path(__file__).with_name("results.md")
-    )
+    parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Use a new report path.")
     primary = read_results(args.primary)
     alternates = [read_results(path) for path in args.alternate]
     for alternate in alternates:
         if any(
-            primary["config"][key] != alternate["config"][key]
+            primary["config"].get(key) != alternate["config"].get(key)
             for key in (
                 "provider",
                 "model",
@@ -629,18 +763,16 @@ def main() -> None:
                 "code_sha256",
                 "fingerprint",
                 "runtime",
+                "collection_snapshot",
+                "retrieval_settings",
+                "provider_models",
+                "provider_transport",
+                "price_usd_per_million",
             )
         ):
             raise ValueError("Comparison configurations differ.")
     reviews = json.loads(args.review.read_text(encoding="utf-8")) if args.review else []
     expected = {item.id: item.expected_type.value for item in load_dataset()}
-    contents = (
-        args.output.read_text(encoding="utf-8")
-        if args.output.exists()
-        else "# Evaluation\n"
-    )
-    intro, _, old_results = contents.partition("\n## Results\n")
-    _, _, interpretation = old_results.partition("\n## Interpretation\n")
     lines = render_suite(primary, expected, reviews)
     lines.extend(render_classification(primary, expected))
     lines.extend(render_cache(primary, alternates))
@@ -665,12 +797,10 @@ def main() -> None:
         + ".",
         f"Dataset SHA-256: `{primary['config']['dataset_sha256']}`. Qdrant point fingerprint: `{primary['config']['fingerprint']}`.",
     ]
-    if interpretation:
-        lines += ["", "## Interpretation", interpretation.rstrip()]
-    args.output.write_text(
-        intro.rstrip() + "\n\n## Results\n\n" + "\n".join(lines).rstrip() + "\n",
-        encoding="utf-8",
-    )
+    with args.output.open("x", encoding="utf-8", newline="\n") as output:
+        output.write(
+            "# Evaluation\n\n## Results\n\n" + "\n".join(lines).rstrip() + "\n"
+        )
 
 
 if __name__ == "__main__":

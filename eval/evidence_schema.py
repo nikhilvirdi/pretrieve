@@ -99,6 +99,7 @@ class Alternative(Spec):
 class EvidenceGroup(Spec):
     role: Role
     alternatives: Annotated[list[Alternative], Field(min_length=1)]
+    authority_sources: Annotated[set[Source], Field(min_length=1)] | None = None
 
 
 class Query(Spec):
@@ -112,6 +113,11 @@ class Query(Spec):
     )
     irrelevant_clauses: set[Identifier] = Field(default_factory=set)
     irrelevant_chunks: set[Identifier] = Field(default_factory=set)
+    # Each key is one applicable requirement; witnesses are interchangeable anchors.
+    # None identifies historical annotations without reviewed condition semantics.
+    required_conditions: (
+        dict[Identifier, Annotated[set[Identifier], Field(min_length=1)]] | None
+    ) = None
 
 
 class Dataset(Spec):
@@ -160,6 +166,13 @@ class Dataset(Spec):
             owners = {}
             positive = set()
             for group_id, group in query.groups.items():
+                if (
+                    group.authority_sources is not None
+                    and not group.authority_sources <= self.sources.keys()
+                ):
+                    raise ValueError(
+                        "Evidence-group authority must use pinned dataset sources."
+                    )
                 seen = set()
                 for alt in group.alternatives:
                     key = frozenset(alt.content), frozenset(alt.conditions)
@@ -172,6 +185,13 @@ class Dataset(Spec):
                     ):
                         raise ValueError(
                             "Alternative has an unknown or incorrectly typed clause."
+                        )
+                    if group.authority_sources is not None and any(
+                        units[name].document.source not in group.authority_sources
+                        for name in alt.content | alt.conditions
+                    ):
+                        raise ValueError(
+                            "Alternative contains a clause outside its declared authority."
                         )
                     mandatory = {
                         name
@@ -193,6 +213,35 @@ class Dataset(Spec):
                 raise ValueError(
                     "Irrelevant clauses must exist and cannot be positive labels."
                 )
+            if query.required_conditions is not None:
+                by_clause = {}
+                for condition_id, witnesses in query.required_conditions.items():
+                    for name in witnesses:
+                        if name in by_clause:
+                            raise ValueError(
+                                "A condition witness cannot count for multiple obligations."
+                            )
+                        by_clause[name] = condition_id
+                mandatory = set()
+                for group in query.groups.values():
+                    if group.role != "required":
+                        continue
+                    alternative_slots = [
+                        {by_clause.get(name) for name in alt.conditions}
+                        for alt in group.alternatives
+                    ]
+                    for alt in group.alternatives:
+                        mandatory.update(alt.conditions)
+                    if None in set.union(*alternative_slots) or any(
+                        slots != alternative_slots[0] for slots in alternative_slots
+                    ):
+                        raise ValueError(
+                            "Required alternatives must cover the same declared condition obligations."
+                        )
+                if mandatory != by_clause.keys():
+                    raise ValueError(
+                        "Condition witnesses must match the mandatory clauses of required groups."
+                    )
         return self
 
 

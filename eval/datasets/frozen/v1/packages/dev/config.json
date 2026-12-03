@@ -1,0 +1,1 @@
+{"collection_sha256":"b4aa415ddf78c186f426f4c5893d158f430ca6d760db4f2c1dc2548efbebfcbb","cutoffs":[5],"plan":{"doc_subset":["asvs","cheatsheets"],"search_mode":"similarity","top_k":5},"repeats":1,"seed":20261202,"split":"dev"}

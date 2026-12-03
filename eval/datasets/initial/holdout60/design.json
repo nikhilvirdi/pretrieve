@@ -1,0 +1,953 @@
+{
+  "H33": {
+    "intent": "policy",
+    "topic": "host_cookie_prefix_policy",
+    "question": "Our sensitive cookie is intentionally shared between two hosts. What does ASVS 3.3.1 and 3.3.3 say about Secure and the cookie-name prefix for shared versus host-only cookies?",
+    "answer": "Set Secure. Use __Host- unless the cookie is explicitly designed to be shared with other hosts. Whenever __Host- is not used, use __Secure-.",
+    "required": {
+      "transport": [
+        [
+          "5.0/en/0x12-V3-Web-Frontend-Security.md",
+          "| **3.3.1** |",
+          "host-prefix-absent",
+          "if the '\\__Host-' prefix is not used for the cookie name"
+        ]
+      ],
+      "sharing": [
+        [
+          "5.0/en/0x12-V3-Web-Frontend-Security.md",
+          "| **3.3.3** |",
+          "sharing-exception",
+          "unless they are explicitly designed to be shared with other hosts"
+        ]
+      ]
+    },
+    "supporting": {
+      "host-lock": [
+        [
+          "cheatsheets/Session_Management_Cheat_Sheet.md",
+          "must not have a `Domain` attribute"
+        ]
+      ],
+      "secure-sharing": [
+        [
+          "cheatsheets/Session_Management_Cheat_Sheet.md",
+          "Use only when subdomain sharing is required."
+        ]
+      ],
+      "secure-transport": [
+        [
+          "cheatsheets/Session_Management_Cheat_Sheet.md",
+          "The `Secure` cookie attribute instructs web browsers to only send"
+        ]
+      ],
+      "transport-sheet": [
+        [
+          "cheatsheets/Transport_Layer_Security_Cheat_Sheet.md",
+          "All cookies must be marked with the"
+        ]
+      ],
+      "csrf-origin": [
+        [
+          "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+          "If cookies have `__Host-` prefixes e.g."
+        ]
+      ],
+      "cross-host-context": [
+        [
+          "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+          "This relaxed variant can be used as an alternative to the \"domain locked\""
+        ]
+      ]
+    }
+  },
+  "H34": {
+    "intent": "policy",
+    "topic": "unverified_oauth_client_consent",
+    "question": "Under ASVS 10.7, can a service silently accept an authorization request from a client whose identity it cannot assure? What information and later consent controls must the user get?",
+    "answer": "Ensure consent for each request and prompt explicitly if the client's identity cannot be assured. Explain what is being authorized, including permissions, application identity and duration when applicable. Users must be able to review, modify and revoke consent.",
+    "required": {
+      "prompt": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "| **10.7.1** |",
+          "identity-unassured",
+          "If the identity of the client cannot be assured"
+        ]
+      ],
+      "details": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "| **10.7.2** |",
+          "when-prompted",
+          "when the authorization server prompts for user consent",
+          "applicable-disclosure",
+          "When applicable, this should include the nature of the requested authorizations"
+        ]
+      ],
+      "lifecycle": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "| **10.7.3** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H35": {
+    "intent": "policy",
+    "topic": "vault_lifecycle_and_hardware_backing",
+    "question": "What does ASVS 13.3.1 require for backend secret storage and lifecycle, where must secrets never be bundled, and what changes at L3?",
+    "answer": "Use a secrets management solution to securely create, store, control access to and destroy backend secrets. Keep them out of source code and build artifacts. L3 requires a hardware-backed solution such as an HSM.",
+    "required": {
+      "vault": [
+        [
+          "5.0/en/0x22-V13-Configuration.md",
+          "| **13.3.1** |",
+          "l3",
+          "For an L3 application, this must involve a hardware-backed solution such as an HSM."
+        ]
+      ]
+    },
+    "supporting": {
+      "vault-source-build": [
+        [
+          "cheatsheets/Key_Management_Cheat_Sheet.md",
+          "Cryptographic keys, secrets, and API keys should **never** be committed"
+        ]
+      ],
+      "model-ops-example": [
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "- Never hardcode secrets in source code or notebooks."
+        ],
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "- Use secret managers (e.g., AWS Secrets Manager, HashiCorp Vault)."
+        ]
+      ]
+    }
+  },
+  "H36": {
+    "intent": "policy",
+    "topic": "mfa_recovery_and_helpdesk_reset",
+    "question": "Under ASVS 6.4.3, 6.4.4 and 6.4.6, what may a help desk initiate, what must a forgotten-password flow preserve, and how should loss of an MFA factor affect identity proofing?",
+    "answer": "Administrators can start a reset but cannot choose or change the password for the user. The reset must not bypass enabled MFA. Losing an MFA factor requires evidence of identity proofing at the same level as enrollment.",
+    "required": {
+      "helpdesk": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.4.6** |"
+        ]
+      ],
+      "reset": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.4.3** |",
+          "enabled-mfa",
+          "any enabled multi-factor authentication mechanisms"
+        ]
+      ],
+      "lost": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.4.4** |",
+          "lost-factor",
+          "if a multi-factor authentication factor is lost"
+        ]
+      ]
+    },
+    "supporting": {
+      "high-assurance-recovery": [
+        [
+          "cheatsheets/Passkey_Security_Cheat_Sheet.md",
+          "The effective security of a passkey account is limited by its weakest recovery route."
+        ]
+      ],
+      "weak-path-risk": [
+        [
+          "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+          "Weak fallback mechanisms or legacy authentication endpoints can allow users"
+        ]
+      ]
+    }
+  },
+  "H37": {
+    "intent": "policy",
+    "topic": "externally_hosted_static_assets_integrity",
+    "question": "When may a Level 3 site put its static assets on an external host under ASVS 3.6.1, and what must a vendor host enable for cross-origin Subresource Integrity according to Third Party JavaScript Management?",
+    "answer": "Use static, versioned assets and validate their integrity with SRI. If that is not possible, document the security decision for each resource. The vendor host must enable CORS for cross-origin SRI.",
+    "required": {
+      "asset": [
+        [
+          "5.0/en/0x12-V3-Web-Frontend-Security.md",
+          "| **3.6.1** |",
+          "cannot-use-sri",
+          "If this is not possible, there should be a documented security decision to justify this for each resource."
+        ]
+      ],
+      "vendor": [
+        [
+          "cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.md",
+          "It is important to know that in order for SRI to work"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H38": {
+    "intent": "policy",
+    "topic": "indistinguishable_account_recovery_responses",
+    "question": "A password reset page shows the same text for known and unknown addresses but gives a different HTTP status or returns much faster for unknown addresses. Does this meet ASVS 6.3.8, and what does the Forgot Password Cheat Sheet suggest?",
+    "answer": "No. Error text, status and response time must not reveal valid users. ASVS also covers failed authentication and registration. The reset request should return a consistent message and take consistent time. Use asynchronous work or common logic to avoid an early exit.",
+    "required": {
+      "requirement": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.3.8** |"
+        ]
+      ],
+      "messages": [
+        [
+          "cheatsheets/Forgot_Password_Cheat_Sheet.md",
+          "- Return a consistent message for both existent and non-existent accounts."
+        ]
+      ],
+      "timing": [
+        [
+          "cheatsheets/Forgot_Password_Cheat_Sheet.md",
+          "- Ensure that responses return in a consistent amount of time"
+        ]
+      ]
+    },
+    "supporting": {
+      "http-code-leak": [
+        [
+          "cheatsheets/Authentication_Cheat_Sheet.md",
+          "Even though a generic error page is shown to a user, the HTTP response code may differ"
+        ]
+      ],
+      "constant-path": [
+        [
+          "cheatsheets/Authentication_Cheat_Sheet.md",
+          "This code will go through the same process no matter what the user or the password is"
+        ]
+      ],
+      "reset-message-example": [
+        [
+          "cheatsheets/Authentication_Cheat_Sheet.md",
+          "If that email address is in our database, we will send you an email to reset your password."
+        ]
+      ]
+    }
+  },
+  "H39": {
+    "intent": "deadline",
+    "topic": "grpc_credential_token_refresh_window",
+    "question": "What short-lived application-token lifetime range does the gRPC Security Cheat Sheet give, and where should clients carry those credentials?",
+    "answer": "The guide recommends 15–60 minutes with expiration and refresh. Use gRPC metadata rather than method parameters.",
+    "required": {
+      "token": [
+        [
+          "cheatsheets/gRPC_Security_Cheat_Sheet.md",
+          "Implement token expiration and refresh mechanisms with short-lived tokens"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H40": {
+    "intent": "deadline",
+    "topic": "dns_ttl_before_resource_decommission",
+    "question": "After redirecting a retiring subdomain and removing or updating its DNS record, how long does OWASP's decommissioning guidance say to wait before releasing the cloud resource?",
+    "answer": "Wait at least the DNS record TTL for propagation. The guide gives 300–3,600 seconds as typical. Only then decommission the resource.",
+    "required": {
+      "wait": {
+        "alternatives": [
+          [
+            [
+              "cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md",
+              "**Wait for DNS propagation**"
+            ]
+          ],
+          [
+            [
+              "cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md",
+              "[ ] Wait for DNS propagation (at least the TTL duration)"
+            ]
+          ]
+        ]
+      },
+      "sequence": {
+        "alternatives": [
+          [
+            [
+              "cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md",
+              "**Update or remove the DNS record**"
+            ],
+            [
+              "cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md",
+              "**Then decommission the cloud resource**"
+            ]
+          ],
+          [
+            [
+              "cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md",
+              "[ ] Remove or update DNS records"
+            ],
+            [
+              "cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md",
+              "[ ] Decommission the cloud resource"
+            ]
+          ]
+        ]
+      }
+    },
+    "supporting": {}
+  },
+  "H41": {
+    "intent": "deadline",
+    "topic": "github_webhook_acknowledgment_budget",
+    "question": "According to the Webhook Security Cheat Sheet, how soon does GitHub expect a successful acknowledgment, and how can a subscriber keep processing from consuming that time budget?",
+    "answer": "GitHub expects an HTTP 2xx within ten seconds. Acknowledge promptly and put the work on an asynchronous queue.",
+    "required": {
+      "acknowledgment": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "- Subscriber: acknowledge fast and process through an asynchronous queue."
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H42": {
+    "intent": "deadline",
+    "topic": "encrypt_sensitive_data_after_processing",
+    "question": "Under ASVS 11.7.1 and 11.7.2, when must sensitive data be encrypted after processing, and how is it protected while the application is still using it?",
+    "answer": "Encrypt it immediately after use or as soon as feasible. Minimize exposure during processing and use full memory encryption to protect in-use sensitive data from unauthorized users or processes.",
+    "required": {
+      "after": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.7.2** |"
+        ]
+      ],
+      "during": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.7.1** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H43": {
+    "intent": "deadline",
+    "topic": "authenticator_renewal_notice_before_expiry",
+    "question": "When must renewal instructions reach a user whose authentication mechanism is expiring under ASVS 6.4.5, and does the requirement specify a fixed number of days?",
+    "answer": "Send instructions with enough time to complete renewal before expiry. Configure automated reminders if necessary. There is no fixed number of days in the requirement.",
+    "required": {
+      "notice": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.4.5** |",
+          "expiring-authenticator",
+          "authentication mechanisms which expire",
+          "reminders-if-needed",
+          "configuring automated reminders if necessary"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H44": {
+    "intent": "deadline",
+    "topic": "oidc_backchannel_logout_token_expiration",
+    "question": "What example expiration does ASVS 10.5.5 give for an OIDC back-channel logout token, and what checks still apply regardless of the lifetime?",
+    "answer": "It recommends a short expiration such as two minutes. Verify the logout+jwt type and the correct member in the event claim, and ensure there is no nonce claim.",
+    "required": {
+      "logout": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "| **10.5.5** |",
+          "back-channel",
+          "when using OIDC back-channel logout"
+        ]
+      ]
+    },
+    "supporting": {
+      "token-type-guidance": [
+        [
+          "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+          "Set the `typ` header parameter to a specific media type distinguishing the token's purpose"
+        ]
+      ]
+    }
+  },
+  "H45": {
+    "intent": "howto",
+    "topic": "dependency_failure_and_safe_exception_handling",
+    "question": "How should an application handle an unavailable dependency and an unhandled exception under ASVS 16.5, and what should the caller and the server log each receive?",
+    "answer": "Operate securely when dependencies fail, for example with a circuit breaker or graceful degradation. Fail safely if required validation cannot run. Give a generic response for unexpected or sensitive errors and use a last-resort handler to catch unhandled exceptions and keep their details in server logs.",
+    "required": {
+      "external": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.5.2** |",
+          "dependency-failure",
+          "when external resource access fails"
+        ]
+      ],
+      "safe": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.5.3** |"
+        ]
+      ],
+      "caller": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.5.1** |",
+          "sensitive-error",
+          "when an unexpected or security-sensitive error occurs"
+        ]
+      ],
+      "handler": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.5.4** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "server": [
+        [
+          "cheatsheets/Error_Handling_Cheat_Sheet.md",
+          "The outcome being that when an unexpected error occurs"
+        ]
+      ],
+      "generic-handler-example": [
+        [
+          "cheatsheets/Error_Handling_Cheat_Sheet.md",
+          "Definition of the handler for the management of the error in order to return a generic response:"
+        ]
+      ],
+      "catch-all-example": [
+        [
+          "cheatsheets/Error_Handling_Cheat_Sheet.md",
+          "you can define and register handlers in order to trace and handle any error"
+        ]
+      ],
+      "error-privacy-overview": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "This section defines requirements to ensure that applications fail gracefully and securely without disclosing sensitive internal details."
+        ]
+      ]
+    }
+  },
+  "H46": {
+    "intent": "howto",
+    "topic": "server_side_session_termination_with_self_contained_tokens",
+    "question": "How does ASVS 7.4.1 make logout effective for server-side sessions versus self-contained tokens, and what must happen to all sessions when the account is disabled?",
+    "answer": "Invalidate stateful session data at the backend. Block reuse of self-contained tokens with a mechanism such as a denylist, per-user issuance cutoff, or per-user signing-key change. Terminate all active sessions when the account is disabled or deleted.",
+    "required": {
+      "invalidation": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.4.1** |",
+          "termination",
+          "when session termination is triggered",
+          "stateful",
+          "For reference tokens or stateful sessions",
+          "stateless",
+          "Applications using self-contained tokens"
+        ]
+      ],
+      "account": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.4.2** |",
+          "account-disabled",
+          "when a user account is disabled or deleted"
+        ]
+      ]
+    },
+    "supporting": {
+      "explicit-server-logout": [
+        [
+          "cheatsheets/Session_Management_Cheat_Sheet.md",
+          "Client-side close handlers can supplement these controls but must not replace them."
+        ]
+      ]
+    }
+  },
+  "H47": {
+    "intent": "howto",
+    "topic": "oauth_multi_issuer_mixup_defense",
+    "question": "An OAuth client can work with two authorization servers. How should it check the issuer to meet ASVS 10.2.2, and what fallback does the OAuth Cheat Sheet describe when other mix-up mitigations are unavailable?",
+    "answer": "Require and validate the expected iss value in both the authorization and token responses as one mix-up defense. When other countermeasures are unavailable, the Cheat Sheet suggests distinct redirect URIs to identify the corresponding endpoints.",
+    "required": {
+      "issuer": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "| **10.2.2** |",
+          "multi-server",
+          "if the OAuth client can interact with more than one authorization server"
+        ]
+      ],
+      "fallback": [
+        [
+          "cheatsheets/OAuth2_Cheat_Sheet.md",
+          "Clients may instead use distinct redirect URIs",
+          "other-mitigations-absent",
+          "When the other [mix-up countermeasure options](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.4.2) for OAuth clients interacting with more than one Authorization Servers are absent"
+        ]
+      ]
+    },
+    "supporting": {
+      "suggestion": [
+        [
+          "cheatsheets/OAuth2_Cheat_Sheet.md",
+          "Clients should use the issuer \"iss\" parameter as a countermeasure"
+        ]
+      ]
+    }
+  },
+  "H48": {
+    "intent": "howto",
+    "topic": "rag_document_source_admission",
+    "question": "How should a RAG team decide which document sources may be ingested, and what provenance should it retain at intake?",
+    "answer": "Keep an allowlist of trusted sources, reject unapproved sources, and review and approve new sources before onboarding. Record the uploader, time, source and approval for each document.",
+    "required": {
+      "authority": [
+        [
+          "cheatsheets/RAG_Security_Cheat_Sheet.md",
+          "Maintain an allowlist of trusted document sources"
+        ],
+        [
+          "cheatsheets/RAG_Security_Cheat_Sheet.md",
+          "Implement approval workflows for new document sources"
+        ]
+      ],
+      "provenance": [
+        [
+          "cheatsheets/RAG_Security_Cheat_Sheet.md",
+          "Implement document provenance tracking"
+        ]
+      ]
+    },
+    "supporting": {
+      "connector-review": [
+        [
+          "cheatsheets/RAG_Security_Cheat_Sheet.md",
+          "Vet all third-party connectors and integrations feeding the ingestion pipeline."
+        ]
+      ],
+      "inventory-context": [
+        [
+          "cheatsheets/RAG_Security_Cheat_Sheet.md",
+          "Maintain an inventory of all ingestion sources and connectors"
+        ]
+      ],
+      "approval-before-bulk-import": [
+        [
+          "cheatsheets/RAG_Security_Cheat_Sheet.md",
+          "Allow bulk document uploads without review or approval workflows."
+        ]
+      ]
+    }
+  },
+  "H49": {
+    "intent": "howto",
+    "topic": "database_rotation_version_promotion_checks",
+    "question": "In the Secrets Management Cheat Sheet's serverless credential rotation example, how must the function validate the version and target before updating the database, and when may it promote the pending secret?",
+    "answer": "Verify rotation is enabled and the token names a known version. Return safely if already AWSCURRENT. Otherwise require AWSPENDING, validate the current credential, and confirm that the pending credential targets the intended database and user. Test it before promotion.",
+    "required": {
+      "version": [
+        [
+          "cheatsheets/Secrets_Management_Cheat_Sheet.md",
+          "ensure rotation is enabled and the request token identifies a known secret version",
+          "already-current",
+          "if that version is already `AWSCURRENT`"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H50": {
+    "intent": "howto",
+    "topic": "isolating_untrusted_server_document_conversion",
+    "question": "How should a server isolate one untrusted PDF or thumbnail conversion job, and how should it enforce network access and stop runaway conversions?",
+    "answer": "Use a disposable non-root sandbox with only a scratch directory writable and no secrets. Deny egress by default and allow only required origins through a firewall, network policy or egress proxy. Limit wall time, CPU, memory, process count and output size and kill the whole process tree when a limit is reached.",
+    "required": {
+      "sandbox": [
+        [
+          "cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.md",
+          "**A throwaway sandbox per conversion.**"
+        ]
+      ],
+      "network": [
+        [
+          "cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.md",
+          "**No network, or an allowlist enforced by the network.**"
+        ]
+      ],
+      "limits": [
+        [
+          "cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.md",
+          "**Timeouts and resource limits.**"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H51": {
+    "intent": "definition",
+    "topic": "signed_release_attestation_binds_sbom_to_artifact",
+    "question": "What does the Dependency Graph and SBOM Cheat Sheet mean by a signed SBOM attestation, and why do two independently signed files fail to establish that relationship?",
+    "answer": "It is a signed statement binding the software inventory to the digest of the final artifact. Separate signatures prove the authenticity of two objects without asserting that one inventory describes that exact artifact. Build provenance is a separate attestation about how it was produced.",
+    "required": {
+      "binding": [
+        [
+          "cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.md",
+          "Bind the SBOM to the final artifact's cryptographic digest through a signed attestation"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H52": {
+    "intent": "definition",
+    "topic": "secrets_manager_break_glass_recovery",
+    "question": "What is a break-glass credential for in a secrets management service, and where should it be kept and checked according to the Cheat Sheet?",
+    "answer": "Use emergency credentials to restore the service when it is unexpectedly unavailable. Back them up securely in a secondary secrets management system and test them routinely.",
+    "required": {
+      "emergency": [
+        [
+          "cheatsheets/Secrets_Management_Cheat_Sheet.md",
+          "Lastly, you should implement emergency (\"break-glass\") processes"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H53": {
+    "intent": "definition",
+    "topic": "delegated_oauth_authorization_vs_oidc_identity_layer",
+    "question": "In ASVS terminology, what does OAuth delegate and what identity capability does OpenID Connect add?",
+    "answer": "OAuth delegates access to resources, such as an API, to a client authorized to act on a user's behalf. OAuth alone is not designed for authentication. OIDC adds a user identity layer for authentication and information about the user.",
+    "required": {
+      "delegation": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "an industry-standard framework for delegated authorization"
+        ]
+      ],
+      "identity": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "By itself, OAuth is not designed for user authentication."
+        ]
+      ]
+    },
+    "supporting": {
+      "identity-layer": [
+        [
+          "cheatsheets/OAuth2_Cheat_Sheet.md",
+          "OpenID Connect 1.0 is a simple identity layer on top of the OAuth 2.0 protocol."
+        ]
+      ],
+      "auth-sheet-distinction": [
+        [
+          "cheatsheets/Authentication_Cheat_Sheet.md",
+          "**OpenID Connect 1.0 (OIDC)** is an identity layer **on top of OAuth**."
+        ]
+      ]
+    }
+  },
+  "H54": {
+    "intent": "definition",
+    "topic": "dom_text_sink_for_untrusted_display",
+    "question": "In the DOM XSS Prevention Cheat Sheet, what is a safe sink for writing untrusted text into a div, and what makes it different from an HTML-writing property?",
+    "answer": "Use textContent or innerText instead of innerHTML. A safe text sink displays the value as text rather than parsing it as markup.",
+    "required": {
+      "safe-text": [
+        [
+          "cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.md",
+          "The best way to fix DOM based cross-site scripting is to use the right output method (sink)."
+        ]
+      ],
+      "no-execution": [
+        [
+          "cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.md",
+          "element.textContent = untrustedData;  //does not execute code"
+        ]
+      ]
+    },
+    "supporting": {
+      "dom-build-alternative": [
+        [
+          "cheatsheets/JavaScript_and_TypeScript_Security_Cheat_Sheet.md",
+          "Build DOM with `textContent` and `createElement`"
+        ]
+      ],
+      "display-text-guideline": [
+        [
+          "cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.md",
+          "Avoid treating untrusted data as code or markup within JavaScript code."
+        ]
+      ],
+      "markup-parsing": [
+        [
+          "cheatsheets/Web_Frontend_Security_Cheat_Sheet.md",
+          "The `innerHTML` property sets or gets the HTML content of an element"
+        ]
+      ]
+    }
+  },
+  "H55": {
+    "intent": "definition",
+    "topic": "virtual_patching_scope_and_limits",
+    "question": "What does the Virtual Patching Cheat Sheet mean by a virtual patch, and what remains vulnerable after it goes live?",
+    "answer": "It is a policy enforcement layer that blocks matching exploitation attempts without changing vulnerable code. It can protect only traffic it observes and variants its rules recognize. The underlying code still needs a fix.",
+    "required": {
+      "definition": [
+        [
+          "cheatsheets/Virtual_Patching_Cheat_Sheet.md",
+          "A security policy enforcement layer that detects and blocks matching exploitation attempts"
+        ]
+      ],
+      "limits": [
+        [
+          "cheatsheets/Virtual_Patching_Cheat_Sheet.md",
+          "A virtual patch reduces exposure only for traffic the enforcement layer inspects"
+        ]
+      ]
+    },
+    "supporting": {
+      "temporary-mitigation": [
+        [
+          "cheatsheets/Virtual_Patching_Cheat_Sheet.md",
+          "The main purpose of a virtual patch is to implement a mitigation"
+        ]
+      ],
+      "limited-exposure": [
+        [
+          "cheatsheets/Virtual_Patching_Cheat_Sheet.md",
+          "Block the known exploitation path while a permanent fix is prepared."
+        ]
+      ]
+    }
+  },
+  "H56": {
+    "intent": "definition",
+    "topic": "webauthn_passkey_key_ownership",
+    "question": "What is a passkey in the Passkey Security Cheat Sheet, where do the private and public keys reside, and what is the credential scoped to?",
+    "answer": "A passkey is a discoverable WebAuthn public-key credential for passwordless authentication. The authenticator keeps the private key and the relying party stores the public key. The credential is scoped to a relying party ID.",
+    "required": {
+      "ownership": [
+        [
+          "cheatsheets/Passkey_Security_Cheat_Sheet.md",
+          "Passkeys are [discoverable WebAuthn public key credentials]"
+        ]
+      ]
+    },
+    "supporting": {
+      "rp-bound-scope": [
+        [
+          "cheatsheets/Passkey_Security_Cheat_Sheet.md",
+          "[WebAuthn credentials are scoped to an RP]"
+        ]
+      ],
+      "discovery-context": [
+        [
+          "cheatsheets/Passkey_Security_Cheat_Sheet.md",
+          "Its scope includes passkeys used with [platform and roaming authenticators]"
+        ]
+      ]
+    }
+  },
+  "H57": {
+    "intent": "comparison",
+    "topic": "asvs_non_tls_key_generation_vs_key_exchange",
+    "question": "For non-TLS public-key cryptography, how does ASVS 11.6.1 distinguish obligations on key generation and signatures from 11.6.2 on key exchange?",
+    "answer": "Use approved algorithms and modes for generation, seeding, signing and verification, and avoid known weak keys. For key exchange use approved algorithms and secure exchange parameters. This section covers public-key uses outside TLS.",
+    "required": {
+      "generation": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.6.1** |"
+        ]
+      ],
+      "exchange": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.6.2** |"
+        ]
+      ],
+      "scope": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "the requirements in this section are intended for situations where Public Key Cryptography is being used in use cases other than TLS",
+          "outside-tls",
+          "use cases other than TLS"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H58": {
+    "intent": "comparison",
+    "topic": "federated_session_lifetime_vs_user_initiated_creation",
+    "question": "How does ASVS 7.6 distinguish the lifetime of an existing federated session from the conditions for creating a new application session?",
+    "answer": "The relying party and identity provider must follow documented lifetime and termination behavior. Re-authenticate when required, such as when the maximum interval since IdP authentication is reached. A new application session needs the user's consent or an explicit user action.",
+    "required": {
+      "existing": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.6.1** |",
+          "reauthentication-due",
+          "when the maximum time between IdP authentication events is reached"
+        ]
+      ],
+      "new": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.6.2** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H59": {
+    "intent": "comparison",
+    "topic": "backend_service_identity_vs_scoped_database_permissions",
+    "question": "For a backend component without the user-session mechanism, how does ASVS 13.2.1 distinguish the identity used to connect from 13.2.2 on privileges, and what does the Database Security Cheat Sheet say about permissions?",
+    "answer": "Authenticate with an individual service account, short-term token or certificate. Do not use unchanging credentials or shared privileged accounts. Separately grant only the privileges needed. Database accounts should have only the permissions required for the application to function.",
+    "required": {
+      "identity": [
+        [
+          "5.0/en/0x22-V13-Configuration.md",
+          "| **13.2.1** |",
+          "no-user-session",
+          "don't support the application's standard user session mechanism"
+        ]
+      ],
+      "privileges": [
+        [
+          "5.0/en/0x22-V13-Configuration.md",
+          "| **13.2.2** |"
+        ]
+      ],
+      "database": [
+        [
+          "cheatsheets/Database_Security_Cheat_Sheet.md",
+          "When developers are assigning permissions to database user accounts"
+        ]
+      ]
+    },
+    "supporting": {
+      "separate-db-account": [
+        [
+          "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+          "each separate web application that requires access to the database should have a designated database user account"
+        ]
+      ]
+    }
+  },
+  "H60": {
+    "intent": "comparison",
+    "topic": "shared_web_cache_poisoning_vs_deception",
+    "question": "How does the Web Cache Security Cheat Sheet distinguish cache poisoning from cache deception, and which control does it recommend for each?",
+    "answer": "In poisoning, unkeyed input affects a shared response. Keep unkeyed inputs from influencing cacheable responses. In deception, a personalized URL appears to be static and sensitive content is cached. Derive cache eligibility from allowlisted routes and response policy rather than file extensions alone.",
+    "required": {
+      "poison": [
+        [
+          "cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+          "**Web cache poisoning**: An attacker-controlled request input"
+        ],
+        [
+          "cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+          "untrusted request inputs that are not part of the cache key"
+        ]
+      ],
+      "deception": [
+        [
+          "cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+          "**Web cache deception**: A dynamic or personalized URL"
+        ],
+        [
+          "cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+          "Base cache eligibility on an allowlisted route and response policy"
+        ]
+      ]
+    },
+    "supporting": {
+      "cache-key-corroboration": [
+        [
+          "cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+          "Verify that every response-changing input is included in the cache key or rejected."
+        ]
+      ],
+      "route-control-corroboration": [
+        [
+          "cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+          "Cache every URL with a static-looking extension."
+        ]
+      ],
+      "personalized-default": [
+        [
+          "cheatsheets/Web_Cache_Security_Cheat_Sheet.md",
+          "Default to preventing shared caching for authenticated, personalized"
+        ]
+      ]
+    }
+  },
+  "H61": {
+    "intent": "comparison",
+    "topic": "federated_identity_namespacing_vs_access_token_subject",
+    "question": "Compare how ASVS 6.8.1 prevents an identity collision between supported providers with how 10.3.3 identifies a unique user from an OAuth access token.",
+    "answer": "Bind the provider identifier and its user identifier so another provider cannot impersonate the account with a matching user ID. When the resource server needs a unique user for a decision, use claims that cannot be reassigned, typically issuer and subject.",
+    "required": {
+      "providers": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.8.1** |",
+          "multi-idp",
+          "if the application supports multiple identity providers"
+        ]
+      ],
+      "access": [
+        [
+          "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+          "| **10.3.3** |",
+          "identification-for-decision",
+          "if an access control decision requires identifying a unique user from an access token"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H62": {
+    "intent": "comparison",
+    "topic": "client_vs_provider_side_secrets_encryption",
+    "question": "According to OWASP Secrets Management, how do client-side and server-side encryption differ in where a cloud-stored secret becomes readable when it is delivered to its consumer?",
+    "answer": "With server-side encryption the provider protects the secret at rest and decrypts it for delivery to the intended consumer. With client-side encryption the secret stays encrypted until the consumer explicitly decrypts it. The application needs an appropriate cryptosystem for this end-to-end protection.",
+    "required": {
+      "provider": [
+        [
+          "cheatsheets/Secrets_Management_Cheat_Sheet.md",
+          "Server-side encryption of secrets ensures that the cloud provider takes care"
+        ]
+      ],
+      "client": [
+        [
+          "cheatsheets/Secrets_Management_Cheat_Sheet.md",
+          "Client-side encryption of secrets ensures that the secret remains encrypted"
+        ]
+      ]
+    },
+    "supporting": {}
+  }
+}

@@ -32,3 +32,5 @@ pytorch_model*.bin
 *.log
 *.tmp
 /tmp/
+
+/RESEARCH.md

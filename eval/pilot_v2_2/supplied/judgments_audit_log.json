@@ -1,0 +1,2894 @@
+{
+  "P01": {
+    "01173e81-c95e-57b7-92b1-f665d94c2384": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Password-reset PIN workflow via SMS; omits ASVS 6.6.1 delivery conditions and PSTN/SMS prohibition.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "0ac98b09-1559-5447-925a-65e4ebd4fccf": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Automotive_Security_Cheat_Sheet.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "1688161b-6a7e-5a59-8dc1-f124294c6fb2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Software TOTP token QR seeding and 30s time step; does not address PSTN/SMS conditions or prohibition.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "20928edc-4b52-516d-9e40-8aba2e8286d3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Factor-type index table only listing 'SMS and Phone Calls (restricted)'; no substantive conditions or prohibition.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3aa70492-ac51-5801-b963-1cb3638051b4": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in JavaScript_and_TypeScript_Security_Cheat_Sheet.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "40125732-963e-522f-9f5c-e3f002b58ccf": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4aecabdb-07e0-51be-a5ef-44b609ccf10e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "TOTP shared-seed storage rules; wrong subtopic (belongs to P03).",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "51dfcaca-dcb7-5f36-bd80-6f0896fafa36": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Drone_Security_Cheat_Sheet.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "559aa496-620f-5c43-ac23-3c84c63bd32a": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Push-notification and push-bombing note under V6.6; does not cover PSTN/SMS OTP delivery or prohibition.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "5cc58a2c-e408-52d1-9ce1-6ac27326e422": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x26-V17-WebRTC.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "68bb88ce-be4e-52ea-a4b1-490241bddf78": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "70314746-9cc0-520d-b71f-cb00335ce2a2": {
+      "baseline_clauses": [
+        "P01-sup2.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "CONFIRMED + ENRICHED: Kept relevant supporting (P01-sup2.c1) and added P01-sup2.c2 capturing explicit high-value/PII/financial-risk SMS prohibitions in same chunk.",
+      "reviewed_clauses": [
+        "P01-sup2.c1",
+        "P01-sup2.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "756b5561-e2a8-5251-9931-6cf0225db84b": {
+      "baseline_clauses": [
+        "P01-sup1.c1",
+        "P01-sup1.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P01-sup1.c1', 'P01-sup1.c2'] in 0x15-V6-Authentication.md.",
+      "reviewed_clauses": [
+        "P01-sup1.c1",
+        "P01-sup1.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "81f4a5aa-f25c-59db-9f63-15c0ffa4bfaa": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Web_Service_Security_Cheat_Sheet.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "8a54c07f-f780-5483-abf1-94737ba1aba8": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in Multifactor_Authentication_Cheat_Sheet.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "935a2553-4eaa-5dd0-9e20-d3e89694a960": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x18-V9-Self-contained-Tokens.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "b97cd28c-cd54-5f19-87a0-31411897953d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Definition of SIM swap and phone-number takeover threat; omits ASVS 6.6.1 conditions and prohibition criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "bf2add77-d63d-5a40-ae92-9b0a12a08bfc": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x23-V14-Data-Protection.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c1936fda-5356-54df-b12d-9e20cb1cf394": {
+      "baseline_clauses": [
+        "P01-eu1.c0",
+        "P01-eu1.c1",
+        "P01-eu1.c2",
+        "P01-eu1.c3",
+        "P01-eu1.c4"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P01-eu1.c0', 'P01-eu1.c1', 'P01-eu1.c2', 'P01-eu1.c3', 'P01-eu1.c4'] in 0x15-V6-Authentication.md.",
+      "reviewed_clauses": [
+        "P01-eu1.c0",
+        "P01-eu1.c1",
+        "P01-eu1.c2",
+        "P01-eu1.c3",
+        "P01-eu1.c4"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "c2e5ba1b-394d-5ff7-a181-42e8e5ff139f": {
+      "baseline_clauses": [
+        "P01-sup3.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "DISAGREEMENT (relevant->irrelevant): Carrier SIM-swap hardening bullets and general TOTP preference; omits ASVS 6.6.1 preconditions and PSTN/SMS prohibition criteria (symmetric with rejecting 8a54c07f).",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "ce9c3b39-e050-5ce0-91da-8835d5bf16d3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x21-V12-Secure-Communication.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d8ca21f4-eff0-597e-b774-48d85d84f399": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Transaction Authorization 1.2 on authorizing a phone-number change via current phone; unrelated to ASVS 6.6.1 OTP delivery conditions/prohibition.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e0b914e0-3ed5-57bc-98ff-11f3bfa57ace": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x22-V13-Configuration.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "eba785a3-1c0b-5c56-b855-a40b4a3bdb53": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in SAML_Security_Cheat_Sheet.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ee7127c9-14d1-5708-bdbc-9d54566d9500": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x93-Appendix-D_Recommendations.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ef1239f6-2d3a-5ad0-b2b6-4142fb94df71": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x22-V13-Configuration.md; does not satisfy or substantiate P01 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P02": {
+    "1806ceff-e4e2-5b9b-88c4-404ef532583d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in HTTP_Headers_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "23e02a97-a15f-56ad-9c90-3730762fdbbf": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Client-side JS cookie-to-header CSRF token attachment recipe; does not address ASVS 3.5.1 non-preflight validation controls.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2942cef1-e26d-5cbd-a36f-af01ae330a8e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x13-V4-API-and-Web-Service.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2b87ed2b-8413-503e-86e0-53d6b3bfde0f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x13-V4-API-and-Web-Service.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2ced699e-7ce0-5318-b671-5287db69faf0": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3ad6bf89-8fc2-54bd-bded-3e0efd8f9754": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in HTTP_Headers_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "44e52604-d23f-5eb4-8d4f-9e56c78da03b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in CORS_Security_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "47b15721-1f51-548e-98c8-f3ceee803211": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in HTTP_Headers_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4942ef7e-a518-57da-9af9-3b4f53d7074b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "General 'CORS is not access control' principle (server-side authn/authz); not ASVS 3.5.1 CSRF/origin validation.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4b7f448b-4e8b-5cf8-ad3c-48755765dd1d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Credentialed CORS origin allowlist for custom request headers (relies-on-CORS-headers context), not non-preflight ASVS 3.5.1 validation.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "5f492fe8-7d77-580d-9e6a-6b8aca7b1403": {
+      "baseline_clauses": [
+        "P02-sup3.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P02-sup3.c1'] in Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P02-sup3.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "61b4ffd2-d12e-55bd-a03b-d0217fcd61fe": {
+      "baseline_clauses": [
+        "P02-sup2.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P02-sup2.c1'] in CORS_Security_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P02-sup2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "68291e0c-1695-5f2a-b7a6-a2213a0e0cae": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in CORS_Security_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "6d5b74d7-d286-5fef-80f2-55e5643192f5": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "70751bbf-f666-5557-84f1-7ca9e0a11cb8": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "711751c5-8462-5296-a57e-f894598851a4": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "74eb7e2d-4dc7-534c-b707-5c2786d7ee3d": {
+      "baseline_clauses": [
+        "P02-eu1.c1",
+        "P02-eu1.c2",
+        "P02-eu1.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P02-eu1.c1', 'P02-eu1.c2', 'P02-eu1.c3'] in 0x12-V3-Web-Frontend-Security.md.",
+      "reviewed_clauses": [
+        "P02-eu1.c1",
+        "P02-eu1.c2",
+        "P02-eu1.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "911eb99a-0928-5d4b-b6a3-d2a5284f17b8": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "9692f87c-6996-57f1-900d-cb6e73040107": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "HTML5 CORS note on GET/POST access control if OPTIONS preflight is absent and spoofable Origin; conflates ACLs rather than ASVS 3.5.1 CSRF origin controls.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "baafd7b6-6ee1-5469-8f43-d870c006f118": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in CORS_Security_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ced32537-4281-5c0c-883b-6ccf1da6f60e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "HTML5 CORS rules on XHR URLs and Allow-Origin allowlists with a brief aside to perform usual CSRF prevention; omits preflight condition and required validation controls.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d867386c-eb7c-58f4-b258-e1620fe56080": {
+      "baseline_clauses": [
+        "P02-sup1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P02-sup1.c1'] in 0x12-V3-Web-Frontend-Security.md.",
+      "reviewed_clauses": [
+        "P02-sup1.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "ddcc167d-fa7a-5aa6-bb1c-c559cd5f8645": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in CORS_Security_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e1c6e05c-6318-589d-8d5e-6f8d4b1b452e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in REST_Security_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e5fa7c59-799e-55dd-a98e-3282b845aa02": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "f89ff467-578b-5b16-b71c-66f7ade0e89c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": [
+        "P02-C1"
+      ]
+    },
+    "fbf2e7c5-756f-54ad-adbb-5e4fb02f38f2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in FastAPI_Security_Cheat_Sheet.md; does not satisfy or substantiate P02 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P03": {
+    "0b097cf2-0009-598d-9271-17064e7bea82": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Secrets_Management_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "1688161b-6a7e-5a59-8dc1-f124294c6fb2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Software TOTP token overview and 30s time step; omits seed encryption/non-return, delay/drift handling, and code replay rules.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "1cc9a6e0-3579-5913-8550-43ba18713892": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "1e5be6c8-2f16-5b6b-a860-e22787fc2fd2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Patterns_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2d998ce3-3c29-527f-9b54-6f0707604144": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Passkey_Security_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2df42dce-3c76-5d70-b777-16e31b440b5e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Transaction Authorization 1.5 atomic single-use transaction credential check; distinct transaction-authorization topic outside MFA Cheat Sheet TOTP scope.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "33a17415-a817-5632-a544-50539c950496": {
+      "baseline_clauses": [
+        "P03-eu3.c1",
+        "P03-eu3.c2",
+        "P03-eu3.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P03-eu3.c1', 'P03-eu3.c2', 'P03-eu3.c3'] in Multifactor_Authentication_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P03-eu3.c1",
+        "P03-eu3.c2",
+        "P03-eu3.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "4902165f-d561-5f80-8869-55adc7147ffd": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Multifactor_Authentication_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4aecabdb-07e0-51be-a5ef-44b609ccf10e": {
+      "baseline_clauses": [
+        "P03-sup1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P03-sup1.c1'] in Multifactor_Authentication_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P03-sup1.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "58a145ba-4e52-5667-ae01-7a1967d528f3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x90-Appendix-A_Glossary.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "80c9409f-e036-5679-aa77-a6c0119f840b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "8460a466-8e9e-5fdb-ac99-a18a4cfae71f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "9419ca0f-8f2f-52bc-82dd-b72ca91bf827": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "972c07a3-21cb-5bc4-be10-21148c89be74": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x17-V8-Authorization.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "9dbab8ea-1f1a-56d8-90bb-5271c16bc18f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Kubernetes_Security_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "9dbb375b-6f6b-5031-be22-c36419c43699": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x25-V16-Security-Logging-and-Error-Handling.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ad370557-e210-5f09-9c56-4517a07e7523": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Legacy_Application_Management_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ae9673bf-2247-5009-89b1-3838c8d72b0c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ba94cdf7-8ee7-5872-9410-f69d3cc688c3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "bdb2db16-470d-5748-be30-1ed8375d3103": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c1b8a2d3-dfe4-5bff-8200-4b955ab89d1e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Patterns_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c75da597-4d4e-5731-9d69-6a6237485eda": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x11-V2-Validation-and-Business-Logic.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c958da1b-58a0-55ba-9dde-edad2d028ae6": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Pinning_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "cb998fff-97c7-5c33-b1a7-2b867576841a": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Choosing_and_Using_Security_Questions_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "da077a1e-10a0-5bd3-b86e-ddc2c19a2929": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e28eb632-25c2-5802-8a62-80516e8db59d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS 10.4.3-10.4.5 OAuth authorization code/refresh token rules; wrong topic (belongs to P04).",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e2a26678-d708-5619-b73c-c3aae34dbd14": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e43c7e91-1bfe-561d-9d7e-6e422cea99d0": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Transaction_Authorization_Cheat_Sheet.md; does not satisfy or substantiate P03 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "f0e54948-5d67-5efe-9cc7-b42b63ea826e": {
+      "baseline_clauses": [
+        "P03-eu1.c1",
+        "P03-eu1.c2",
+        "P03-eu2.c1",
+        "P03-eu2.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P03-eu1.c1', 'P03-eu1.c2', 'P03-eu2.c1', 'P03-eu2.c2'] in Multifactor_Authentication_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P03-eu1.c1",
+        "P03-eu1.c2",
+        "P03-eu2.c1",
+        "P03-eu2.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "fab087db-1fa3-5eb8-85f1-b699712cec66": {
+      "baseline_clauses": [
+        "P03-sup2.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P03-sup2.c1'] in 0x15-V6-Authentication.md.",
+      "reviewed_clauses": [
+        "P03-sup2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P04": {
+    "0d1d0068-04c5-5bde-9fd5-0c4f6438a2e3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "184afcb1-61e6-5590-9d36-19aa96a2fdef": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in FastAPI_Security_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "25f36c80-4bb4-5517-98ac-df4f32450dd2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x25-V16-Security-Logging-and-Error-Handling.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "26060ef0-df52-5d9c-84ce-e053f7954871": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x90-Appendix-A_Glossary.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "28438dc6-1af5-5a9b-a6b6-03fa7c2cfb95": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3ed3bb77-2235-5001-8925-fcfb2e2ddde5": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4287d705-ec11-5b6c-9227-3d8949f56a50": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4349f981-7688-5073-833e-2062b13346bf": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Identity_Propagation_Patterns_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "470178dd-6635-5837-8eaa-c6f148917830": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "49c395d2-9b16-593d-a4cd-2a9843e9a48a": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in OAuth2_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "53e17b0c-ecda-5b05-90b8-49c1a907541a": {
+      "baseline_clauses": [
+        "P04-eu1.c1",
+        "P04-eu1.c2",
+        "P04-eu2.c0",
+        "P04-eu2.c1",
+        "P04-eu2.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P04-eu1.c1', 'P04-eu1.c2', 'P04-eu2.c0', 'P04-eu2.c1', 'P04-eu2.c2'] in 0x19-V10-OAuth-and-OIDC.md.",
+      "reviewed_clauses": [
+        "P04-eu1.c1",
+        "P04-eu1.c2",
+        "P04-eu2.c0",
+        "P04-eu2.c1",
+        "P04-eu2.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "5b9158d7-e1c0-5ebf-bf4d-674996fe50eb": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in JSON_Web_Token_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "5fe09519-064a-597b-8c75-313b72f80e1f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in OAuth2_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "85984360-b9c6-5756-ac51-51d0bf579370": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "a33da33b-2126-5619-9e39-4f44371475d3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Identity_Propagation_Patterns_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "acd9a0f4-9793-5471-bc76-9d18c630978c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "bb3f74cd-3892-53d7-a6f4-4a9cbd8a58f4": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in OAuth2_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c1338583-c9b4-57a9-ad72-7b3d7802e4e7": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "c9012e83-430d-5d24-b004-ebe4a6e75a0b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d280fdb6-e6b7-582b-ac2e-1128f2ad200d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d8e0d913-cc1e-5674-baee-5f7bc2536f04": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Legacy_Application_Management_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "da93619d-22c0-54c0-9885-fbfa43921198": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Zero_Trust_Architecture_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e0fd001e-4173-5615-9d87-98e9379a94df": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e28eb632-25c2-5802-8a62-80516e8db59d": {
+      "baseline_clauses": [
+        "P04-eu1.c1",
+        "P04-eu1.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P04-eu1.c1', 'P04-eu1.c2'] in 0x19-V10-OAuth-and-OIDC.md.",
+      "reviewed_clauses": [
+        "P04-eu1.c1",
+        "P04-eu1.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "e43c7e91-1bfe-561d-9d7e-6e422cea99d0": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Transaction_Authorization_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e869ed75-8536-56d4-bc4c-0e35048ce806": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "f913143b-6236-5d57-a813-7c5d04b383d3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_Security_Cheat_Sheet.md; does not satisfy or substantiate P04 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P05": {
+    "063269dd-91bf-57ff-b09a-4c729ef832e4": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x16-V7-Session-Management.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "06f6881b-a43f-5a9a-8733-9f7e80771761": {
+      "baseline_clauses": [
+        "P05-eu2.c1",
+        "P05-eu2.c2",
+        "P05-eu2.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P05-eu2.c1', 'P05-eu2.c2', 'P05-eu2.c3'] in Session_Management_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P05-eu2.c1",
+        "P05-eu2.c2",
+        "P05-eu2.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "0b9f44a8-a36f-5698-81d5-1f96de9857b3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Session_Management_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "1e5be6c8-2f16-5b6b-a860-e22787fc2fd2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Patterns_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2293f723-38ef-5025-8a6a-78e99f4d2307": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Session_Management_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "26060ef0-df52-5d9c-84ce-e053f7954871": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x90-Appendix-A_Glossary.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2e933ef6-d501-5824-a693-c89f336218df": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x16-V7-Session-Management.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3aea63bb-f595-5d4e-a006-407259143b99": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3b7376d3-bb1a-5bf7-99fa-c7f02fdf27e3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x23-V14-Data-Protection.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "48eef137-4441-57fd-94ce-42ee9982199c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x16-V7-Session-Management.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "50a6b71a-f65d-56eb-9011-b1c8f5d87ebe": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Session_Management_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "5cc9e111-607d-52a3-8f0d-17359c5b0be6": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x90-Appendix-A_Glossary.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "61e0496c-c261-5eb9-9215-1adce1ba677b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Session_Management_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "665659b8-f1bc-564b-ad6d-edaeed01d914": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "6d67557f-63e7-503c-8240-6224e953dca4": {
+      "baseline_clauses": [
+        "P05-eu1.c1",
+        "P05-eu1.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P05-eu1.c1', 'P05-eu1.c2'] in Session_Management_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P05-eu1.c1",
+        "P05-eu1.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "70249b5a-d474-51ca-a5ea-fb780af5c82e": {
+      "baseline_clauses": [
+        "P05-eu3.c1",
+        "P05-eu3.c2",
+        "P05-eu3.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P05-eu3.c1', 'P05-eu3.c2', 'P05-eu3.c3'] in Session_Management_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P05-eu3.c1",
+        "P05-eu3.c2",
+        "P05-eu3.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "80c9409f-e036-5679-aa77-a6c0119f840b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "8b2ea6b0-21d6-5912-b50b-4317e7be3323": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x16-V7-Session-Management.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "904eddfa-c16d-5a1b-92ff-42832c3616ee": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Session_Management_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "999a58aa-145e-5467-a4b4-e6bd9e2314bc": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x16-V7-Session-Management.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "a1d22294-bd53-52df-8cdf-7c5a6ecddc5c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in HTTP_Headers_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "b67b3770-ab3d-5d96-a4d9-a0059d8912d6": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in React_Security_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "bd70fdeb-b1b1-5ad9-a399-a2ac661d815d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Denial_of_Service_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ce9b2270-dc6d-5d5b-aaff-09593358e566": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x16-V7-Session-Management.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "df6f0a07-1a7d-5db7-9fc5-79178f160071": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Session_Management_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e6c79b96-9890-5ae1-bce8-2e4b224cfcea": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Session_Management_Cheat_Sheet.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ea49db04-d72d-5825-909f-6af0534a7dd8": {
+      "baseline_clauses": [
+        "P05-sup1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P05-sup1.c1'] in 0x16-V7-Session-Management.md.",
+      "reviewed_clauses": [
+        "P05-sup1.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "fab087db-1fa3-5eb8-85f1-b699712cec66": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P05 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P06": {
+    "0a85425b-1bdd-5570-a656-3ff5630b93d4": {
+      "baseline_clauses": [
+        "P06-eu1.c1",
+        "P06-eu1.c2",
+        "P06-eu1.c3",
+        "P06-eu1.c4"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-eu1.c1', 'P06-eu1.c2', 'P06-eu1.c3', 'P06-eu1.c4'] in 0x14-V5-File-Handling.md.",
+      "reviewed_clauses": [
+        "P06-eu1.c1",
+        "P06-eu1.c2",
+        "P06-eu1.c3",
+        "P06-eu1.c4"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "125363ab-3e28-53ee-bf50-bd5717917d8f": {
+      "baseline_clauses": [
+        "P06-eu3b.c0",
+        "P06-eu3b.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-eu3b.c0', 'P06-eu3b.c1'] in File_Upload_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P06-eu3b.c0",
+        "P06-eu3b.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "14f52579-d872-592e-bffa-8ab7e3c8612d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Business-critical extension allowlisting guidance; omits ASVS 5.2.2 L1/L2+ rules, filename bypasses, and Content-Type/signature limits.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "17207961-e269-55a2-811e-b59f9ce34441": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x14-V5-File-Handling.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "1ccb91e2-5b5d-5109-a905-fbabbaa2d108": {
+      "baseline_clauses": [
+        "P06-eu2.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-eu2.c1'] in File_Upload_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P06-eu2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "229a611e-734f-5f1e-aaab-fff90cd830be": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x14-V5-File-Handling.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3abf337b-f32c-5367-b4ee-d25057ec5cb2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x14-V5-File-Handling.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3e2540a9-6b80-50f7-904b-e5066662091f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in File_Upload_Cheat_Sheet.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "493112c9-3da6-518a-b4d9-e9c9f7fd61c1": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in File_Upload_Cheat_Sheet.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4f32dcc1-4cb1-5fd3-842b-84b31f689b95": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x14-V5-File-Handling.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "5f24b965-a8e8-54fd-b0b5-ef3894b5a6bf": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in File_Upload_Cheat_Sheet.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "617f2dbd-eb3e-578e-9271-fc9dc6ac8ac7": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x14-V5-File-Handling.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "659324f1-bdf8-5cfe-86d2-b4db6333c874": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Notes blocklisting extensions is weak; omits ASVS 5.2.2 rules, specific bypass classes, and Content-Type/signature limits.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "837fd6d1-fcf2-5c6f-9aa0-cf78dc94f9ca": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in File_Upload_Cheat_Sheet.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "93272383-a863-57e8-94bb-9450dd7858b0": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in HTTP_Headers_Cheat_Sheet.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "95329187-e300-5850-bf78-f0fc7b2328f3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "973701d5-853e-5a6e-b483-46760619a247": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Generic defense-in-depth intro to file upload protection without requested rules or bypasses.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c56c14cc-69f3-5ebd-bfac-7232af669892": {
+      "baseline_clauses": [
+        "P06-alt-decoding.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-alt-decoding.c1'] in Input_Validation_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P06-alt-decoding.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "c7837498-a49c-5373-ab52-226a7e5ee00d": {
+      "baseline_clauses": [
+        "P06-eu2.c3",
+        "P06-eu2.c4"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-eu2.c3', 'P06-eu2.c4'] in File_Upload_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P06-eu2.c3",
+        "P06-eu2.c4"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "cddbe063-019d-5b43-b94b-9d15b70bfcfc": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Laravel-specific mimes validation caveats and RCE storage advice; off-scope framework guidance.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ce36a5c8-49c2-5ba2-9e19-bfa8ad64357b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Post-extension content-validation specifics (image re-encoding, ImageMagick, Apache POI, ZIP risks); omits asked ASVS 5.2.2 L1/L2+, bypasses, and header/signature insufficiency.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d9bc734d-350c-5162-b939-b8af76987253": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x14-V5-File-Handling.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d9de58aa-df60-5227-afa5-ee0ac38fcfe3": {
+      "baseline_clauses": [
+        "P06-spoof-summary.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-spoof-summary.c1'] in File_Upload_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P06-spoof-summary.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "df9f58ef-9c60-57bc-914a-144191180896": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x14-V5-File-Handling.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e271bd93-78a9-5222-b869-b2c64f439689": {
+      "baseline_clauses": [
+        "P06-eu2.c2a",
+        "P06-eu2.c2b",
+        "P06-eu2.c2c",
+        "P06-eu2.c2d"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-eu2.c2a', 'P06-eu2.c2b', 'P06-eu2.c2c', 'P06-eu2.c2d'] in File_Upload_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P06-eu2.c2a",
+        "P06-eu2.c2b",
+        "P06-eu2.c2c",
+        "P06-eu2.c2d"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "ee7127c9-14d1-5708-bdbc-9d54566d9500": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x93-Appendix-D_Recommendations.md; does not satisfy or substantiate P06 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "f28f6720-c9f3-56fe-9cfe-d745b5440be3": {
+      "baseline_clauses": [
+        "P06-eu3a.c1",
+        "P06-eu3a.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P06-eu3a.c1', 'P06-eu3a.c2'] in File_Upload_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P06-eu3a.c1",
+        "P06-eu3a.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P07": {
+    "0f7b5854-edfe-50a4-ac82-09f45574fb53": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Passkey_Security_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "12d3f77b-3447-52d0-ad2b-cf02e8487e3b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "138ef9ed-1108-5699-b157-e52bc541eb12": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "152a4953-b0ba-5edd-9c5b-1d8f2d53fba0": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Secure_Cloud_Architecture_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "328fdccf-d975-57db-b7df-ad2a99457160": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS Appendix A glossary entries A-C; ends before Security Architecture.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "34f88ef4-052a-59f6-816d-b314076fddd4": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "372e4f11-8b1f-5b0b-89e9-16cc4906a628": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x24-V15-Secure-Coding-and-Architecture.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3a6c9db8-386c-573a-b96b-bbdca02e227d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x12-V3-Web-Frontend-Security.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "3bb7ac30-088d-553a-8196-fd423650ff15": {
+      "baseline_clauses": [
+        "P07-eu1.c1",
+        "P07-eu1.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P07-eu1.c1', 'P07-eu1.c2'] in 0x90-Appendix-A_Glossary.md.",
+      "reviewed_clauses": [
+        "P07-eu1.c1",
+        "P07-eu1.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "458bc515-94a3-5214-925f-e2be2b43959f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4991b12d-1cad-5ef5-b5df-deee7721654e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "5cc58a2c-e408-52d1-9ce1-6ac27326e422": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x26-V17-WebRTC.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "68bb88ce-be4e-52ea-a4b1-490241bddf78": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "6d3675c6-8ac8-58e6-83a7-68dc36b2dab6": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Secure_Cloud_Architecture_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "785c3794-d113-5ee3-8414-59d3e9327dc6": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Secure_Application_Development_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "7aa7e7fe-299b-5d46-bec5-a04028d90cda": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "7c73ceaa-489b-52e4-9d91-45463af12909": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in Security_Terminology_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "92f9fa7b-abe1-5d2d-94cb-4bfe3d58eb74": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS Appendix A glossary entries SDP-STUN; falls after Security Architecture.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "962e0a71-2d6e-5450-bcce-4580b46bc334": {
+      "baseline_clauses": [
+        "P07-sup1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "DISAGREEMENT (relevant->irrelevant): Generic V15 Secure Coding and Architecture chapter overview never defining or mentioning Security Architecture (symmetric with rejecting 7c73ceaa and 138ef9ed).",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "9be34032-846e-57d8-928d-7d671690665c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x93-Appendix-D_Recommendations.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "9c293aae-af44-591d-a294-25e5793b5b0a": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Secure_Cloud_Architecture_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c86288c1-94b6-548e-9304-f548dd0ee7f4": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Security Terminology CS Escaping entry; wrong topic (belongs to P08).",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ce9c3b39-e050-5ce0-91da-8835d5bf16d3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x21-V12-Secure-Communication.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d526a487-8bcd-56d4-b085-c0d4c0d886cd": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x93-Appendix-D_Recommendations.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e62ef7d2-8f3f-598f-ba2f-0d39a823f7c4": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Threat_Modeling_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e6ef4fbe-0797-521a-a258-19c461d64abb": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Secure_Product_Design_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e80f8e15-384e-5ad5-86e3-5b811aa4c736": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS Appendix A glossary entries SIEM-SSRF; begins after Security Architecture.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ecdf645f-62a0-5a00-916e-a054a6a69811": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Microservices_based_Security_Arch_Doc_Cheat_Sheet.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ed576aae-d3cd-5ad6-b868-82a299ce6a5a": {
+      "baseline_clauses": [
+        "P07-eu1.c1",
+        "P07-eu1.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P07-eu1.c1', 'P07-eu1.c2'] in 0x90-Appendix-A_Glossary.md.",
+      "reviewed_clauses": [
+        "P07-eu1.c1",
+        "P07-eu1.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "ee7127c9-14d1-5708-bdbc-9d54566d9500": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x93-Appendix-D_Recommendations.md; does not satisfy or substantiate P07 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P08": {
+    "0f12a40e-dd00-5b1f-a3d1-a6f7a7c9589d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x24-V15-Secure-Coding-and-Architecture.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "170730c6-e3ce-568f-b658-8d0ef149830e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS V1.3 Sanitization contrasting semantic-preserving encoding/escaping with sanitization; omits definition of escaping and SQL parameterization rule.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "194ebe4c-a987-5277-89ed-a6da8b338607": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Query Parameterization CS intro on parameterized SQL queries; omits escaping definition, purpose, and comparison with escaped strings.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "1956c7f3-2dfc-598c-86af-720d2ddb29d6": {
+      "baseline_clauses": [
+        "P08-alt-sql-manual.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P08-alt-sql-manual.c3'] in SQL_Injection_Prevention_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P08-alt-sql-manual.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "20880d83-8d9e-5db3-80e0-32a74a60e18b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P08-sup5.c1'] in Injection_Prevention_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P08-sup5.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "21f91d40-e810-57ba-b33e-b7fb5e4f3cea": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in LDAP_Injection_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "29d9cdb5-7e7e-5d4b-87d5-748c3842efb6": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x10-V1-Encoding-and-Sanitization.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "2d8968f4-5a09-5659-aa07-f99f08e5f6c1": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in LDAP_Injection_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "427cf99b-0e99-5ce0-b136-9bb27656e65d": {
+      "baseline_clauses": [
+        "P08-alt-sql.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P08-alt-sql.c3'] in SQL_Injection_Prevention_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P08-alt-sql.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "4af400c8-96ae-503c-9788-2e6b3b91f381": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS 1.1.1-1.1.2 canonical decoding and late encoding order; omits escaping definition, purpose, and SQL parameterization replacement rule.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "7129e78c-7e7f-53b2-86f4-21439f9f64df": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P08-sup3.c1'] in 0x10-V1-Encoding-and-Sanitization.md.",
+      "reviewed_clauses": [
+        "P08-sup3.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "7270bd7c-e270-5464-a663-b2cf7c22f583": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "SQLi CS Parameterized Queries subsection explaining binding SQL structure vs data; does not discuss escaping.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "7ec6fd01-0493-5d4a-835d-df18e157a8fe": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in OS_Command_Injection_Defense_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "86ac8ac1-85b1-5e17-84ec-56ba306b8776": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS 1.2.4-1.2.8 injection controls requiring parameterized DB queries; does not contrast or define escaping.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "934e0e06-c014-5fab-87aa-2e26a33a431d": {
+      "baseline_clauses": [
+        "P08-sup1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Off-topic or tangential background in Security_Terminology_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "a087e821-a377-562b-8431-9df534831e1d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P08-sup4.c1'] in 0x10-V1-Encoding-and-Sanitization.md.",
+      "reviewed_clauses": [
+        "P08-sup4.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "a5fbeae4-459b-596b-85ca-e967653f15a0": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x10-V1-Encoding-and-Sanitization.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "b0e45c75-feec-5bdd-a8eb-468948e8961b": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in SQL_Injection_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "b779cec0-3325-510b-b313-3f6c1f53e987": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in Security_Terminology_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "be8744b3-b730-5778-9d9c-5d73218c0e4a": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in GraphQL_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c731b62e-29c4-5728-b508-4edb5216a9da": {
+      "baseline_clauses": [
+        "P08-sup2.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P08-sup2.c1'] in 0x10-V1-Encoding-and-Sanitization.md.",
+      "reviewed_clauses": [
+        "P08-sup2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "c86288c1-94b6-548e-9304-f548dd0ee7f4": {
+      "baseline_clauses": [
+        "P08-eu1.c1",
+        "P08-eu1.c2",
+        "P08-eu1.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P08-eu1.c1', 'P08-eu1.c2', 'P08-eu1.c3'] in Security_Terminology_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P08-eu1.c1",
+        "P08-eu1.c2",
+        "P08-eu1.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "ca337fb1-8ca6-589e-bc8e-ad44ed81d89c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Secure_Cloud_Architecture_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "cf869163-fcba-526a-886f-3f6b7051a907": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x10-V1-Encoding-and-Sanitization.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d24bcb62-377c-54fd-9aa6-2cbf3f6abec9": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Cross_Site_Scripting_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d27ce64e-dc3c-5145-a30e-40ebc8b4475e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Query_Parameterization_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "dbd141e9-6b12-5015-ad3b-d43fb1d965dc": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x10-V1-Encoding-and-Sanitization.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e06298c9-c938-568d-b870-efe1aec3b77a": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Server_Side_Template_Injection_Prevention_Cheat_Sheet.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "fa1ccf6e-1bd0-58a2-9422-07e1228256c8": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x10-V1-Encoding-and-Sanitization.md; does not satisfy or substantiate P08 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P09": {
+    "2240b065-0516-5605-97eb-2c0ab3cdaf9c": {
+      "baseline_clauses": [
+        "P09-alt-t2.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P09-alt-t2.c1'] in Password_Storage_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P09-alt-t2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "280f63c8-ce37-548b-9292-c1ba5533d240": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": ".NET Identity PasswordHasher / PBKDF2 work-factor benchmarking; wrong KDF and framework-specific.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "367bc616-02f0-5f8a-aaa7-05cd42a81993": {
+      "baseline_clauses": [
+        "P09-benchmark.c1",
+        "P09-eu3.argon2i-t1",
+        "P09-eu3.argon2i-t2",
+        "P09-eu3.t1",
+        "P09-eu3.t2",
+        "P09-eu3.t3",
+        "P09-eu3.t4",
+        "P09-eu3.t5"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P09-benchmark.c1', 'P09-eu3.argon2i-t1', 'P09-eu3.argon2i-t2', 'P09-eu3.t1', 'P09-eu3.t2', 'P09-eu3.t3', 'P09-eu3.t4', 'P09-eu3.t5'] in Password_Storage_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P09-benchmark.c1",
+        "P09-eu3.argon2i-t1",
+        "P09-eu3.argon2i-t2",
+        "P09-eu3.t1",
+        "P09-eu3.t2",
+        "P09-eu3.t3",
+        "P09-eu3.t4",
+        "P09-eu3.t5"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "460a9d2f-ca58-5597-abb9-70f0bf50ec00": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Key_Management_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "46a5f5b0-48af-5def-a651-7c7ca81648d0": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Password_Storage_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4902165f-d561-5f80-8869-55adc7147ffd": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Multifactor_Authentication_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "518bb832-b318-5cfd-914a-85e6cb2dc593": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Nodejs_Security_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "665201fd-5d47-5af1-95f9-32f05731f009": {
+      "baseline_clauses": [
+        "P09-sup1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P09-sup1.c1'] in Password_Storage_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P09-sup1.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "7ee75176-999b-5aa4-8c3a-8162a2a93a76": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS Appendix C bcrypt and PBKDF2 rows; omits Argon2id rows and ASVS 11.4.2 KDF rule.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "819900f3-ade5-534d-8d61-187a837a72fe": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS V11.4 hashing section intro pointing to Password Storage CS; no substantive KDF requirement or Argon2id parameters.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "8671a758-899a-573e-8ce6-33af68f36dbc": {
+      "baseline_clauses": [],
+      "baseline_judgment": "irrelevant",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": 0,
+      "wrong_branch_conditions": []
+    },
+    "875167df-eae3-5f93-8f77-953e973a2a58": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "8d7bdf19-d5a2-5b5f-8264-b493181f9bde": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "96a6973a-cb0a-5b5e-9bdc-fb034dc2a7d8": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "9d0e595f-33c1-5a90-92ee-3f1ba3718da7": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ab5394dc-afc4-5b89-8b46-79b3b1b4de65": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "afec55d8-5c81-54cc-af44-3dbd9a8d8747": {
+      "baseline_clauses": [
+        "P09-eu2b.c1",
+        "P09-eu2b.c2",
+        "P09-eu2b.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P09-eu2b.c1', 'P09-eu2b.c2', 'P09-eu2b.c3'] in 0x92-Appendix-C_Cryptography.md.",
+      "reviewed_clauses": [
+        "P09-eu2b.c1",
+        "P09-eu2b.c2",
+        "P09-eu2b.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "b00110a9-dbc8-586f-8f88-f07529041fec": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Password_Storage_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "b2334fda-1a6e-5e25-ab4f-0d048105ff11": {
+      "baseline_clauses": [
+        "P09-eu1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P09-eu1.c1'] in 0x20-V11-Cryptography.md.",
+      "reviewed_clauses": [
+        "P09-eu1.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "b8ad118a-6cfd-5c83-bf2e-bfb2f5fbac81": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c1b8a2d3-dfe4-5bff-8200-4b955ab89d1e": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Authentication_Patterns_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ca3f6d6a-ea38-5777-b537-5a7d6c095a2c": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x20-V11-Cryptography.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "cd091350-b6a9-5397-aa30-3a2b3e21923a": {
+      "baseline_clauses": [
+        "P09-eu2a.c1",
+        "P09-eu2a.c2",
+        "P09-eu2a.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P09-eu2a.c1', 'P09-eu2a.c2', 'P09-eu2a.c3'] in 0x92-Appendix-C_Cryptography.md.",
+      "reviewed_clauses": [
+        "P09-eu2a.c1",
+        "P09-eu2a.c2",
+        "P09-eu2a.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "e2e84fc8-e7b1-535f-8fc6-0bfeada55273": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Password_Storage_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e5451192-3c04-5a2d-bb68-d1a40a8c9970": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P09-sup2.c1'] in Password_Storage_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P09-sup2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "fbf59fd0-6734-5885-a8d7-7921f0db9547": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in Password_Storage_Cheat_Sheet.md; does not satisfy or substantiate P09 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  },
+  "P10": {
+    "0353929b-476a-52bd-8e69-14e2ffb2b3a9": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P10-opt2.c1'] in Security_Terminology_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-opt2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "0b99a53d-7837-5743-95ec-b05d4b73e8fe": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in JSON_Web_Token_Cheat_Sheet.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "0defe267-ef52-5b2d-a3d5-519c8680286f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P10-sup4.c1'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-sup4.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "0ffdde06-d792-5d5b-ae26-541846285895": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "JWT Token Structure overview briefly noting signatures use public/private key or shared-secret MAC; omits secret-sharing implications, public URI distribution, audience controls, key confusion, and PQC.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "1d5bf0a8-f562-58b1-b85d-c16653553b50": {
+      "baseline_clauses": [
+        "P10-rest-algorithm.c1",
+        "P10-rest-shared-key.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-rest-algorithm.c1', 'P10-rest-shared-key.c1'] in REST_Security_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-rest-algorithm.c1",
+        "P10-rest-shared-key.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "3b812d1d-91c3-5713-83f3-6ed0803fbf05": {
+      "baseline_clauses": [
+        "P10-mac-checklist.disclosure",
+        "P10-mac-checklist.separation",
+        "P10-sup3.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "EQUIVALENCE DISAGREEMENT (stays relevant supporting): Removed P10-mac-checklist from P10-E3 ALT[1] because it omits audience-forgery rationale and public HTTPS URI key-distribution trade-off; remains relevant via P10-mac-context (P10-sup3.c1).",
+      "reviewed_clauses": [
+        "P10-sup3.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "4287d705-ec11-5b6c-9227-3d8949f56a50": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "46dc3000-f6bf-54b6-83df-c69d8722c99a": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in FastAPI_Security_Cheat_Sheet.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "4f37f46b-258e-5367-ab56-6b9259045435": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in JSON_Web_Token_Cheat_Sheet.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "548c97b0-852a-5bc8-abf1-083540f0f4a2": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P10-sup5.c1'] in 0x18-V9-Self-contained-Tokens.md.",
+      "reviewed_clauses": [
+        "P10-sup5.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "6ec771ee-9b52-5bb3-972f-5e25f4c8951c": {
+      "baseline_clauses": [
+        "P10-eu1c.c1",
+        "P10-eu1c.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-eu1c.c1', 'P10-eu1c.c2'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-eu1c.c1",
+        "P10-eu1c.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "7296ac54-7937-5e6a-9b39-e45304ec2b22": {
+      "baseline_clauses": [
+        "P10-eu1b.c1",
+        "P10-eu1b.c2",
+        "P10-eu1b.c3"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-eu1b.c1', 'P10-eu1b.c2', 'P10-eu1b.c3'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-eu1b.c1",
+        "P10-eu1b.c2",
+        "P10-eu1b.c3"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "7ac13085-b531-54d0-8e46-a6a3646816ba": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in JSON_Web_Token_Cheat_Sheet.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "8460a466-8e9e-5fdb-ac99-a18a4cfae71f": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x15-V6-Authentication.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "85a14d56-505c-523e-8c07-7c18f0ba33d3": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x23-V14-Data-Protection.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "8bd051a0-84aa-5cbb-8d30-c653da7393ff": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P10-sup6.c1'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-sup6.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "924a0e01-a3f4-5cae-b0e1-32e503c4894d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "JWT CS MAC section heading and HS256/384/512 identifier table only.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "958fb6a7-162c-5fdc-b809-ec88936ddbc9": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Pointer-only reference links and CVEs for JWT algorithm confusion; no substantive control.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "a537253a-39a8-524b-8c3e-69f21b9905b3": {
+      "baseline_clauses": [
+        "P10-sup2.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-sup2.c1'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-sup2.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "b253be32-6f56-5deb-b47d-e696de7e3e11": {
+      "baseline_clauses": [
+        "P10-sup1.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-sup1.c1'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-sup1.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 1,
+      "wrong_branch_conditions": []
+    },
+    "b6262190-0fdd-5edd-ba64-43644f8887ad": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Python code examples for generating HMAC secrets; does not answer comparison dimensions.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "b63c1342-5f39-509c-9a60-b781d1d88f2d": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in JSON_Web_Token_Cheat_Sheet.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "c6abee66-5328-5cc3-aedc-b7a041d270f3": {
+      "baseline_clauses": [
+        "P10-rest-none.c1"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-rest-none.c1'] in REST_Security_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-rest-none.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 2,
+      "wrong_branch_conditions": []
+    },
+    "c6d0f79b-bc65-5de3-a242-12e68e25bbdc": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x90-Appendix-A_Glossary.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "ce0fabbd-016d-5a68-88e6-4f09d90168d5": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Post-Quantum Cryptography CS intro on quantum threats to RSA/DH/ECC and PQC migration; does not mention JWTs or MACs.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "d8598421-c582-5e99-b9bf-e5d7d94340d6": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e62bc3de-0988-5ee5-ad4b-8eb74e05d927": {
+      "baseline_clauses": [
+        "P10-eu2.c0",
+        "P10-eu2.c1",
+        "P10-eu2.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-eu2.c0', 'P10-eu2.c1', 'P10-eu2.c2'] in 0x18-V9-Self-contained-Tokens.md.",
+      "reviewed_clauses": [
+        "P10-eu2.c0",
+        "P10-eu2.c1",
+        "P10-eu2.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "e80f8e15-384e-5ad5-86e3-5b811aa4c736": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x90-Appendix-A_Glossary.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "e90a35c1-0dc7-59bc-a465-be97a5a8b51b": {
+      "baseline_clauses": [
+        "P10-eu1a.mac",
+        "P10-eu1a.sig"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-eu1a.mac', 'P10-eu1a.sig'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-eu1a.mac",
+        "P10-eu1a.sig"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "e9834d47-5b4f-534b-b578-b48dbd6548dc": {
+      "baseline_clauses": [
+        "P10-eu3.c1",
+        "P10-eu3.c2"
+      ],
+      "baseline_judgment": "relevant",
+      "reason": "Matches positive clause(s) ['P10-eu3.c1', 'P10-eu3.c2'] in 0x18-V9-Self-contained-Tokens.md.",
+      "reviewed_clauses": [
+        "P10-eu3.c1",
+        "P10-eu3.c2"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": 3,
+      "wrong_branch_conditions": []
+    },
+    "eb0e0ff0-5326-55a3-b522-1de0aec33498": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "ASVS 9.1.3 requiring allowlisting of jku/x5u/jwk verification-key header sources; addresses key-source injection rather than digital-signature vs MAC trade-offs or algorithm allowlisting.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "eeca8f3e-924b-56d7-a5d8-b4a9a6595dfc": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Off-topic or tangential background in 0x19-V10-OAuth-and-OIDC.md; does not satisfy or substantiate P10 criteria.",
+      "reviewed_clauses": [],
+      "reviewed_judgment": "irrelevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    },
+    "fe9ae05a-ceda-5e85-9944-9b2bf88b7770": {
+      "baseline_clauses": [],
+      "baseline_judgment": "unjudged",
+      "reason": "Matches positive clause(s) ['P10-opt1.c1'] in JSON_Web_Token_Cheat_Sheet.md.",
+      "reviewed_clauses": [
+        "P10-opt1.c1"
+      ],
+      "reviewed_judgment": "relevant",
+      "supplied_grade": null,
+      "wrong_branch_conditions": []
+    }
+  }
+}

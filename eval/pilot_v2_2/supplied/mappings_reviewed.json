@@ -1,0 +1,4048 @@
+{
+  "chunks": {
+    "01173e81-c95e-57b7-92b1-f665d94c2384": {
+      "document": {
+        "path": "cheatsheets/Forgot_Password_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9810,
+        "sha256": "80f4e2e629e80347feaa03a1f989aa2abc640368b575f1447cbe7b479353db44",
+        "start": 9221
+      }
+    },
+    "0353929b-476a-52bd-8e69-14e2ffb2b3a9": {
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-opt2.c1",
+          "end": 5226,
+          "start": 4668
+        }
+      ],
+      "span": {
+        "end": 5231,
+        "sha256": "875e6cc532a279469e320e6684fd278e35b73cf849f0c5ce036399fce822df7a",
+        "start": 4412
+      }
+    },
+    "063269dd-91bf-57ff-b09a-4c729ef832e4": {
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1413,
+        "sha256": "f8874016e26a9953cd1ff56ff5ccd0b2c662254626162dbb4cfcacf6fd666e09",
+        "start": 962
+      }
+    },
+    "06f6881b-a43f-5a9a-8733-9f7e80771761": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P05-eu2.c1",
+          "end": 12716,
+          "start": 12595
+        },
+        {
+          "clause": "P05-eu2.c2",
+          "end": 13012,
+          "start": 12717
+        },
+        {
+          "clause": "P05-eu2.c3",
+          "end": 13111,
+          "start": 13013
+        }
+      ],
+      "span": {
+        "end": 13111,
+        "sha256": "ff6b77f08bbd890781e8f949ce2a813b16b998994c7290965e6ff3442f62a096",
+        "start": 12492
+      }
+    },
+    "0a85425b-1bdd-5570-a656-3ff5630b93d4": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P06-eu1.c1",
+          "end": 1478,
+          "start": 1384
+        },
+        {
+          "clause": "P06-eu1.c2",
+          "end": 1795,
+          "start": 1480
+        },
+        {
+          "clause": "P06-eu1.c3",
+          "end": 1896,
+          "start": 1796
+        },
+        {
+          "clause": "P06-eu1.c4",
+          "end": 1956,
+          "start": 1897
+        }
+      ],
+      "span": {
+        "end": 1962,
+        "sha256": "ab32a9486064eac0e1eee5e17155e1eb7c721015b6cf6fa09af0d33ec2de4690",
+        "start": 1132
+      }
+    },
+    "0ac98b09-1559-5447-925a-65e4ebd4fccf": {
+      "document": {
+        "path": "cheatsheets/Automotive_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1814,
+        "sha256": "c6144c122faca3c4a3bf63aacba537100b4f90e0b8e5d7eb241e8d4188eb803f",
+        "start": 753
+      }
+    },
+    "0b097cf2-0009-598d-9271-17064e7bea82": {
+      "document": {
+        "path": "cheatsheets/Secrets_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 54140,
+        "sha256": "817fb3416346182db8fe809f159651edd9c1b62e930fb2a9cb3088c7c6fbae4b",
+        "start": 53346
+      }
+    },
+    "0b99a53d-7837-5743-95ec-b05d4b73e8fe": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1490,
+        "sha256": "b61d9e2adab7665ecdf5b8e69ec66ac57cd9a341487da14d943a03788cd19bfd",
+        "start": 1197
+      }
+    },
+    "0b9f44a8-a36f-5698-81d5-1f96de9857b3": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7930,
+        "sha256": "454b966eaec9649894ba2c7cbedb0c315bd82d69a610b8982f1630dd31b0d043",
+        "start": 7152
+      }
+    },
+    "0d1d0068-04c5-5bde-9fd5-0c4f6438a2e3": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 16731,
+        "sha256": "ef44f8ff86e238a0bf38a0098a0db8f023c94fd653579fdc92387490a744b38c",
+        "start": 16422
+      }
+    },
+    "0defe267-ef52-5b2d-a3d5-519c8680286f": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-sup4.c1",
+          "end": 17500,
+          "start": 17132
+        }
+      ],
+      "span": {
+        "end": 17662,
+        "sha256": "9bee848a6468c0d80400dcccff51c9c26b55f5fcda8bb843334e4528e2f7f92a",
+        "start": 16862
+      }
+    },
+    "0f12a40e-dd00-5b1f-a3d1-a6f7a7c9589d": {
+      "document": {
+        "path": "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6051,
+        "sha256": "37e88fcbec4c60e6ceaf72924367f35548bcce62fec36c49668de99bc12ed2c7",
+        "start": 5068
+      }
+    },
+    "0f7b5854-edfe-50a4-ac82-09f45574fb53": {
+      "document": {
+        "path": "cheatsheets/Passkey_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1732,
+        "sha256": "2a38117d1570bb0cc92f91373eb0737106fb445b156c4782ce68fc024e1cb326",
+        "start": 1674
+      }
+    },
+    "0ffdde06-d792-5d5b-ae26-541846285895": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3227,
+        "sha256": "019cf06d9ee827ed459efd97a6788f9da528ccbb207ac4a27579dcbd1b00f699",
+        "start": 2447
+      }
+    },
+    "125363ab-3e28-53ee-bf50-bd5717917d8f": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P06-eu3b.c0",
+          "end": 6426,
+          "start": 6243
+        },
+        {
+          "clause": "P06-eu3b.c1",
+          "end": 6508,
+          "start": 6428
+        }
+      ],
+      "span": {
+        "end": 6508,
+        "sha256": "e5d50ef7d0e69036c1296771a3367b49723c9219396a264d9a2edd53cb0e2dbd",
+        "start": 6212
+      }
+    },
+    "12d3f77b-3447-52d0-ad2b-cf02e8487e3b": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14408,
+        "sha256": "f50470696afb5f203830b973f0ab77fcd00a55a1c4a0b3ba9f8a33c16b62cc3d",
+        "start": 14176
+      }
+    },
+    "138ef9ed-1108-5699-b157-e52bc541eb12": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1085,
+        "sha256": "009077f6d8ed368b9c4c897ad06ae14b39d94cd5cabc0825f56e3206bbd828aa",
+        "start": 622
+      }
+    },
+    "14f52579-d872-592e-bffa-8ab7e3c8612d": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5246,
+        "sha256": "94af860b3a09484c501beb4e852dbe5bf90de3f98405df8a8fc74f2c43e6892f",
+        "start": 4819
+      }
+    },
+    "152a4953-b0ba-5edd-9c5b-1d8f2d53fba0": {
+      "document": {
+        "path": "cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 451,
+        "sha256": "255d4c02d09ca68d417e433a9f99d5e7a163d9b38575dccacd606e279af0d5ca",
+        "start": 0
+      }
+    },
+    "1688161b-6a7e-5a59-8dc1-f124294c6fb2": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 18706,
+        "sha256": "9b1595485fa860bd3818ad3a7e7652e11d4e43832e5105ad32ca4e1ebb2b6cc7",
+        "start": 17787
+      }
+    },
+    "170730c6-e3ce-568f-b658-8d0ef149830e": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5986,
+        "sha256": "373f172bff860bdd32e9c688539b4e92c65b57a05dc5f7db59b29ccd16fa72ea",
+        "start": 5433
+      }
+    },
+    "17207961-e269-55a2-811e-b59f9ce34441": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3862,
+        "sha256": "d14bb55d8bfa87fcc9da2f644fc5b7ee5c2b1d701ad4021fe3d60931bfbfaef0",
+        "start": 3011
+      }
+    },
+    "1806ceff-e4e2-5b9b-88c4-404ef532583d": {
+      "document": {
+        "path": "cheatsheets/HTTP_Headers_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11646,
+        "sha256": "d2f595836975e00cb02eb0745d2bfb0f10e0d7ca9630c081a8da65f9807617ed",
+        "start": 11305
+      }
+    },
+    "184afcb1-61e6-5590-9d36-19aa96a2fdef": {
+      "document": {
+        "path": "cheatsheets/FastAPI_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4288,
+        "sha256": "ee95fcd7216e907f7e175a42ace29543c01a170c2d6fa0ff4b37c3550b6e3479",
+        "start": 3955
+      }
+    },
+    "194ebe4c-a987-5277-89ed-a6da8b338607": {
+      "document": {
+        "path": "cheatsheets/Query_Parameterization_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1359,
+        "sha256": "59009588f1c78c028dd90048e7f8cae19673f99c81d046849dd6768c90ca7ae0",
+        "start": 647
+      }
+    },
+    "1956c7f3-2dfc-598c-86af-720d2ddb29d6": {
+      "document": {
+        "path": "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P08-alt-sql-manual.c3",
+          "end": 7323,
+          "start": 7219
+        }
+      ],
+      "span": {
+        "end": 7925,
+        "sha256": "58d1cc5fbf28d78d8bc939965488b55cae1d59a52c8a6769124fda1b6ea66044",
+        "start": 7173
+      }
+    },
+    "1cc9a6e0-3579-5913-8550-43ba18713892": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14739,
+        "sha256": "53c545e995ec82b6bd1063ac433dff2d7bcc48cb244eaadfe4ede9c8fb1cfc54",
+        "start": 13788
+      }
+    },
+    "1ccb91e2-5b5d-5109-a905-fbabbaa2d108": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P06-eu2.c1",
+          "end": 3534,
+          "start": 3485
+        }
+      ],
+      "span": {
+        "end": 3641,
+        "sha256": "a0d4a4ba80f79b3cf0f767d9899e9fb1a2a3782ce23dbee04b5329ec9981ffa5",
+        "start": 3447
+      }
+    },
+    "1d5bf0a8-f562-58b1-b85d-c16653553b50": {
+      "document": {
+        "path": "cheatsheets/REST_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-rest-algorithm.c1",
+          "end": 5445,
+          "start": 5249
+        },
+        {
+          "clause": "P10-rest-shared-key.c1",
+          "end": 4849,
+          "start": 4718
+        }
+      ],
+      "span": {
+        "end": 5585,
+        "sha256": "75c978bd84a30376bb960febda510682319edab4b581d476c849a4c0b9076c4b",
+        "start": 4716
+      }
+    },
+    "1e5be6c8-2f16-5b6b-a860-e22787fc2fd2": {
+      "document": {
+        "path": "cheatsheets/Authentication_Patterns_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 19983,
+        "sha256": "a6fa788da02b3602def08f2b46d78c340e71a263b4ff64c9022991566a2a5535",
+        "start": 19587
+      }
+    },
+    "20880d83-8d9e-5db3-80e0-32a74a60e18b": {
+      "document": {
+        "path": "cheatsheets/Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P08-sup5.c1",
+          "end": 5842,
+          "start": 5700
+        }
+      ],
+      "span": {
+        "end": 5842,
+        "sha256": "c3bfb005b0089fcd21231a319dfcb3b11b73708a57fed96ae243990dd43a62a1",
+        "start": 5654
+      }
+    },
+    "20928edc-4b52-516d-9e40-8aba2e8286d3": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 969,
+        "sha256": "50246eab64aa8212635acb4d53080136b2980de262a23e496165849b7539fc5a",
+        "start": 429
+      }
+    },
+    "21f91d40-e810-57ba-b33e-b7fb5e4f3cea": {
+      "document": {
+        "path": "cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8339,
+        "sha256": "00d03ce2a0c70e9c9ec0b68918773ac97dcd6cba7da405102f41d4bbc94b7bfd",
+        "start": 7570
+      }
+    },
+    "2240b065-0516-5605-97eb-2c0ab3cdaf9c": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P09-alt-t2.c1",
+          "end": 1105,
+          "start": 970
+        }
+      ],
+      "span": {
+        "end": 1734,
+        "sha256": "e33c2d7da5d2738da0f24c6a5b41c345fba8408d976c953af728c045e0b8f4bc",
+        "start": 936
+      }
+    },
+    "2293f723-38ef-5025-8a6a-78e99f4d2307": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 54691,
+        "sha256": "e3931a68f967feb8c123f0ffd44f5758b40e6fa628d23f16ff3cf225bfe66045",
+        "start": 53560
+      }
+    },
+    "229a611e-734f-5f1e-aaab-fff90cd830be": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2777,
+        "sha256": "02a3703d9e14f6965f24d5abf11e00efde5935adcd37ee3c655dd18fc6deaff9",
+        "start": 1962
+      }
+    },
+    "23e02a97-a15f-56ad-9c90-3730762fdbbf": {
+      "document": {
+        "path": "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 53025,
+        "sha256": "3a276d401f2292fc849ee1d46938654795bfd87401e606fe21baabc783b3f176",
+        "start": 52182
+      }
+    },
+    "25f36c80-4bb4-5517-98ac-df4f32450dd2": {
+      "document": {
+        "path": "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4906,
+        "sha256": "0533bd38f042bf621154134024aa8687507ad2427adbd6a2eba8803bc1883b67",
+        "start": 3810
+      }
+    },
+    "26060ef0-df52-5d9c-84ce-e053f7954871": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1174,
+        "sha256": "4863dfad3c8c5aaadbfd80ecafd413451b0a4937df3ebfc9393342a64b9d2738",
+        "start": 22
+      }
+    },
+    "280f63c8-ce37-548b-9292-c1ba5533d240": {
+      "document": {
+        "path": "cheatsheets/DotNet_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2298,
+        "sha256": "9444c9ad2e277ab8ea9f33fc3134b377d11b6494d7336e9e8b0da45176a1cc8f",
+        "start": 1604
+      }
+    },
+    "28438dc6-1af5-5a9b-a6b6-03fa7c2cfb95": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5818,
+        "sha256": "a62ac21a9e660b2a7619f9b6828e6ab4df5a31a058ae34b007626741a9fa1ac1",
+        "start": 4848
+      }
+    },
+    "2942cef1-e26d-5cbd-a36f-af01ae330a8e": {
+      "document": {
+        "path": "5.0/en/0x13-V4-API-and-Web-Service.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2181,
+        "sha256": "794bf1d2e84e32f1f067f11877ab50429eb825e38840660504e31877485eee1f",
+        "start": 1452
+      }
+    },
+    "29d9cdb5-7e7e-5d4b-87d5-748c3842efb6": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6719,
+        "sha256": "54a311350143a405dc1a97445c1dc28a241b524797e368197b7a014c8c297339",
+        "start": 5986
+      }
+    },
+    "2b87ed2b-8413-503e-86e0-53d6b3bfde0f": {
+      "document": {
+        "path": "5.0/en/0x13-V4-API-and-Web-Service.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 489,
+        "sha256": "a8bde9d3b7ec2f137dc681b576d19849152c51f2d7a8b5e14ee969dada150a3c",
+        "start": 0
+      }
+    },
+    "2ced699e-7ce0-5318-b671-5287db69faf0": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3931,
+        "sha256": "9b23ff3d70f61e68858e22f241f1e6eeca19e76786549a5a0fca4722268d5cc0",
+        "start": 3711
+      }
+    },
+    "2d8968f4-5a09-5659-aa07-f99f08e5f6c1": {
+      "document": {
+        "path": "cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4374,
+        "sha256": "a067a446127882dc21a96d890694b8f3f557ac155f7a595a280e35fd26a89ba9",
+        "start": 3743
+      }
+    },
+    "2d998ce3-3c29-527f-9b54-6f0707604144": {
+      "document": {
+        "path": "cheatsheets/Passkey_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 16553,
+        "sha256": "8a185df101a80507f2761feaea15e5693f4bbeb9e8280a16bc44c75444b17c64",
+        "start": 15506
+      }
+    },
+    "2df42dce-3c76-5d70-b777-16e31b440b5e": {
+      "document": {
+        "path": "cheatsheets/Transaction_Authorization_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7865,
+        "sha256": "cc7fefdf8303c84bab2d69c1cecbeb2dc0877f958e4acd117775ef72c7d4336f",
+        "start": 6921
+      }
+    },
+    "2e933ef6-d501-5824-a693-c89f336218df": {
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2173,
+        "sha256": "0aacfbca56e466608baa0012e6d772c3d54dc66308a293e736b3f4537ecf4dd3",
+        "start": 1415
+      }
+    },
+    "328fdccf-d975-57db-b7df-ad2a99457160": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2174,
+        "sha256": "f92da1c63e924d572e9a16827d9207b4f4cdc8c3026e72601b7993ead820aab7",
+        "start": 1002
+      }
+    },
+    "33a17415-a817-5632-a544-50539c950496": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P03-eu3.c1",
+          "end": 8042,
+          "start": 7945
+        },
+        {
+          "clause": "P03-eu3.c2",
+          "end": 8318,
+          "start": 8139
+        },
+        {
+          "clause": "P03-eu3.c3",
+          "end": 8494,
+          "start": 8319
+        }
+      ],
+      "span": {
+        "end": 8673,
+        "sha256": "aaf73c5a68425795433a93c48087685c4c4f5b4254c9c2f5868c54270747d4b2",
+        "start": 7942
+      }
+    },
+    "34f88ef4-052a-59f6-816d-b314076fddd4": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11956,
+        "sha256": "f456e33859862223fae60af7552e70c22f514e542d4ad23de0e63ed1be7213e2",
+        "start": 11724
+      }
+    },
+    "367bc616-02f0-5f8a-aaa7-05cd42a81993": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P09-benchmark.c1",
+          "end": 11724,
+          "start": 11415
+        },
+        {
+          "clause": "P09-eu3.argon2i-t1",
+          "end": 11828,
+          "start": 11805
+        },
+        {
+          "clause": "P09-eu3.argon2i-t2",
+          "end": 11883,
+          "start": 11860
+        },
+        {
+          "clause": "P09-eu3.t1",
+          "end": 11803,
+          "start": 11777
+        },
+        {
+          "clause": "P09-eu3.t2",
+          "end": 11858,
+          "start": 11832
+        },
+        {
+          "clause": "P09-eu3.t3",
+          "end": 11913,
+          "start": 11885
+        },
+        {
+          "clause": "P09-eu3.t4",
+          "end": 11940,
+          "start": 11914
+        },
+        {
+          "clause": "P09-eu3.t5",
+          "end": 11967,
+          "start": 11941
+        }
+      ],
+      "span": {
+        "end": 12098,
+        "sha256": "4faf134485c1f825d2d46f15e67f9f938087117d25f16bd8950cbca9f3d39f8d",
+        "start": 11413
+      }
+    },
+    "372e4f11-8b1f-5b0b-89e9-16cc4906a628": {
+      "document": {
+        "path": "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1858,
+        "sha256": "3539ae6fb626287a55f3b92291beb6160b3193f71d1b41913e9bd0e8d5a68996",
+        "start": 542
+      }
+    },
+    "3a6c9db8-386c-573a-b96b-bbdca02e227d": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 217,
+        "sha256": "fe318c1a5dc8246cdb9a95596de063321ec1a676d94cd60c70c95fad8e83305f",
+        "start": 0
+      }
+    },
+    "3aa70492-ac51-5801-b963-1cb3638051b4": {
+      "document": {
+        "path": "cheatsheets/JavaScript_and_TypeScript_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8307,
+        "sha256": "2b7ea1617ae3ca83408aa7bdb06b920061f68f9b2e4021be3c83153d9e3b08c2",
+        "start": 7822
+      }
+    },
+    "3abf337b-f32c-5367-b4ee-d25057ec5cb2": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3011,
+        "sha256": "daf072ee53ef2f4e5d23ab2fbc1053fbcc9aa27cad545e7f494a0f032cf5b414",
+        "start": 2779
+      }
+    },
+    "3ad6bf89-8fc2-54bd-bded-3e0efd8f9754": {
+      "document": {
+        "path": "cheatsheets/HTTP_Headers_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11448,
+        "sha256": "2256861f3383ad9636253b603a359eb8afdf607d5dec3cd22cdf0a00148db952",
+        "start": 10554
+      }
+    },
+    "3aea63bb-f595-5d4e-a006-407259143b99": {
+      "document": {
+        "path": "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6613,
+        "sha256": "443a9f2e078e28969359ee6003e34761f655e85dd29a1049a745cee928ec3164",
+        "start": 5801
+      }
+    },
+    "3b7376d3-bb1a-5bf7-99fa-c7f02fdf27e3": {
+      "document": {
+        "path": "5.0/en/0x23-V14-Data-Protection.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6740,
+        "sha256": "d3a9231171b624f4db2edfff2bb91644ab87b0b62982ba6ce21d78ee9f91167b",
+        "start": 5971
+      }
+    },
+    "3b812d1d-91c3-5713-83f3-6ed0803fbf05": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-sup3.c1",
+          "end": 10484,
+          "start": 10088
+        }
+      ],
+      "span": {
+        "end": 10705,
+        "sha256": "433cdb16e495497c02a21a13fd3140377fb5228ecbecc01566b72f91c17b00bc",
+        "start": 9854
+      }
+    },
+    "3bb7ac30-088d-553a-8196-fd423650ff15": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P07-eu1.c1",
+          "end": 9760,
+          "start": 9648
+        },
+        {
+          "clause": "P07-eu1.c2",
+          "end": 9859,
+          "start": 9771
+        }
+      ],
+      "span": {
+        "end": 10639,
+        "sha256": "666b0e322bf520f01bf0381b63afc9ec024b75e0d80acdcaf3586a75dc13f216",
+        "start": 9617
+      }
+    },
+    "3e2540a9-6b80-50f7-904b-e5066662091f": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9710,
+        "sha256": "7789f1dc8490c685dadd997b485e2d1942b8d6e432f0c33cb49c6639e0e82765",
+        "start": 9460
+      }
+    },
+    "3ed3bb77-2235-5001-8925-fcfb2e2ddde5": {
+      "document": {
+        "path": "cheatsheets/Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 26627,
+        "sha256": "266866847a5a0184303e35998e8c7d247eeed3582deed917946c976b066301f0",
+        "start": 26023
+      }
+    },
+    "40125732-963e-522f-9f5c-e3f002b58ccf": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12710,
+        "sha256": "f6ef554c0f5d67e48d64fd58aa78984d73ea2f9d9b70ce5a04a6de5d764f9daf",
+        "start": 12279
+      }
+    },
+    "427cf99b-0e99-5ce0-b136-9bb27656e65d": {
+      "document": {
+        "path": "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P08-alt-sql.c3",
+          "end": 5677,
+          "start": 5339
+        }
+      ],
+      "span": {
+        "end": 5677,
+        "sha256": "70917125569fc1be6c94af3a1d217ef68a2ab8a6ff884274e423525f6796eef9",
+        "start": 5289
+      }
+    },
+    "4287d705-ec11-5b6c-9227-3d8949f56a50": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 19415,
+        "sha256": "9a7b44bdbd4fe2d1e29d26d58dea04d1c98b2eafb0f83ef8077a0dc19d0ab687",
+        "start": 18777
+      }
+    },
+    "4349f981-7688-5073-833e-2062b13346bf": {
+      "document": {
+        "path": "cheatsheets/Identity_Propagation_Patterns_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6203,
+        "sha256": "21513a304213fd078a1c09ca031478ee504b11770c8ecce6d7ba907f390cc601",
+        "start": 5546
+      }
+    },
+    "44e52604-d23f-5eb4-8d4f-9e56c78da03b": {
+      "document": {
+        "path": "cheatsheets/CORS_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7445,
+        "sha256": "1de569692b866d9df3fcf071b30e5053c5e05d3885c8a67525c7bbc7c30d75a4",
+        "start": 6679
+      }
+    },
+    "458bc515-94a3-5214-925f-e2be2b43959f": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 15419,
+        "sha256": "320aa86b6d8d2e846ea69ed5321d05269d24f3d7d04be981092955b20feac42f",
+        "start": 15069
+      }
+    },
+    "460a9d2f-ca58-5597-abb9-70f0bf50ec00": {
+      "document": {
+        "path": "cheatsheets/Key_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14311,
+        "sha256": "3ba09dc53ef16b0fb8d67ecfb33a21351bd387becc92eee62c674e1a7866f664",
+        "start": 13381
+      }
+    },
+    "46a5f5b0-48af-5def-a651-7c7ca81648d0": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12617,
+        "sha256": "94e065dd0a3fc8cad949313ffc4e547b8fc874a72726e42dd27e84a230afbc62",
+        "start": 12100
+      }
+    },
+    "46dc3000-f6bf-54b6-83df-c69d8722c99a": {
+      "document": {
+        "path": "cheatsheets/FastAPI_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3003,
+        "sha256": "0fc4a89393e9c4fbd408283c996c3465b79187d86fe25d7f8e87d0edaea7e605",
+        "start": 2713
+      }
+    },
+    "470178dd-6635-5837-8eaa-c6f148917830": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 13424,
+        "sha256": "6314ca9d968467086d8ee8c013a76e5e8e851792aab72d5c7936fc4af4e66757",
+        "start": 12391
+      }
+    },
+    "47b15721-1f51-548e-98c8-f3ceee803211": {
+      "document": {
+        "path": "cheatsheets/HTTP_Headers_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9621,
+        "sha256": "909d4c79734f16081013fcb462e0096343b8acb29c3383e18db6a3aa1133608e",
+        "start": 8985
+      }
+    },
+    "48eef137-4441-57fd-94ce-42ee9982199c": {
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1087,
+        "sha256": "55e82ebfd2715d56932b12ae515d274dadcb18e39794a206a9207263c53a4628",
+        "start": 0
+      }
+    },
+    "4902165f-d561-5f80-8869-55adc7147ffd": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14983,
+        "sha256": "6a7a4949f7b0616341d7df552f854fb958dc60bbcbd424d8286d2be58a4a3d5f",
+        "start": 14464
+      }
+    },
+    "493112c9-3da6-518a-b4d9-e9c9f7fd61c1": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 13745,
+        "sha256": "ecd474de02c1d8e0b57e50a587ce083da2b2c8c343a054566a33ca32c116c47b",
+        "start": 13333
+      }
+    },
+    "4942ef7e-a518-57da-9af9-3b4f53d7074b": {
+      "document": {
+        "path": "cheatsheets/CORS_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1364,
+        "sha256": "d8d3871895ab9b15cb39eef4be273e7f279ce513100fc7c12ee84a89eaaa3c94",
+        "start": 969
+      }
+    },
+    "4991b12d-1cad-5ef5-b5df-deee7721654e": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9812,
+        "sha256": "6e8722fee67e6fe551dfc4973b2817a989e9afa23d401c3f1f7e1029a1187308",
+        "start": 9428
+      }
+    },
+    "49c395d2-9b16-593d-a4cd-2a9843e9a48a": {
+      "document": {
+        "path": "cheatsheets/OAuth2_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7964,
+        "sha256": "7e687e736bee8193c79aaf24c88d0576545172a9d3d668426ff5e6f3ddfad960",
+        "start": 7527
+      }
+    },
+    "4aecabdb-07e0-51be-a5ef-44b609ccf10e": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P03-sup1.c1",
+          "end": 7272,
+          "start": 7002
+        }
+      ],
+      "span": {
+        "end": 7272,
+        "sha256": "3363e379bdfb85b0fa6a6d6aecc34a1c324926627263ffffa1dbc2600a01f8f6",
+        "start": 6892
+      }
+    },
+    "4af400c8-96ae-503c-9788-2e6b3b91f381": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1982,
+        "sha256": "a5f07db2b1044319a69bf2fff28ffc49ad037a9d476662b32390b02c6124f312",
+        "start": 918
+      }
+    },
+    "4b7f448b-4e8b-5cf8-ad3c-48755765dd1d": {
+      "document": {
+        "path": "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 27720,
+        "sha256": "2f0523531fe0d71537a29f73488be4261212f020da19c84d2c48df0507d0a776",
+        "start": 26859
+      }
+    },
+    "4f32dcc1-4cb1-5fd3-842b-84b31f689b95": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 242,
+        "sha256": "80272649c4f2aa0003bcf2ee27af9543546991ef9d749325624370d5d31d4bec",
+        "start": 0
+      }
+    },
+    "4f37f46b-258e-5367-ab56-6b9259045435": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 31221,
+        "sha256": "eb6a8dc837ef477e8ed3f2e42f64a0108268cece355406f6c2e16731b1da10d3",
+        "start": 30590
+      }
+    },
+    "50a6b71a-f65d-56eb-9011-b1c8f5d87ebe": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2090,
+        "sha256": "eaa818f3eb3679c5aa127dbdcba7f763fdc857fcb56b6b3e9e7b5b1cd91980b6",
+        "start": 1178
+      }
+    },
+    "518bb832-b318-5cfd-914a-85e6cb2dc593": {
+      "document": {
+        "path": "cheatsheets/Nodejs_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10911,
+        "sha256": "aa56163b4b0ed99959ec825f1587229f6098c903036ea99d289c754ac6849b72",
+        "start": 10185
+      }
+    },
+    "51dfcaca-dcb7-5f36-bd80-6f0896fafa36": {
+      "document": {
+        "path": "cheatsheets/Drone_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10394,
+        "sha256": "c8b183bce27412ec7e5622e6a9559964e1d8d4f5138897de5910f2dcf86c6f55",
+        "start": 9378
+      }
+    },
+    "53e17b0c-ecda-5b05-90b8-49c1a907541a": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P04-eu1.c1",
+          "end": 10728,
+          "start": 10657
+        },
+        {
+          "clause": "P04-eu1.c2",
+          "end": 10768,
+          "start": 10733
+        },
+        {
+          "clause": "P04-eu2.c0",
+          "end": 10311,
+          "start": 10223
+        },
+        {
+          "clause": "P04-eu2.c1",
+          "end": 10520,
+          "start": 10313
+        },
+        {
+          "clause": "P04-eu2.c2",
+          "end": 10584,
+          "start": 10525
+        }
+      ],
+      "span": {
+        "end": 10774,
+        "sha256": "977cfaf0bb2d665b146e2f33bdc709490cad4a673f00fb18035d09cdbc8785d2",
+        "start": 9967
+      }
+    },
+    "548c97b0-852a-5bc8-abf1-083540f0f4a2": {
+      "document": {
+        "path": "5.0/en/0x18-V9-Self-contained-Tokens.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P10-sup5.c1",
+          "end": 3432,
+          "start": 3206
+        }
+      ],
+      "span": {
+        "end": 3432,
+        "sha256": "33eac424213d944b3abfcec0191a1a689cbb28b5bf82970a00f1c1428982d0b2",
+        "start": 2570
+      }
+    },
+    "559aa496-620f-5c43-ac23-3c84c63bd32a": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 16160,
+        "sha256": "87a73f58991e85d0cca0ca7f8fe2a2df69d80640baee18e7d7736771ee0d455d",
+        "start": 15892
+      }
+    },
+    "58a145ba-4e52-5667-ae01-7a1967d528f3": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 15759,
+        "sha256": "cdeeca2525c6f7929b8daea982205d8c2120c52a62a9a1c3eec6728ff1f1bf31",
+        "start": 14693
+      }
+    },
+    "5b9158d7-e1c0-5ebf-bf4d-674996fe50eb": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14609,
+        "sha256": "726891eaf5e4f9998c8eb821eeba69467d105760193574f9edb6fca656c219eb",
+        "start": 13483
+      }
+    },
+    "5cc58a2c-e408-52d1-9ce1-6ac27326e422": {
+      "document": {
+        "path": "5.0/en/0x26-V17-WebRTC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1900,
+        "sha256": "540dad5d558e239aeb6dcf7d2b4d3789a2fb0cc4cd0dc2767416ddf7db568d86",
+        "start": 1176
+      }
+    },
+    "5cc9e111-607d-52a3-8f0d-17359c5b0be6": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14905,
+        "sha256": "66914208218c58298de891cfc069353dbf0c84bd34b007f1fed6256e806d7c39",
+        "start": 13967
+      }
+    },
+    "5f24b965-a8e8-54fd-b0b5-ef3894b5a6bf": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4817,
+        "sha256": "3a7f8d5bd7d1aecd4fe415243b41e36332592903dd1afcfe5d2efde55e0b7c4a",
+        "start": 4703
+      }
+    },
+    "5f492fe8-7d77-580d-9e6a-6b8aca7b1403": {
+      "document": {
+        "path": "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P02-sup3.c1",
+          "end": 24178,
+          "start": 23876
+        }
+      ],
+      "span": {
+        "end": 24712,
+        "sha256": "cba19a47d59fbcf9bdac5cb4a0f8e50abac89ad1be7fbfb92b05a4e4401f0c99",
+        "start": 23844
+      }
+    },
+    "5fe09519-064a-597b-8c75-313b72f80e1f": {
+      "document": {
+        "path": "cheatsheets/OAuth2_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7527,
+        "sha256": "a7cc4a9210e8115c51194d5be08e5f5193382917bdbfe3ed65cf63e9f30983b4",
+        "start": 6926
+      }
+    },
+    "617f2dbd-eb3e-578e-9271-fc9dc6ac8ac7": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 898,
+        "sha256": "4d7d1ec65d32d8c06cfc384642fb9f6e99e4345261e56ca2d125ac5eb6769856",
+        "start": 244
+      }
+    },
+    "61b4ffd2-d12e-55bd-a03b-d0217fcd61fe": {
+      "document": {
+        "path": "cheatsheets/CORS_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P02-sup2.c1",
+          "end": 1542,
+          "start": 1398
+        }
+      ],
+      "span": {
+        "end": 1965,
+        "sha256": "c54bb52f01cc2c15e1227b7a45602e4e46c0b3a66f5df94e2d0630bf4f2054f1",
+        "start": 1364
+      }
+    },
+    "61e0496c-c261-5eb9-9215-1adce1ba677b": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 56623,
+        "sha256": "19ded724acf6cd44ac654f460b9eae09beba1a8aef770c72ee0066792d5c7c2e",
+        "start": 55595
+      }
+    },
+    "659324f1-bdf8-5cfe-86d2-b4db6333c874": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5650,
+        "sha256": "5980e86a3c1091b01362effc0ec41ac1fb25c5a762ace41dbf4c6e9bb0f2ffa2",
+        "start": 5248
+      }
+    },
+    "665201fd-5d47-5af1-95f9-32f05731f009": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P09-sup1.c1",
+          "end": 11413,
+          "start": 10700
+        }
+      ],
+      "span": {
+        "end": 11413,
+        "sha256": "8b0c45e1a76826fd200fc1fb8517445ad268734572994ff593230e6760cf1b69",
+        "start": 10686
+      }
+    },
+    "665659b8-f1bc-564b-ad6d-edaeed01d914": {
+      "document": {
+        "path": "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12049,
+        "sha256": "59c66be746fd699f77781be2bd3d3dcaf34787903936317ffb6cc3bc0b8eea92",
+        "start": 11213
+      }
+    },
+    "68291e0c-1695-5f2a-b7a6-a2213a0e0cae": {
+      "document": {
+        "path": "cheatsheets/CORS_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 930,
+        "sha256": "78f5fc4fccff8c364f6f1d813f9d2b92c7ef6390ab43549613913c8a4fe7805c",
+        "start": 0
+      }
+    },
+    "68bb88ce-be4e-52ea-a4b1-490241bddf78": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 13236,
+        "sha256": "e1a2e66a8432ab9b22897c34dc3f37407c1593177cadc28756ff5ce357e58a5d",
+        "start": 13004
+      }
+    },
+    "6d3675c6-8ac8-58e6-83a7-68dc36b2dab6": {
+      "document": {
+        "path": "cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1900,
+        "sha256": "d973047bb4192b422e3e4f15786a2940bb554bea9a36159603c6434b59b27819",
+        "start": 1253
+      }
+    },
+    "6d5b74d7-d286-5fef-80f2-55e5643192f5": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10724,
+        "sha256": "62177d4617645dfa6a7503b8f8a660649af1e54910fc82e361bcca6fd24a296b",
+        "start": 10047
+      }
+    },
+    "6d67557f-63e7-503c-8240-6224e953dca4": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P05-eu1.c1",
+          "end": 12244,
+          "start": 12169
+        },
+        {
+          "clause": "P05-eu1.c2",
+          "end": 12340,
+          "start": 12245
+        }
+      ],
+      "span": {
+        "end": 12492,
+        "sha256": "d9c41aa1ff3313050be09784ece754c05b2640eed4989ee4495d8f698787a82e",
+        "start": 11979
+      }
+    },
+    "6ec771ee-9b52-5bb3-972f-5e25f4c8951c": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-eu1c.c1",
+          "end": 6973,
+          "start": 6778
+        },
+        {
+          "clause": "P10-eu1c.c2",
+          "end": 7108,
+          "start": 6974
+        }
+      ],
+      "span": {
+        "end": 7525,
+        "sha256": "37213487dc799b98f4017d92c03c20d9069fcd82bdfaab9a2d940df50f71a0f6",
+        "start": 6757
+      }
+    },
+    "70249b5a-d474-51ca-a5ea-fb780af5c82e": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P05-eu3.c1",
+          "end": 13489,
+          "start": 13113
+        },
+        {
+          "clause": "P05-eu3.c2",
+          "end": 13773,
+          "start": 13722
+        },
+        {
+          "clause": "P05-eu3.c3",
+          "end": 13721,
+          "start": 13491
+        }
+      ],
+      "span": {
+        "end": 14087,
+        "sha256": "d45d1995934913197f9f81710e057b6e3f2b5e899800765df3ca14babf128045",
+        "start": 13111
+      }
+    },
+    "70314746-9cc0-520d-b71f-cb00335ce2a2": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P01-sup2.c1",
+          "end": 23170,
+          "start": 23014
+        },
+        {
+          "clause": "P01-sup2.c2",
+          "end": 23932,
+          "start": 23171
+        }
+      ],
+      "span": {
+        "end": 23932,
+        "sha256": "3397a78cd68fd7598c9328d4746d6e346cb00f4c79ef5fce86bc7b96cf52afea",
+        "start": 22965
+      }
+    },
+    "70751bbf-f666-5557-84f1-7ca9e0a11cb8": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6603,
+        "sha256": "d781af1d648b08e2d9098c70842ab7fce25a36b22b50813119112ebd561d59f0",
+        "start": 5683
+      }
+    },
+    "711751c5-8462-5296-a57e-f894598851a4": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4656,
+        "sha256": "727afc20a524b1a6179b239926355486fda9c4f25f0093c2cbb99fd35aa1c868",
+        "start": 3931
+      }
+    },
+    "7129e78c-7e7f-53b2-86f4-21439f9f64df": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P08-sup3.c1",
+          "end": 5431,
+          "start": 5161
+        }
+      ],
+      "span": {
+        "end": 5431,
+        "sha256": "a705f5066812b50615940d7189649932d7514d94f76d7a0308c25d93c6c286bb",
+        "start": 5159
+      }
+    },
+    "7270bd7c-e270-5464-a663-b2cf7c22f583": {
+      "document": {
+        "path": "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6262,
+        "sha256": "1cd0acfbe1bf647d1c12240ca38408fbb22565e9ee5e6605280ce1f049f29e25",
+        "start": 5679
+      }
+    },
+    "7296ac54-7937-5e6a-9b39-e45304ec2b22": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-eu1b.c1",
+          "end": 6205,
+          "start": 5983
+        },
+        {
+          "clause": "P10-eu1b.c2",
+          "end": 6376,
+          "start": 6206
+        },
+        {
+          "clause": "P10-eu1b.c3",
+          "end": 6757,
+          "start": 6377
+        }
+      ],
+      "span": {
+        "end": 6776,
+        "sha256": "3ccc5d5b3e1befb1d5e5c8852d0ef77444c50eeae0b4eecd9221b3a762fb5903",
+        "start": 5889
+      }
+    },
+    "74eb7e2d-4dc7-534c-b707-5c2786d7ee3d": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P02-eu1.c1",
+          "end": 8124,
+          "start": 7985
+        },
+        {
+          "clause": "P02-eu1.c2",
+          "end": 8208,
+          "start": 8126
+        },
+        {
+          "clause": "P02-eu1.c3",
+          "end": 8359,
+          "start": 8229
+        }
+      ],
+      "span": {
+        "end": 8483,
+        "sha256": "f4c6f6aa70afbe309bcc55462ea2b3458854bbad2efbdbe3534203c5b2f60669",
+        "start": 7903
+      }
+    },
+    "756b5561-e2a8-5251-9931-6cf0225db84b": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P01-sup1.c1",
+          "end": 15127,
+          "start": 15040
+        },
+        {
+          "clause": "P01-sup1.c2",
+          "end": 15392,
+          "start": 15128
+        }
+      ],
+      "span": {
+        "end": 15892,
+        "sha256": "b01571a3ccb62d5e30384f5278191a2ddf73bb4953822e8de91a1d0d0fff3736",
+        "start": 15038
+      }
+    },
+    "785c3794-d113-5ee3-8414-59d3e9327dc6": {
+      "document": {
+        "path": "cheatsheets/Secure_Application_Development_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9940,
+        "sha256": "8f081d183985a95ef35c55d3e6a8293cdb2f286bb93e0e24486289a078e11b24",
+        "start": 9302
+      }
+    },
+    "7aa7e7fe-299b-5d46-bec5-a04028d90cda": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 15067,
+        "sha256": "82e9559b37f094ac7fffa303433581ffbd53f95e185c93227b45039031b7a7c7",
+        "start": 14834
+      }
+    },
+    "7ac13085-b531-54d0-8e46-a6a3646816ba": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2445,
+        "sha256": "a0d13546caf1c0e49dbf06b1aee4a6e0bfbe9de21f0fec1d22f9a3158c7876e5",
+        "start": 1490
+      }
+    },
+    "7c73ceaa-489b-52e4-9d91-45463af12909": {
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 399,
+        "sha256": "90d2f952ef558e3ea51da542deb913137102671af1be4d4dd81a8be96d0597c8",
+        "start": 0
+      }
+    },
+    "7ec6fd01-0493-5d4a-835d-df18e157a8fe": {
+      "document": {
+        "path": "cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11497,
+        "sha256": "e7b2bb9cd2ef5dff3496b31b7d90704589343a294dc09ab2de70ba7dd1ffef61",
+        "start": 10749
+      }
+    },
+    "7ee75176-999b-5aa4-8c3a-8162a2a93a76": {
+      "document": {
+        "path": "5.0/en/0x92-Appendix-C_Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14687,
+        "sha256": "788c8b18a807e00e35d76b66ca3bdba0041a9383367efa8247c60ee14a036866",
+        "start": 14176
+      }
+    },
+    "80c9409f-e036-5679-aa77-a6c0119f840b": {
+      "document": {
+        "path": "cheatsheets/Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12454,
+        "sha256": "a9abcc8282231b808deb8834dcbe287bea9d9ba58b811d4c3812fa7e1509d5e7",
+        "start": 11948
+      }
+    },
+    "819900f3-ade5-534d-8d61-187a837a72fe": {
+      "document": {
+        "path": "5.0/en/0x20-V11-Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7368,
+        "sha256": "6a5a0765d660d66aabc1eba4912039daa0e2e148c7296e506808fcd19a4a74d4",
+        "start": 6682
+      }
+    },
+    "81f4a5aa-f25c-59db-9f63-15c0ffa4bfaa": {
+      "document": {
+        "path": "cheatsheets/Web_Service_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3759,
+        "sha256": "adb4520258e70be7887d95a392898084df9862d98e0f0de23f0f489118c22e74",
+        "start": 3256
+      }
+    },
+    "837fd6d1-fcf2-5c6f-9aa0-cf78dc94f9ca": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 15302,
+        "sha256": "f2dcf73517c4aaca85f11f4a824bf088c8c23b63e3698932173aaa6c2771c02d",
+        "start": 15043
+      }
+    },
+    "8460a466-8e9e-5fdb-ac99-a18a4cfae71f": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 20723,
+        "sha256": "f5580863596b37d6ee2964d3a8cf2c74f4155b4023c4ed6c4b5d32cce225979f",
+        "start": 19889
+      }
+    },
+    "85984360-b9c6-5756-ac51-51d0bf579370": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8040,
+        "sha256": "babb89c2bc910c2bacec0dcb2c5e0fbc1fb859d463bcb6c6d11ba59447cd1310",
+        "start": 7278
+      }
+    },
+    "85a14d56-505c-523e-8c07-7c18f0ba33d3": {
+      "document": {
+        "path": "5.0/en/0x23-V14-Data-Protection.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2514,
+        "sha256": "7864daf2c2a251a68ea2c8ee0c71e5ae790d7e025dfa0fb07cbfe7b797ed61c2",
+        "start": 1584
+      }
+    },
+    "8671a758-899a-573e-8ce6-33af68f36dbc": {
+      "document": {
+        "path": "cheatsheets/Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7511,
+        "sha256": "691301744e8bdec83d40c8c0a77afaa6961e5672fd427b17ecfd9a9dd5874c2d",
+        "start": 7173
+      }
+    },
+    "86ac8ac1-85b1-5e17-84ec-56ba306b8776": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4482,
+        "sha256": "e9e4b9794e9e134bb736e4c83ee3ec5cd04475f9fbfca2a26a11bfe0055f5220",
+        "start": 3476
+      }
+    },
+    "875167df-eae3-5f93-8f77-953e973a2a58": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 22548,
+        "sha256": "eed6d7e4f079ed8c7106f008494809426a27303d03762380622a25b7e7ae0d1c",
+        "start": 21925
+      }
+    },
+    "8a54c07f-f780-5483-abf1-94737ba1aba8": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 24580,
+        "sha256": "5d7c3c78c94d7e51319271fd4d03cc1bd98c7839b2a93d2e5422b525ab4adf39",
+        "start": 24038
+      }
+    },
+    "8b2ea6b0-21d6-5912-b50b-4317e7be3323": {
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6374,
+        "sha256": "1dceb31669d9866297bde25ff55d719bff3cd58f26c29e0704ed79fd47b1aa95",
+        "start": 5415
+      }
+    },
+    "8bd051a0-84aa-5cbb-8d30-c653da7393ff": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-sup6.c1",
+          "end": 22191,
+          "start": 21976
+        }
+      ],
+      "span": {
+        "end": 22557,
+        "sha256": "458253bd4af12003e2ae770f14377f485e2fe731fd5ae0cd6b56735e6c9ee5da",
+        "start": 21900
+      }
+    },
+    "8d7bdf19-d5a2-5b5f-8264-b493181f9bde": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3381,
+        "sha256": "46bf3e55de5294eb3951620d0a64308fe0c67076cb78e6f85278502edc6f5912",
+        "start": 2573
+      }
+    },
+    "904eddfa-c16d-5a1b-92ff-42832c3616ee": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8787,
+        "sha256": "95bf9c061ad03b961258755976e3b3cd84ded93ddbd12fbfc29ca10370ae1a81",
+        "start": 7932
+      }
+    },
+    "911eb99a-0928-5d4b-b6a3-d2a5284f17b8": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10232,
+        "sha256": "bd01d3a1c87cca7c150a18b27a171743b02028cc9f53ab0c8e7fa03b66ed448f",
+        "start": 9416
+      }
+    },
+    "924a0e01-a3f4-5cae-b0e1-32e503c4894d": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9874,
+        "sha256": "4ddf1e9e129ccfa2ef75ee85a12d7824f33d4bea6d3e16242b67d08ec059fb53",
+        "start": 9631
+      }
+    },
+    "92f9fa7b-abe1-5d2d-94cb-4bfe3d58eb74": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12190,
+        "sha256": "60eb108691b8e5e43fd4213cc8f3098d6a36b3e3bb338bd7de6b344314dd9e69",
+        "start": 11451
+      }
+    },
+    "93272383-a863-57e8-94bb-9450dd7858b0": {
+      "document": {
+        "path": "cheatsheets/HTTP_Headers_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 19687,
+        "sha256": "d47a85db0a74f870a2a41e90688afc58f34de3b46bcbc3ed5ea40c5ef9a3b6f1",
+        "start": 19193
+      }
+    },
+    "934e0e06-c014-5fab-87aa-2e26a33a431d": {
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1087,
+        "sha256": "76f6e2810f4ee58691b95991369f9fb16261455b77434e77549b470a546cd68e",
+        "start": 838
+      }
+    },
+    "935a2553-4eaa-5dd0-9e20-d3e89694a960": {
+      "document": {
+        "path": "5.0/en/0x18-V9-Self-contained-Tokens.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2570,
+        "sha256": "6ab804cd957fa130090e8ef89e03cf991744b6a069ad3958ec285f1bcf93b5f7",
+        "start": 2076
+      }
+    },
+    "9419ca0f-8f2f-52bc-82dd-b72ca91bf827": {
+      "document": {
+        "path": "cheatsheets/Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6212,
+        "sha256": "fd4013d057b705c3d0e61ab67431e4b283efe9b55fc465369067382b962db774",
+        "start": 5346
+      }
+    },
+    "95329187-e300-5850-bf78-f0fc7b2328f3": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1879,
+        "sha256": "872a30df9cbd2f6129e85363aad5d39f4dfa9b136840a4885084a61a261da9e1",
+        "start": 1016
+      }
+    },
+    "958fb6a7-162c-5fdc-b809-ec88936ddbc9": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 18704,
+        "sha256": "15196fb996de31b48ead1bf7ba6f6d27ec25e6161367dee37ae610cd84867471",
+        "start": 18354
+      }
+    },
+    "962e0a71-2d6e-5450-bcce-4580b46bc334": {
+      "document": {
+        "path": "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 540,
+        "sha256": "d8307a380e1ebbeac55b73ca6cbe1e4a6e5172a98ef40c56d20b7426e5ccae8a",
+        "start": 0
+      }
+    },
+    "9692f87c-6996-57f1-900d-cb6e73040107": {
+      "document": {
+        "path": "cheatsheets/HTML5_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3821,
+        "sha256": "f64db17f467e932d06f9f3edb88780727f029970866d6e25a8ed7f615a3d2026",
+        "start": 3207
+      }
+    },
+    "96a6973a-cb0a-5b5e-9bdc-fb034dc2a7d8": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 22046,
+        "sha256": "ec14e7fcd11d1c5d3b606ff167df826b4b7225d3bf1f113ce59734419609491f",
+        "start": 21412
+      }
+    },
+    "972c07a3-21cb-5bc4-be10-21148c89be74": {
+      "document": {
+        "path": "5.0/en/0x17-V8-Authorization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5919,
+        "sha256": "c0de9dd291d84e309f532c1e9186235742e9bfaf254813fbc30968815eaba62d",
+        "start": 5580
+      }
+    },
+    "973701d5-853e-5a6e-b483-46760619a247": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3445,
+        "sha256": "c736051d91f25fe8b3777788eedf3b4dd3996a829aea640a5e9a650d3d95952d",
+        "start": 3105
+      }
+    },
+    "999a58aa-145e-5467-a4b4-e6bd9e2314bc": {
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8988,
+        "sha256": "b8f41043c3cda6486ff2a48984ffc727cf2970ca8fb5b0b0369c1520450cde87",
+        "start": 8621
+      }
+    },
+    "9be34032-846e-57d8-928d-7d671690665c": {
+      "document": {
+        "path": "5.0/en/0x93-Appendix-D_Recommendations.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3014,
+        "sha256": "d75c028570fcb79abd016da2229e9fc53877f3f88831d0715281295a15c93881",
+        "start": 2739
+      }
+    },
+    "9c293aae-af44-591d-a294-25e5793b5b0a": {
+      "document": {
+        "path": "cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1510,
+        "sha256": "c14727965b67fa0fb098f3c73421919fab39750cd7da35a4e73531ebbdd239e7",
+        "start": 453
+      }
+    },
+    "9d0e595f-33c1-5a90-92ee-3f1ba3718da7": {
+      "document": {
+        "path": "cheatsheets/Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3903,
+        "sha256": "9a5bef6fdb1c63511681cd8d34e32a68211bf42e195e64d7af5c44544191c166",
+        "start": 3548
+      }
+    },
+    "9dbab8ea-1f1a-56d8-90bb-5271c16bc18f": {
+      "document": {
+        "path": "cheatsheets/Kubernetes_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 21651,
+        "sha256": "c6a77f570ce3b756ef401c04d96146a3615908453e89c5843e445972fe9d90c3",
+        "start": 20586
+      }
+    },
+    "9dbb375b-6f6b-5031-be22-c36419c43699": {
+      "document": {
+        "path": "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8173,
+        "sha256": "5f82200b006c2e8cd96d5563febc23f06e67c2c44411baa69ef61a05d42a6674",
+        "start": 7504
+      }
+    },
+    "a087e821-a377-562b-8431-9df534831e1d": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P08-sup4.c1",
+          "end": 601,
+          "start": 342
+        }
+      ],
+      "span": {
+        "end": 916,
+        "sha256": "bb6a8388662f6344b1bd9ffca01b818f0196ee0fc0267947c57773b9fb390742",
+        "start": 0
+      }
+    },
+    "a1d22294-bd53-52df-8cdf-7c5a6ecddc5c": {
+      "document": {
+        "path": "cheatsheets/HTTP_Headers_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 6463,
+        "sha256": "3a64504e66b7cef574e658bd31d72e19b09e3966268a40eb174406efd14af212",
+        "start": 6244
+      }
+    },
+    "a33da33b-2126-5619-9e39-4f44371475d3": {
+      "document": {
+        "path": "cheatsheets/Identity_Propagation_Patterns_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 610,
+        "sha256": "9b80cf00c0ba275739ca12c797211153f6a0fc99b1e57e3b96c7ee5a0166e88d",
+        "start": 0
+      }
+    },
+    "a537253a-39a8-524b-8c3e-69f21b9905b3": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-sup2.c1",
+          "end": 21900,
+          "start": 21464
+        }
+      ],
+      "span": {
+        "end": 21974,
+        "sha256": "733ff0a93dc86b0ce8d6be145ed3798496df6df0721efec7c88b8e8582a6939c",
+        "start": 21004
+      }
+    },
+    "a5fbeae4-459b-596b-85ca-e967653f15a0": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3476,
+        "sha256": "1acec959d1757eba52c507c079039fec4b345f8b82986a4e103d4f4a9bc2afbd",
+        "start": 2608
+      }
+    },
+    "ab5394dc-afc4-5b89-8b46-79b3b1b4de65": {
+      "document": {
+        "path": "cheatsheets/Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11946,
+        "sha256": "ed5fd2634b5e03ddbf6dfecd84043a3a73f286c294ed154b635d8fde32ac9899",
+        "start": 11353
+      }
+    },
+    "acd9a0f4-9793-5471-bc76-9d18c630978c": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12526,
+        "sha256": "1299896496010334dc251839fb06aad0c7042ffc012c08ac61a41f9ee590d394",
+        "start": 11604
+      }
+    },
+    "ad370557-e210-5f09-9c56-4517a07e7523": {
+      "document": {
+        "path": "cheatsheets/Legacy_Application_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12586,
+        "sha256": "75db91bcb132d43a7ca4ab1fc53a54b78dc7ccda19321cc287d7106885b02ff3",
+        "start": 11264
+      }
+    },
+    "ae9673bf-2247-5009-89b1-3838c8d72b0c": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9207,
+        "sha256": "a0831bc397ce6a1e0825851d4acd6138a02833185e892a168e85a358b96f26c3",
+        "start": 8050
+      }
+    },
+    "afec55d8-5c81-54cc-af44-3dbd9a8d8747": {
+      "document": {
+        "path": "5.0/en/0x92-Appendix-C_Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P09-eu2b.c1",
+          "end": 16043,
+          "start": 16011
+        },
+        {
+          "clause": "P09-eu2b.c2",
+          "end": 16079,
+          "start": 16047
+        },
+        {
+          "clause": "P09-eu2b.c3",
+          "end": 16115,
+          "start": 16083
+        }
+      ],
+      "span": {
+        "end": 16295,
+        "sha256": "b18bb09c896eff603aa7a26ead24a20e02b26fb010ddfb8700c5850a308b6494",
+        "start": 15840
+      }
+    },
+    "b00110a9-dbc8-586f-8f88-f07529041fec": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 20539,
+        "sha256": "4c12f6146da8dca19d2491f9e904943de60ae79dba5653558e93287b58c79bf2",
+        "start": 20237
+      }
+    },
+    "b0e45c75-feec-5bdd-a8eb-468948e8961b": {
+      "document": {
+        "path": "cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2590,
+        "sha256": "205da9ba00bba12a6d816cef637566b2470f1bfbe5cf6b465d3165851085903a",
+        "start": 1659
+      }
+    },
+    "b2334fda-1a6e-5e25-ab4f-0d048105ff11": {
+      "document": {
+        "path": "5.0/en/0x20-V11-Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P09-eu1.c1",
+          "end": 8061,
+          "start": 7687
+        }
+      ],
+      "span": {
+        "end": 8431,
+        "sha256": "7d2c34cc6f4244d648355a0cfe2a6883259a5876808f4970f2beb58554cf2d9e",
+        "start": 7368
+      }
+    },
+    "b253be32-6f56-5deb-b47d-e696de7e3e11": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-sup1.c1",
+          "end": 16249,
+          "start": 15970
+        }
+      ],
+      "span": {
+        "end": 16862,
+        "sha256": "800465f746848861bfc3ea8d1bb635f2610200b73a530ccec88d147a990f4af3",
+        "start": 15946
+      }
+    },
+    "b6262190-0fdd-5edd-ba64-43644f8887ad": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11317,
+        "sha256": "41c31fb44299966773f0ee3c655a3c0728888fff70f72e920131a2ef25cd8b27",
+        "start": 10666
+      }
+    },
+    "b63c1342-5f39-509c-9a60-b781d1d88f2d": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 603,
+        "sha256": "0b12435fcd312a937ad6a17fab7fc7cf1d0e98f199f6fad30b95bb7a1121a7a8",
+        "start": 0
+      }
+    },
+    "b67b3770-ab3d-5d96-a4d9-a0059d8912d6": {
+      "document": {
+        "path": "cheatsheets/React_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8659,
+        "sha256": "4a767d5a817392f507c7175ccecedfa199e521fa3c56d521dd458f419d6f56a4",
+        "start": 7999
+      }
+    },
+    "b779cec0-3325-510b-b313-3f6c1f53e987": {
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1735,
+        "sha256": "01654605f71c06321d93e3c5506bdb80b4f42a377fb033809538baec7e1a1ca5",
+        "start": 1089
+      }
+    },
+    "b8ad118a-6cfd-5c83-bf2e-bfb2f5fbac81": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4245,
+        "sha256": "0aaf6753cd13efd7d1f00ca2cb2d33dbd31d2d7c542ec6fbee68b5f167574e23",
+        "start": 3381
+      }
+    },
+    "b97cd28c-cd54-5f19-87a0-31411897953d": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 35836,
+        "sha256": "6e6803452a0b8740e7aac5d2cf6cc78398ce2906f0a1a26b3e7d280ef11425bb",
+        "start": 35647
+      }
+    },
+    "ba94cdf7-8ee7-5872-9410-f69d3cc688c3": {
+      "document": {
+        "path": "cheatsheets/Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 35952,
+        "sha256": "be149d06f669d50e20265b5293a11a42cf921a0a5304fc1ca8fbb845ffcb76a6",
+        "start": 35087
+      }
+    },
+    "baafd7b6-6ee1-5469-8f43-d870c006f118": {
+      "document": {
+        "path": "cheatsheets/CORS_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2350,
+        "sha256": "e8b419d0478bcb97fc89d042d4c0f215504f1fb7604309f880280ccdb999b7ee",
+        "start": 1967
+      }
+    },
+    "bb3f74cd-3892-53d7-a6f4-4a9cbd8a58f4": {
+      "document": {
+        "path": "cheatsheets/OAuth2_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5724,
+        "sha256": "32f4c9cf3ed269e91bacb1e3ca16c97fe030e66759fb7c04a45c8b931f8c92eb",
+        "start": 4972
+      }
+    },
+    "bd70fdeb-b1b1-5ad9-a399-a2ac661d815d": {
+      "document": {
+        "path": "cheatsheets/Denial_of_Service_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10132,
+        "sha256": "4676ccbf1065552249bb8056ea64584842ac7500d999dd4022c3769c3b86ccde",
+        "start": 9685
+      }
+    },
+    "bdb2db16-470d-5748-be30-1ed8375d3103": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12278,
+        "sha256": "231bd7fa110ca2a690d2e0d5c9f10d4a48487fc69ec0db8d960d12e62c207466",
+        "start": 11106
+      }
+    },
+    "be8744b3-b730-5778-9d9c-5d73218c0e4a": {
+      "document": {
+        "path": "cheatsheets/GraphQL_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1497,
+        "sha256": "217a1dea907b5ffe056c344454248f69da727074e85cca0a4a14e304adc7b64c",
+        "start": 1101
+      }
+    },
+    "bf2add77-d63d-5a40-ae92-9b0a12a08bfc": {
+      "document": {
+        "path": "5.0/en/0x23-V14-Data-Protection.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 830,
+        "sha256": "af01587acf5a76f216977d8f0c016f9af7fd18ef00c1259772c50d2bad7bda35",
+        "start": 0
+      }
+    },
+    "c1338583-c9b4-57a9-ad72-7b3d7802e4e7": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 16420,
+        "sha256": "8dfd088209336eeec398d98204934d24b0d77d75c5de7404de8635c94dfe2411",
+        "start": 15749
+      }
+    },
+    "c1936fda-5356-54df-b12d-9e20cb1cf394": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P01-eu1.c0",
+          "end": 16393,
+          "start": 16229
+        },
+        {
+          "clause": "P01-eu1.c1",
+          "end": 16440,
+          "start": 16394
+        },
+        {
+          "clause": "P01-eu1.c2",
+          "end": 16525,
+          "start": 16442
+        },
+        {
+          "clause": "P01-eu1.c3",
+          "end": 16596,
+          "start": 16531
+        },
+        {
+          "clause": "P01-eu1.c4",
+          "end": 16666,
+          "start": 16598
+        }
+      ],
+      "span": {
+        "end": 17098,
+        "sha256": "41d55f05038bfa63cc80899694b9edeb80e057aca5d6579f8847ba7d9666084d",
+        "start": 16160
+      }
+    },
+    "c1b8a2d3-dfe4-5bff-8200-4b955ab89d1e": {
+      "document": {
+        "path": "cheatsheets/Authentication_Patterns_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3211,
+        "sha256": "f97139ac813d045104a63321df7756f09eba4a44c00e08a3fccb17b82a39f398",
+        "start": 2437
+      }
+    },
+    "c2e5ba1b-394d-5ff7-a181-42e8e5ff139f": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 36193,
+        "sha256": "605135d73f499458fbc4a87eed16a93c56815211cf6949c44c314740849508ce",
+        "start": 35838
+      }
+    },
+    "c56c14cc-69f3-5ebd-bfac-7232af669892": {
+      "document": {
+        "path": "cheatsheets/Input_Validation_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P06-alt-decoding.c1",
+          "end": 5752,
+          "start": 5710
+        }
+      ],
+      "span": {
+        "end": 6101,
+        "sha256": "209c68787715b5c6fc9708dbfdb2bdd2ecab81f0cfe385bf1aca1dc7e069220f",
+        "start": 5613
+      }
+    },
+    "c6abee66-5328-5cc3-aedc-b7a041d270f3": {
+      "document": {
+        "path": "cheatsheets/REST_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-rest-none.c1",
+          "end": 4561,
+          "start": 4441
+        }
+      ],
+      "span": {
+        "end": 4716,
+        "sha256": "531667c104ae2409b11b8cc33193c7729d030669082fba4df7e14c839092fd08",
+        "start": 4074
+      }
+    },
+    "c6d0f79b-bc65-5de3-a242-12e68e25bbdc": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5754,
+        "sha256": "1d353fe960c5309742da4bfaa60a87686e1b103534a466aae3900a45a4d3df12",
+        "start": 4806
+      }
+    },
+    "c731b62e-29c4-5728-b508-4edb5216a9da": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P08-sup2.c1",
+          "end": 2426,
+          "start": 2014
+        }
+      ],
+      "span": {
+        "end": 2608,
+        "sha256": "bf6c38f70601a049f93869b6267dfa19ad899d78cd29b04249a97bbb783092ca",
+        "start": 1984
+      }
+    },
+    "c75da597-4d4e-5731-9d69-6a6237485eda": {
+      "document": {
+        "path": "5.0/en/0x11-V2-Validation-and-Business-Logic.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1686,
+        "sha256": "3a47b46d94a62abfb8711746d57284678035551cf9e66c38aeb3f8fc959ccfac",
+        "start": 685
+      }
+    },
+    "c7837498-a49c-5373-ab52-226a7e5ee00d": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P06-eu2.c3",
+          "end": 4552,
+          "start": 4181
+        },
+        {
+          "clause": "P06-eu2.c4",
+          "end": 4703,
+          "start": 4553
+        }
+      ],
+      "span": {
+        "end": 4703,
+        "sha256": "3679fc72cd2353ebee556be3e8a734719156fe7fca91dc8a16e2ee8cce3f98ff",
+        "start": 4180
+      }
+    },
+    "c86288c1-94b6-548e-9304-f548dd0ee7f4": {
+      "document": {
+        "path": "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P08-eu1.c1",
+          "end": 1887,
+          "start": 1751
+        },
+        {
+          "clause": "P08-eu1.c2",
+          "end": 1980,
+          "start": 1889
+        },
+        {
+          "clause": "P08-eu1.c3",
+          "end": 2269,
+          "start": 2045
+        }
+      ],
+      "span": {
+        "end": 2269,
+        "sha256": "8ae8f19fdd50e3a7dce4368ddb795de01cc8e27c596c33fdca988d0283c90540",
+        "start": 1737
+      }
+    },
+    "c9012e83-430d-5d24-b004-ebe4a6e75a0b": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4806,
+        "sha256": "5ff1f410d9c86df44fedf539e96ca16a49d44e16f2b8f407b6c50b59c381aecc",
+        "start": 4019
+      }
+    },
+    "c958da1b-58a0-55ba-9dde-edad2d028ae6": {
+      "document": {
+        "path": "cheatsheets/Pinning_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11997,
+        "sha256": "11be8b5f4dd5a6ba604bda68f8a6415f6896651b7cc99fa4b333e72e6a514370",
+        "start": 11088
+      }
+    },
+    "ca337fb1-8ca6-589e-bc8e-ad44ed81d89c": {
+      "document": {
+        "path": "cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 18159,
+        "sha256": "b9d094d4f0f36292a8b2609c6d28824a7ebac5acdc678ffbf96c0a6a252b7647",
+        "start": 17523
+      }
+    },
+    "ca3f6d6a-ea38-5777-b537-5a7d6c095a2c": {
+      "document": {
+        "path": "5.0/en/0x20-V11-Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11997,
+        "sha256": "663f5af56c254281ddd4b6d7444e77a5e4045a6ca209b7e95bee41895b3d3977",
+        "start": 11467
+      }
+    },
+    "cb998fff-97c7-5c33-b1a7-2b867576841a": {
+      "document": {
+        "path": "cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10341,
+        "sha256": "ce9d9307e44eeb500befd500735a2a9f0374cd516f2e8fb58c7aca271f6619fa",
+        "start": 9909
+      }
+    },
+    "cd091350-b6a9-5397-aa30-3a2b3e21923a": {
+      "document": {
+        "path": "5.0/en/0x92-Appendix-C_Cryptography.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P09-eu2a.c1",
+          "end": 13924,
+          "start": 13892
+        },
+        {
+          "clause": "P09-eu2a.c2",
+          "end": 13960,
+          "start": 13928
+        },
+        {
+          "clause": "P09-eu2a.c3",
+          "end": 13996,
+          "start": 13964
+        }
+      ],
+      "span": {
+        "end": 14176,
+        "sha256": "b18bb09c896eff603aa7a26ead24a20e02b26fb010ddfb8700c5850a308b6494",
+        "start": 13721
+      }
+    },
+    "cddbe063-019d-5b43-b94b-9d15b70bfcfc": {
+      "document": {
+        "path": "cheatsheets/Laravel_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14895,
+        "sha256": "19849ef6c6e98a08eeae7d201033c2eb036029497f017a9ce922bbee492885a6",
+        "start": 14124
+      }
+    },
+    "ce0fabbd-016d-5a68-88e6-4f09d90168d5": {
+      "document": {
+        "path": "cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 722,
+        "sha256": "41a42252abff296db8aa80eb1b28485f2dc6789f3f459090e55defe32c499a08",
+        "start": 0
+      }
+    },
+    "ce36a5c8-49c2-5ba2-9e19-bfa8ad64357b": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10558,
+        "sha256": "a989a432bfc4596f7debc9412ce99d0997da2e223c153a9d24e6842d6ea65628",
+        "start": 9633
+      }
+    },
+    "ce9b2270-dc6d-5d5b-aaff-09593358e566": {
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7162,
+        "sha256": "52324ab79b937af1e6f59407d45d9d2afafc1951aee1a6eb5f3b673107c1f1bf",
+        "start": 6638
+      }
+    },
+    "ce9c3b39-e050-5ce0-91da-8835d5bf16d3": {
+      "document": {
+        "path": "5.0/en/0x21-V12-Secure-Communication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 843,
+        "sha256": "1fc0814f318998ef7b032d44058770d8345333b5527916fb6cd7837cd931245d",
+        "start": 0
+      }
+    },
+    "ced32537-4281-5c0c-883b-6ccf1da6f60e": {
+      "document": {
+        "path": "cheatsheets/HTML5_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3207,
+        "sha256": "b3c3e548524d825462913be0b87138a6bd9634f3c634a162c0b631304b49ce8f",
+        "start": 2217
+      }
+    },
+    "cf869163-fcba-526a-886f-3f6b7051a907": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7475,
+        "sha256": "05471c9af1ddc2f8320c9fdf667fa3fac3969869b1230cee3892e882d043d387",
+        "start": 6719
+      }
+    },
+    "d24bcb62-377c-54fd-9aa6-2cbf3f6abec9": {
+      "document": {
+        "path": "cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 21450,
+        "sha256": "55797c5fa3779c3b412856fa37be2ccfa9b98b9e09202ca07e64848efb51b8e6",
+        "start": 20795
+      }
+    },
+    "d27ce64e-dc3c-5145-a30e-40ebc8b4475e": {
+      "document": {
+        "path": "cheatsheets/Query_Parameterization_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 645,
+        "sha256": "0331fb44b0ffe976f830947d1944462a07370b08548696227e7e7736fc15dbe7",
+        "start": 0
+      }
+    },
+    "d280fdb6-e6b7-582b-ac2e-1128f2ad200d": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 7276,
+        "sha256": "89986c09338349598c4300247b65611f618d4df04b74bbf5fdc7bf2364a44443",
+        "start": 6384
+      }
+    },
+    "d526a487-8bcd-56d4-b085-c0d4c0d886cd": {
+      "document": {
+        "path": "5.0/en/0x93-Appendix-D_Recommendations.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2737,
+        "sha256": "b5edbbd6f891bdd13396a944ed7356ba3d7757b86eef212beba4c8474c44b5cd",
+        "start": 1729
+      }
+    },
+    "d8598421-c582-5e99-b9bf-e5d7d94340d6": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 19932,
+        "sha256": "fbbcf77aa29945a64bdfbf849a2352443c752470fe2224a757f25268549f7a3f",
+        "start": 19319
+      }
+    },
+    "d867386c-eb7c-58f4-b258-e1620fe56080": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P02-sup1.c1",
+          "end": 7670,
+          "start": 7481
+        }
+      ],
+      "span": {
+        "end": 7903,
+        "sha256": "abb14010e8464cfa6f69a9c631506ad5af1dc55c72e6fb4f56ead9931c1a6b9f",
+        "start": 6983
+      }
+    },
+    "d8ca21f4-eff0-597e-b774-48d85d84f399": {
+      "document": {
+        "path": "cheatsheets/Transaction_Authorization_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4426,
+        "sha256": "8ff3e4fa1ebbafa51f082483729195305f0c6e487a7c03a29c4a6208150ae631",
+        "start": 3782
+      }
+    },
+    "d8e0d913-cc1e-5674-baee-5f7bc2536f04": {
+      "document": {
+        "path": "cheatsheets/Legacy_Application_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5718,
+        "sha256": "93a6f5e0ea8a15d2a4ad19349598bb91e90ea517a06f0fe5028497282a685ba8",
+        "start": 5017
+      }
+    },
+    "d9bc734d-350c-5162-b939-b8af76987253": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4744,
+        "sha256": "adf746004603dc56fcfb875267c23094a6a583b0db411c199abeb4592451978e",
+        "start": 3864
+      }
+    },
+    "d9de58aa-df60-5227-afa5-ee0ac38fcfe3": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P06-spoof-summary.c1",
+          "end": 850,
+          "start": 720
+        }
+      ],
+      "span": {
+        "end": 1321,
+        "sha256": "8da25039d83f4ad3383782300471528e4038f34a0e73ccb06fa282cb3d162e93",
+        "start": 450
+      }
+    },
+    "da077a1e-10a0-5bd3-b86e-ddc2c19a2929": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 21364,
+        "sha256": "6174d1c751a1a7b959223f850c61df9bfb549cd9915ad28c1be9e6840b9b4890",
+        "start": 20579
+      }
+    },
+    "da93619d-22c0-54c0-9885-fbfa43921198": {
+      "document": {
+        "path": "cheatsheets/Zero_Trust_Architecture_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3421,
+        "sha256": "dcb65e187a018cddf5c84c06d4bb01e2c92f4a33695d44a5b3d9b0ad846e6501",
+        "start": 2836
+      }
+    },
+    "dbd141e9-6b12-5015-ad3b-d43fb1d965dc": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5159,
+        "sha256": "a345d1b5a7252d2e44fff339f1e448b7be588fb11134483c10b094ee5fd77bfc",
+        "start": 4482
+      }
+    },
+    "ddcc167d-fa7a-5aa6-bb1c-c559cd5f8645": {
+      "document": {
+        "path": "cheatsheets/CORS_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4709,
+        "sha256": "03d5c77680cd170e1565ada269d7e1e6fa0952293ad77e335c00c196e5118074",
+        "start": 4184
+      }
+    },
+    "df6f0a07-1a7d-5db7-9fc5-79178f160071": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 3221,
+        "sha256": "2b234243a2cd29e12c67a13cd88e9ff936be08c6f6fea2a84244aa326c76572b",
+        "start": 2017
+      }
+    },
+    "df9f58ef-9c60-57bc-914a-144191180896": {
+      "document": {
+        "path": "5.0/en/0x14-V5-File-Handling.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1132,
+        "sha256": "a96f2aa3dca33f309a9dfedfbed7c59432c548295dd0a297fbd3b8dd01a920b8",
+        "start": 900
+      }
+    },
+    "e06298c9-c938-568d-b870-efe1aec3b77a": {
+      "document": {
+        "path": "cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2306,
+        "sha256": "cbf14972e7dc0b4eeec0deaaaa0ac9aaffc5eb2d30df7f7f4a7a00c6d3e4674a",
+        "start": 2145
+      }
+    },
+    "e0b914e0-3ed5-57bc-98ff-11f3bfa57ace": {
+      "document": {
+        "path": "5.0/en/0x22-V13-Configuration.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 1360,
+        "sha256": "6aba0e889f5d15f42f5c58f19ed53706ec93cc9d6bead85957596a2ca877c0ec",
+        "start": 703
+      }
+    },
+    "e0fd001e-4173-5615-9d87-98e9379a94df": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 18474,
+        "sha256": "580f37bc4c4c0ac5745cda3119ecabd8048504d93510705e3c38668ac43b5d09",
+        "start": 17357
+      }
+    },
+    "e1c6e05c-6318-589d-8d5e-6f8d4b1b452e": {
+      "document": {
+        "path": "cheatsheets/REST_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 19722,
+        "sha256": "ee45ed788a095ffda9ffffd8eef9a25717858294175bb2171ba54eaf30032bc7",
+        "start": 19256
+      }
+    },
+    "e271bd93-78a9-5222-b869-b2c64f439689": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P06-eu2.c2a",
+          "end": 3728,
+          "start": 3643
+        },
+        {
+          "clause": "P06-eu2.c2b",
+          "end": 3829,
+          "start": 3729
+        },
+        {
+          "clause": "P06-eu2.c2c",
+          "end": 3916,
+          "start": 3830
+        },
+        {
+          "clause": "P06-eu2.c2d",
+          "end": 4180,
+          "start": 3917
+        }
+      ],
+      "span": {
+        "end": 4180,
+        "sha256": "dbde7d0f448c93971b0323e4e6eb46497c9cb014bd10312f44441e974c25097b",
+        "start": 3641
+      }
+    },
+    "e28eb632-25c2-5802-8a62-80516e8db59d": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P04-eu1.c1",
+          "end": 10728,
+          "start": 10657
+        },
+        {
+          "clause": "P04-eu1.c2",
+          "end": 10768,
+          "start": 10733
+        }
+      ],
+      "span": {
+        "end": 11604,
+        "sha256": "9cf627a953cbef284f9959bfd166f5ef398fd8be7530e165ac305dff1b678fc4",
+        "start": 10590
+      }
+    },
+    "e2a26678-d708-5619-b73c-c3aae34dbd14": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2571,
+        "sha256": "a925a0904b4a4e8717edd7fb552a706c0d00727517e132ba00631e5c425e3205",
+        "start": 1400
+      }
+    },
+    "e2e84fc8-e7b1-535f-8fc6-0bfeada55273": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 16718,
+        "sha256": "a1def82abf9b58ff3e83ba2173602f8f28207da1c2e446ea2c12265fe142b947",
+        "start": 16438
+      }
+    },
+    "e43c7e91-1bfe-561d-9d7e-6e422cea99d0": {
+      "document": {
+        "path": "cheatsheets/Transaction_Authorization_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 15025,
+        "sha256": "69c9172be58886799a72626dfce42876d5043fbe361630b4b4cec6fdf659db0a",
+        "start": 14300
+      }
+    },
+    "e5451192-3c04-5a2d-bb68-d1a40a8c9970": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P09-sup2.c1",
+          "end": 936,
+          "start": 432
+        }
+      ],
+      "span": {
+        "end": 968,
+        "sha256": "708fb76449def9c5e1ad42a46978bd436098760d080ad5c1261d0820bf6b814f",
+        "start": 0
+      }
+    },
+    "e5fa7c59-799e-55dd-a98e-3282b845aa02": {
+      "document": {
+        "path": "cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 28351,
+        "sha256": "01381ca553474dca73b41a9f2497b202d559ca1dec45231c3c5bf6d8e2a51478",
+        "start": 27614
+      }
+    },
+    "e62bc3de-0988-5ee5-ad4b-8eb74e05d927": {
+      "document": {
+        "path": "5.0/en/0x18-V9-Self-contained-Tokens.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P10-eu2.c0",
+          "end": 1451,
+          "start": 1343
+        },
+        {
+          "clause": "P10-eu2.c1",
+          "end": 1603,
+          "start": 1565
+        },
+        {
+          "clause": "P10-eu2.c2",
+          "end": 1716,
+          "start": 1505
+        }
+      ],
+      "span": {
+        "end": 1722,
+        "sha256": "2bd92a23ce5303c7a6c2313e077410319fdd5abec0aaf03bfb584ab851ff3874",
+        "start": 1089
+      }
+    },
+    "e62ef7d2-8f3f-598f-ba2f-0d39a823f7c4": {
+      "document": {
+        "path": "cheatsheets/Threat_Modeling_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2333,
+        "sha256": "4a4add1d2e8eff5c7995d600eca9007cf4f6ab011f5de0c8d1a8ca4ecd86e09b",
+        "start": 2035
+      }
+    },
+    "e6c79b96-9890-5ae1-bce8-2e4b224cfcea": {
+      "document": {
+        "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 57467,
+        "sha256": "db45f9f4265dfd06eafbd31c7895b93b29d12bc85244a8df29360dc8b58d33e7",
+        "start": 56623
+      }
+    },
+    "e6ef4fbe-0797-521a-a258-19c461d64abb": {
+      "document": {
+        "path": "cheatsheets/Secure_Product_Design_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 5061,
+        "sha256": "623a595059fd5cd90c40fb2605e025d7af5e6cf8b1acd925230d54326893fdc1",
+        "start": 4169
+      }
+    },
+    "e80f8e15-384e-5ad5-86e3-5b811aa4c736": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 11451,
+        "sha256": "0321f3d3c5fa3f8110903948a9cd758861199768366b822f018c34a68f575b56",
+        "start": 10381
+      }
+    },
+    "e869ed75-8536-56d4-bc4c-0e35048ce806": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 18777,
+        "sha256": "1248f340501706a6a95422c65b3646699b610e83b64959b499b670b4140aa848",
+        "start": 18476
+      }
+    },
+    "e90a35c1-0dc7-59bc-a465-be97a5a8b51b": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-eu1a.mac",
+          "end": 5889,
+          "start": 5673
+        },
+        {
+          "clause": "P10-eu1a.sig",
+          "end": 5672,
+          "start": 5376
+        }
+      ],
+      "span": {
+        "end": 5981,
+        "sha256": "b8fe0f2e0a38cc50f175030eadb64be5bf755693bba0eeffc934da46cbc33ca8",
+        "start": 5263
+      }
+    },
+    "e9834d47-5b4f-534b-b578-b48dbd6548dc": {
+      "document": {
+        "path": "5.0/en/0x18-V9-Self-contained-Tokens.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P10-eu3.c1",
+          "end": 3645,
+          "start": 3460
+        },
+        {
+          "clause": "P10-eu3.c2",
+          "end": 3893,
+          "start": 3719
+        }
+      ],
+      "span": {
+        "end": 3899,
+        "sha256": "c33617bcd3cc02e026166be836bc366f28f943b732f59e6c3fd7b0dbd0d05521",
+        "start": 3432
+      }
+    },
+    "ea49db04-d72d-5825-909f-6af0534a7dd8": {
+      "document": {
+        "path": "5.0/en/0x16-V7-Session-Management.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P05-sup1.c1",
+          "end": 3852,
+          "start": 3619
+        }
+      ],
+      "span": {
+        "end": 4025,
+        "sha256": "2dc99a87e7bda2651999fb5b4edd1659732531a92cb9d7e968dbff17e491f80c",
+        "start": 3060
+      }
+    },
+    "eb0e0ff0-5326-55a3-b522-1de0aec33498": {
+      "document": {
+        "path": "5.0/en/0x18-V9-Self-contained-Tokens.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2074,
+        "sha256": "1d93f76a9d1a43a93f841ec9be3476d4999fc6d6d65740564705482ff08220fc",
+        "start": 1722
+      }
+    },
+    "eba785a3-1c0b-5c56-b855-a40b4a3bdb53": {
+      "document": {
+        "path": "cheatsheets/SAML_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 28097,
+        "sha256": "4aebc322137ee37c096d478ee38adbc1e6cb860bd07d3e4197cbf47190a63369",
+        "start": 28057
+      }
+    },
+    "ecdf645f-62a0-5a00-916e-a054a6a69811": {
+      "document": {
+        "path": "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 12638,
+        "sha256": "8e276debb0844ea1bd2d30054c9a68f3fb6ea271a0600820a11c812ce221db42",
+        "start": 12406
+      }
+    },
+    "ed576aae-d3cd-5ad6-b868-82a299ce6a5a": {
+      "document": {
+        "path": "5.0/en/0x90-Appendix-A_Glossary.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P07-eu1.c1",
+          "end": 9760,
+          "start": 9648
+        },
+        {
+          "clause": "P07-eu1.c2",
+          "end": 9859,
+          "start": 9771
+        }
+      ],
+      "span": {
+        "end": 9859,
+        "sha256": "c9de0451f299d673c050a91e68d824b25ae2d72b0bf841dc77c1efb39acbd7da",
+        "start": 8777
+      }
+    },
+    "ee7127c9-14d1-5708-bdbc-9d54566d9500": {
+      "document": {
+        "path": "5.0/en/0x93-Appendix-D_Recommendations.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 539,
+        "sha256": "88d5fede88d34c5fad4389197e1b4d69d0cad0411b344864da97b4b344400cb0",
+        "start": 0
+      }
+    },
+    "eeca8f3e-924b-56d7-a5d8-b4a9a6595dfc": {
+      "document": {
+        "path": "5.0/en/0x19-V10-OAuth-and-OIDC.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 14184,
+        "sha256": "fda3dad993981201e0caef45846a3625d7465ea2d2d9ffac017858439cc26202",
+        "start": 13424
+      }
+    },
+    "ef1239f6-2d3a-5ad0-b2b6-4142fb94df71": {
+      "document": {
+        "path": "5.0/en/0x22-V13-Configuration.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 2715,
+        "sha256": "d086aca15ae9b90a0c9102a12e559ee6daa003d077fa39658c9a52a14ceeaf41",
+        "start": 2179
+      }
+    },
+    "f0e54948-5d67-5efe-9cc7-b42b63ea826e": {
+      "document": {
+        "path": "cheatsheets/Multifactor_Authentication_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P03-eu1.c1",
+          "end": 7456,
+          "start": 7276
+        },
+        {
+          "clause": "P03-eu1.c2",
+          "end": 7593,
+          "start": 7540
+        },
+        {
+          "clause": "P03-eu2.c1",
+          "end": 7672,
+          "start": 7596
+        },
+        {
+          "clause": "P03-eu2.c2",
+          "end": 7863,
+          "start": 7756
+        }
+      ],
+      "span": {
+        "end": 7942,
+        "sha256": "45d51a36e3e5304adf3525caed1494111743750256b2bbf884fee6dc539b15db",
+        "start": 7272
+      }
+    },
+    "f28f6720-c9f3-56fe-9cfe-d745b5440be3": {
+      "document": {
+        "path": "cheatsheets/File_Upload_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P06-eu3a.c1",
+          "end": 5800,
+          "start": 5682
+        },
+        {
+          "clause": "P06-eu3a.c2",
+          "end": 5957,
+          "start": 5801
+        }
+      ],
+      "span": {
+        "end": 6210,
+        "sha256": "b3377177d42f91f0fcabb38424f0fa03838e14504f1227c23bf338e564bf4b9b",
+        "start": 5652
+      }
+    },
+    "f89ff467-578b-5b16-b71c-66f7ade0e89c": {
+      "document": {
+        "path": "5.0/en/0x12-V3-Web-Frontend-Security.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 9416,
+        "sha256": "f99dd1347347d73be8e5511d4d648398d429beef0bb79eecfbb19909c45ebc73",
+        "start": 8483
+      }
+    },
+    "f913143b-6236-5d57-a813-7c5d04b383d3": {
+      "document": {
+        "path": "cheatsheets/Microservices_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 4127,
+        "sha256": "aa7c81909c6a8866a6e3a77cda24de9b23028c3984d01926d2c07acdb8295ed5",
+        "start": 3562
+      }
+    },
+    "fa1ccf6e-1bd0-58a2-9422-07e1228256c8": {
+      "document": {
+        "path": "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [],
+      "span": {
+        "end": 10255,
+        "sha256": "1aa18d3570eaf2bd964a87b7a7dbc8a481795e1e091d57a00ddcb0e2d9633f82",
+        "start": 9691
+      }
+    },
+    "fab087db-1fa3-5eb8-85f1-b699712cec66": {
+      "document": {
+        "path": "5.0/en/0x15-V6-Authentication.md",
+        "revision": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+        "source": "asvs"
+      },
+      "fragments": [
+        {
+          "clause": "P03-sup2.c1",
+          "end": 13178,
+          "start": 13008
+        }
+      ],
+      "span": {
+        "end": 13788,
+        "sha256": "25ff6ab172ce4fcaf41882b64fecd748a3957def7d64a1494f953ab36d7e238b",
+        "start": 12953
+      }
+    },
+    "fbf2e7c5-756f-54ad-adbb-5e4fb02f38f2": {
+      "document": {
+        "path": "cheatsheets/FastAPI_Security_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 8547,
+        "sha256": "710d613c8e123a0b03497a91b2a6992f42819a9f51ccb9f979ea58dcc91a609d",
+        "start": 8069
+      }
+    },
+    "fbf59fd0-6734-5885-a8d7-7921f0db9547": {
+      "document": {
+        "path": "cheatsheets/Password_Storage_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [],
+      "span": {
+        "end": 13258,
+        "sha256": "906b2634a49d5629ce61c655e568b73faceb2b95835f62d62ae4a13e4d24d139",
+        "start": 12959
+      }
+    },
+    "fe9ae05a-ceda-5e85-9944-9b2bf88b7770": {
+      "document": {
+        "path": "cheatsheets/JSON_Web_Token_Cheat_Sheet.md",
+        "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+        "source": "cheatsheets"
+      },
+      "fragments": [
+        {
+          "clause": "P10-opt1.c1",
+          "end": 32979,
+          "start": 32792
+        }
+      ],
+      "span": {
+        "end": 33179,
+        "sha256": "2dbf5cb418b2ba3a703421ece1f146a78f5636cc20664c6f50b855c0e7b05a97",
+        "start": 32462
+      }
+    }
+  },
+  "version": 1
+}

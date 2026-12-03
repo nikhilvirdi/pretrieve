@@ -1,0 +1,228 @@
+H03:
+  answer: >
+    V17 excludes developers who exclusively consume a CPaaS vendor's SDKs and APIs.
+    Operators of their own TURN service must reject special-purpose destinations,
+    including internal-network, broadcast, and loopback space, for IPv4 and IPv6.
+    Systems hosting their own WebRTC media servers verify the peer DTLS certificate
+    against the SDP fingerprint and terminate the media stream on a mismatch.
+  required:
+    cpaas: [[15, "exclusively use SDKs and APIs", cpaas-only, "exclusively use SDKs and APIs provided by CPaaS vendors"]]
+    turn:
+      - [23, "operate their own TURN", own-turn, "operate their own TURN"]
+      - [23, "| **17.1.1** |"]
+    media:
+      - [21, "host their own WebRTC media servers", own-media, "host their own WebRTC media servers"]
+      - [13, "| **17.2.8** |"]
+  optional:
+    peer-to-peer-exclusion: [[9, "without the involvement of intermediate media servers"]]
+  relevant: [9, 13, 15, 21, 23]
+  irrelevant:
+    "Other WebRTC controls, generic TLS trust, bibliographies, or third-party supply-chain advice without the requested V17 applicability or controls.": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 16, 17, 18, 19, 20, 22, 24, 25, 26, 27]
+H16:
+  answer: >
+    Apply explicit data-item authorization under ASVS 8.2.2, explicit field
+    authorization under 8.2.3, and cross-tenant controls under 8.4.1. Tenant filters
+    scope the lookup, but do not verify permissions on each object or field.
+    Random identifiers reduce enumeration and do not grant access. Before reading
+    a tenant-keyed cache entry, verify the caller's permission to read that protected
+    value using server-verified tenant context. Key separation alone cannot authorize access.
+  required:
+    object: [[2, "| **8.2.2** |"]]
+    fields: [[2, "| **8.2.3** |"]]
+    tenant: [[22, "| **8.4.1** |", multi-tenant, "multi-tenant applications"]]
+    query-and-object: [[5, "Tenant scoping is necessary but not sufficient"]]
+    identifiers:
+      alternatives:
+        - [[12, "Opaque, random identifiers can reduce enumeration"]]
+        - [[24, "Treat opaque or random identifiers as defense in depth"]]
+    cache:
+      alternatives:
+        - [[7, "Authorize the request before reading", protected-value, "protected cached value"]]
+        - [[23, ["Authorize the request before reading protected cache entries", "authorize_user_access"], protected-value, "protected cache entries"]]
+  supporting:
+    authenticated-tenant: [[13, "Enforce tenant ownership at a boundary"]]
+    cache-bypass: [[25, "Do not let a cache hit bypass"]]
+  optional:
+    tenant-anti-patterns: [[cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md, ["**Don't:**", "Rely on identifier complexity"]]]
+    storage-boundary: [[6, "Authorize the exact tenant, object, and operation"]]
+    regression-tests: [[19, "logic changes (like caching or query modifications)"]]
+  relevant: [2, 5, 6, 7, 12, 13, 16, 19, 22, 23, 24, 25]
+  irrelevant:
+    "Other authorization phases and topics or tenant partitioning without the specific object, field, identifier or pre-cache permission controls.": [1, 3, 4, 8, 9, 10, 11, 14, 15, 17, 18, 20, 21]
+H04:
+  answer: >
+    Treat a classical-only rollback as a security exception with an owner, an
+    expiry or retirement date, and explicit exit criteria. Where PQC is required,
+    pause the affected operation rather than silently weaken the policy. Retire
+    fallback after peers and recovery paths migrate, and preserve any required
+    access to identified legacy artifacts under policy. Validate long-lived signed
+    records and renew archive evidence before the protecting algorithms weaken.
+    An old verifier alone cannot preserve that proof.
+  required:
+    rollback: [[11, "as a security exception with an owner", classical-only-rollback, "a rollback to classical-only protection", pqc-required, "Where PQC is required"]]
+    retirement: [[11, "Remove temporary fallback only after", migration-complete, "after required peers and recovery workflows have migrated"]]
+    archive: [[14, "archive timestamp and renewal process", archival-proof, "For signed records needing long-term proof"]]
+  supporting:
+    plan-long-lived-trust: [[21, "Long-lived trust"]]
+  relevant: [11, 14, 21]
+  irrelevant:
+    "Generic timestamping, other PQC stages or algorithms, key lifecycle, and references without the specified exception or archival renewal rule.": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27]
+H06:
+  answer: >
+    Request the shortest provider-supported credential lifetime that meets the
+    job's needs. Issued cloud credentials have their own expiry independent of
+    the CI job and the OIDC assertion used for exchange. Removing a trust
+    relationship controls future issuance but does not guarantee existing sessions
+    are revoked. Use the provider's session restriction or revocation process
+    and account for propagation delays.
+  required:
+    lifetime: [[14, "shortest credential lifetime"]]
+    existing-sessions:
+      - [cheatsheets/Workload_Identity_Federation_Cheat_Sheet.md, "Removing a trust relationship alone", existing, "existing sessions"]
+  supporting:
+    exchange-flow: [[2, "which validates it against a configured trust policy"]]
+  optional:
+    compromised-job: [[13, "Code running in an authorized job can use its identity"]]
+  relevant: [2, 13, 14]
+  irrelevant:
+    "OIDC background, static secrets or other trust policy settings without independently expiring cloud credentials or revocation.": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+H07:
+  answer: >
+    Stack-protector-strong adds canaries to selected vulnerable functions, checked
+    on return. Stack-clash protection probes stack allocations page by page so
+    dynamic growth cannot skip a guard page. Full RELRO eagerly resolves symbols
+    and then makes relocation tables and the GOT read-only. On supported x86,
+    full control-flow protection emits CET markers for shadow stacks and IBT.
+    The pinned guidance says Linux user space enforces shadow stacks. Compiler
+    markers alone do not enable userspace IBT.
+  required:
+    stack-cookie: [[2, "Inserts stack canaries into functions"]]
+    stack-probe: [[2, "probing the stack page-by-page"]]
+    relro: [[21, "Enables full Relocation Read-Only"]]
+    cet: [[5, "only the shadow stack is enforced", x86, "(x86 only)", linux-user-space, "In Linux user space"]]
+  supporting:
+    elf-scope: [[11, "apply to ELF targets"]]
+  optional:
+    verify: [[14, "confirm which mitigations a Linux binary has"]]
+  relevant: [2, 5, 11, 14, 21]
+  irrelevant:
+    "Other compiler families, sanitizers, debug controls, references, and adjacent rules without these GCC or Clang hardening mechanisms.": [1, 3, 4, 6, 7, 8, 9, 10, 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27]
+
+
+H09:
+  answer: >
+    The SAML Cheat Sheet recommends a dedicated signing certificate. IdPs and SPs
+    may require digitalSignature as its only key usage and may standardize on the
+    RFC 9336 id-kp-documentSigning EKU. The EKU is guidance rather than a universal
+    SAML requirement. The IdP TLS certificate serves a separate purpose. Publish
+    certificate metadata over correctly configured TLS so SPs can get trusted
+    updates promptly. Where metadata URLs are unavailable, use TLS rather than
+    email to reduce mistaken certificate trust.
+  required:
+    eku: [[11, "There is no widely accepted EKU"]]
+    key-usage: [[22, "further, disallowing certificates"]]
+    metadata:
+      - [5, "updating the Signing certificate information"]
+      - [5, "metadata URL should be protected using TLS"]
+    fallback: [[7, "Avoid emailing certificates", no-metadata-url, "If metadata URLs are not used"]]
+  supporting:
+    role-separation: [[6, "5 separate use cases for certificates"]]
+  relevant: [5, 6, 7, 11, 22]
+  irrelevant:
+    "Other certificate uses, hierarchy, rotation examples, broad TLS or WebRTC controls without the requested KU, EKU or metadata transfer guidance.": [1, 2, 3, 4, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25]
+H10:
+  answer: >
+    CFG checks indirect call targets against valid compiler-approved functions.
+    EH Continuation Guard provides valid continuation metadata for 64-bit exception
+    unwinding and is intended to work with CET shadow stacks. GS adds stack
+    cookies to selected vulnerable functions. W4 increases diagnostic coverage,
+    WX treats warnings as errors, and sdl enables additional security checks.
+    Those three flags do not establish CFG. CFG requires its own flag at both
+    compiler and linker, and EH Continuation Guard similarly needs both.
+  required:
+    cfg: [[6, "verifying that indirect call targets"]]
+    eh: [[6, "continuation targets", process-64-bit, "Supported only for 64-bit processes"]]
+    gs: [[31, "Places a security cookie"]]
+    diagnostics:
+      - [23, "Enables a strict, practical warning level"]
+      - [23, "Treats all compiler warnings"]
+      - [23, "additional Security Development Lifecycle checks"]
+  relevant: [6, 23, 31]
+  irrelevant:
+    "General Windows toolchain guidance, separate mitigations or other security domains without the requested MSVC switches or their compile/link requirements.": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30]
+H12:
+  answer: >
+    Rootless Docker runs both the daemon and containers without host-root
+    privileges. userns-remap remaps container users while the daemon remains
+    root. Containers still share the host kernel, so vulnerabilities there remain
+    a host escalation risk. Podman forks and execs the runtime directly without
+    a daemon, can run under the invoking user's permissions, and integrates with
+    SELinux mandatory access controls.
+  required:
+    docker: [[3, "Unlike rootless mode"]]
+    podman:
+      - [29, "Podman directly employs the fork-exec model"]
+      - [29, "under the user's permissions"]
+      - [29, "SELinux Integration"]
+  supporting:
+    shared-kernel: [[6, "containers share the host's kernel"]]
+    rootless-scope: [[22, "Docker daemon and containers as a non-root user"]]
+  optional:
+    host-mac: [[23, "Enforce SELinux policies"]]
+  relevant: [3, 6, 22, 23, 29]
+  irrelevant:
+    "Container user, orchestration controls, or introductory material without daemon privileges, shared-kernel risk or the Podman execution model.": [1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28]
+H13:
+  answer: >
+    Use pinning only when the team controls both ends and can securely refresh
+    a native mobile client's pinset. Pinning the whole leaf certificate ties
+    clients to that certificate, so rotation requires an updated pin or backup.
+    SPKI retains public parameters and algorithm/OID metadata and can remain
+    valid across certificate renewal with the same key, subject to policy.
+    A hash is compact and fixed-length but does not expose those parameters or
+    OIDs. Its rotation behavior follows what it hashes. A backup leaf or issuing-CA
+    pin reduces outage risk, with the CA option broadening the trust scope.
+  required:
+    client-scope:
+      - [12, "If you don’t control the client", control-both-ends, "If you don’t control the client and server side of the connection"]
+      - [12, "If you can’t update the pinset securely", secure-update, "If you can’t update the pinset securely"]
+      - [12, "If it is not a native mobile application", native-mobile, "native mobile application"]
+    certificate: [[23, "If the site rotates its certificate on a regular basis"]]
+    spki: [[18, "encouraged to pin the"], [28, "certificate can be renewed with the same key"]]
+    digest:
+      - [10, "hash is small and a fixed length"]
+      - [10, "No access to public key parameters"]
+    backup: [[3, "This increases the risk by trusting more certificate authorities"]]
+  supporting:
+    independent-risk: [[15, "a certificate or key rotation can cause an outage"]]
+  optional:
+    key-pinning-context: [[17, "public key pinning can still provide security benefits"]]
+  relevant: [3, 10, 12, 15, 17, 18, 23, 28]
+  irrelevant:
+    "General TLS verification, implementation examples, references, or certificate metadata from other protocols without the pin-type comparison or backup trade-off.": [1, 2, 4, 5, 6, 7, 8, 9, 11, 13, 14, 16, 19, 20, 21, 22, 24, 25, 26, 27, 29]
+H14:
+  answer: >
+    RBAC assigns permissions through roles. Applications with many combinations
+    of duties or tenants can accumulate roles and tenant-specific rules. ABAC
+    expresses decisions over attributes of subjects, resources, and environment,
+    including dynamic context such as time and device. ReBAC decides from
+    relationships such as ownership and may combine relationship predicates.
+    Attributes or relations can express finer distinctions than adding roles for
+    each combination. Consistently defined attributes also support administration
+    across organizational and tenant boundaries.
+  required:
+    roles: [[16, "permissions are associated with a role"]]
+    attribute: [[10, "assigned attributes of the subject"]]
+    environmental: [[4, "environmental and other dynamic attributes"]]
+    relationships:
+      - [18, "grants access based on the relationships"]
+      - [4, "Some systems also support algebraic operators"]
+    role-scale: [[26, "As roles become more numerous"]]
+    tenant-admin: [[cheatsheets/Authorization_Cheat_Sheet.md, "Supports Multi-Tenancy and Cross-Organizational Requests"]]
+  supporting:
+    role-robustness: [[7, "numerous roles are present"]]
+    policy-separation: [[27, "separation of policy management"]]
+  relevant: [3, 4, 7, 10, 14, 16, 18, 26, 27]
+  irrelevant:
+    "Access-control fundamentals, enforcement patterns, other ASVS rules, or general tenancy without the requested model comparison.": [1, 2, 5, 6, 8, 9, 11, 12, 13, 15, 17, 19, 20, 21, 22, 23, 24, 25, 28, 29]
+

@@ -16,11 +16,13 @@ from pydantic import BaseModel, ValidationError
 
 from app.config import Settings
 from app.models.plan import Classification, QueryType
-from app.observability.tracing import HTTP_HOOKS, is_configured, provider_attempt
+from app.observability.tracing import HTTP_HOOKS, provider_attempt
 
 GEMINI_MODEL = "gemini-3.5-flash"
 GROQ_MODELS = frozenset({"openai/gpt-oss-120b", "openai/gpt-oss-20b"})
 REQUEST_TIMEOUT = 12.0
+GEMINI_ATTEMPTS = 2
+GROQ_RETRIES = 1
 TIMEOUT_ERRORS = (TimeoutError, TimeoutException, Httpx2TimeoutException)
 LOGGER = logging.getLogger(__name__)
 Provider = Literal["gemini", "groq"]
@@ -152,7 +154,6 @@ def build_structured_router[Output: BaseModel](
         )
 
     try:
-        instrument_http = provider is not None or is_configured(settings)
         if groq_enabled:
             groq = ChatGroq(
                 model=settings.groq_model,
@@ -161,10 +162,8 @@ def build_structured_router[Output: BaseModel](
                 reasoning_effort="low",
                 max_tokens=max_output_tokens,
                 timeout=REQUEST_TIMEOUT,
-                max_retries=1,
-                http_client=DefaultHttpxClient(event_hooks=HTTP_HOOKS)
-                if instrument_http
-                else None,
+                max_retries=GROQ_RETRIES,
+                http_client=DefaultHttpxClient(event_hooks=HTTP_HOOKS),
             ).with_structured_output(schema, method="json_schema", strict=True)
             groq_route = _provider_runnable(
                 "groq",
@@ -186,8 +185,8 @@ def build_structured_router[Output: BaseModel](
             thinking_level="minimal",
             max_output_tokens=max_output_tokens,
             timeout=REQUEST_TIMEOUT,
-            max_retries=2,
-            client_args={"event_hooks": HTTP_HOOKS} if instrument_http else None,
+            max_retries=GEMINI_ATTEMPTS,
+            client_args={"event_hooks": HTTP_HOOKS},
         ).with_structured_output(schema, method="json_schema")
         primary = _provider_runnable(
             "gemini", GEMINI_MODEL, gemini, schema, operation, accept

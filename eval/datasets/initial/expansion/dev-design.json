@@ -1,0 +1,594 @@
+{
+  "D01": {
+    "intent": "policy",
+    "topic": "http_framing_smuggling",
+    "question": null,
+    "answer": "In HTTP/1.x the receiver ignores Content-Length if Transfer-Encoding is present. For HTTP/2 and HTTP/3, a Content-Length field must match the DATA frame length. Do not send or accept connection-specific header fields such as Transfer-Encoding, or accept header fields or values with CR, LF, or CRLF.",
+    "required": {
+      "framing": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.2.1** |",
+          "http1-transfer-encoding",
+          "In HTTP/1.x, if a Transfer-Encoding header field is present",
+          "h2-h3-content-length",
+          "When using HTTP/2 or HTTP/3, if a Content-Length header field is present"
+        ]
+      ],
+      "headers": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.2.3** |"
+        ]
+      ],
+      "line-breaks": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.2.4** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D02": {
+    "intent": "policy",
+    "topic": "graphql_introspection_depth",
+    "question": null,
+    "answer": "ASVS 4.3.2 disables production introspection unless the API is intended for other parties. Typo suggestions can still reveal nearby field names, so disable those suggestions where supported. ASVS 4.3.1 permits a query allowlist, depth limiting, amount limiting, or cost analysis against expensive nested queries.",
+    "required": {
+      "introspection": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.3.2** |",
+          "third-party-exception",
+          "unless the GraphQL API is meant to be used by other parties"
+        ]
+      ],
+      "suggestions": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "GraphQL has a built-in feature to return a hint"
+        ]
+      ],
+      "limits": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.3.1** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "depth-amount-guidance": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "In GraphQL each query has a depth"
+        ]
+      ],
+      "limit-implementation": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "APIs using graphql-java can utilize the built-in [MaxQueryDepthInstrumentation"
+        ]
+      ],
+      "suppress-field-hints": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "- Suggestion of mis-typed fields if the introspection is disabled"
+        ]
+      ]
+    }
+  },
+  "D05": {
+    "intent": "deadline",
+    "topic": "turnstile_fingerprint_retention",
+    "question": null,
+    "answer": "Turnstile tokens are single-use and expire after five minutes. Examples include per-IP, per-ASN and per-device signup limits such as three per hour and ten checkouts in thirty seconds with different cards. Those are illustrations, not universal thresholds. Retain anti-bot signals for hours to days to support detection while limiting surveillance.",
+    "required": {
+      "token": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          "Tokens expire after five minutes"
+        ]
+      ],
+      "signup": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          "per-device-fingerprint signup velocity"
+        ]
+      ],
+      "checkout": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          "10 checkouts in 30 seconds"
+        ]
+      ],
+      "retention": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          "Set short retention windows"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D06": {
+    "intent": "deadline",
+    "topic": "graphql_resolver_timeout",
+    "question": null,
+    "answer": "The JavaScript and GraphQL-Java examples show ten seconds, not a universal GraphQL timeout. Resolver-level limits can stop the operation directly; HTTP, proxy, or load-balancer timeouts are often less accurate. DataLoader batches and caches requests for repeated data within a short period.",
+    "required": {
+      "examples": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "a timeout of 10 seconds"
+        ],
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          ".timeout(10, TimeUnit.SECONDS)"
+        ]
+      ],
+      "application": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "At the application level, timeouts can be added"
+        ]
+      ],
+      "infrastructure": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "infrastructure timeouts are often inaccurate"
+        ]
+      ],
+      "batching": [
+        [
+          "cheatsheets/GraphQL_Cheat_Sheet.md",
+          "prevent making duplicate requests"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D09": {
+    "intent": "howto",
+    "topic": "command_argument_safety",
+    "question": "In the OWASP OS Command Injection Defense Cheat Sheet, why prefer library APIs, and which program and argument boundaries must remain in force if a Java subprocess is unavoidable?",
+    "answer": "Prefer built-in library functions so data never enters an OS command. If a subprocess is needed, use a fixed or allowlisted executable, separate the executable and each argument with ProcessBuilder, and validate arguments for that specific command. Separation on its own does not validate an argument.",
+    "required": {
+      "avoid": [
+        [
+          "cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+          "Built-in library functions are a very good alternative"
+        ]
+      ],
+      "separation": {
+        "alternatives": [
+          [
+            [
+              "cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+              "In Java, use"
+            ]
+          ],
+          [
+            [
+              "cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+              "This illustrative example starts a process with a modified working directory"
+            ]
+          ]
+        ]
+      },
+      "validation": [
+        [
+          "cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+          "Positive or allowlist input validation"
+        ],
+        [
+          "cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+          "Separating the arguments does not replace validating them"
+        ]
+      ],
+      "trusted-executable": [
+        [
+          "cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md",
+          "must be validated against a list of allowed commands"
+        ]
+      ]
+    },
+    "supporting": {
+      "asvs-parameterization": [
+        [
+          "5.0/en/0x10-V1-Encoding-and-Sanitization.md",
+          "| **1.2.5** |"
+        ]
+      ]
+    }
+  },
+  "D12": {
+    "intent": "definition",
+    "topic": "nosql_operator_injection_boundary",
+    "question": "What does the OWASP NoSQL Security Cheat Sheet mean by operator injection in a structured database filter, and why does checking serialized text fail to replace field-specific validation?",
+    "answer": "A driver can interpret an untrusted object as operator syntax even when the application builds a filter object. Validate expected scalar types before constructing the query. Scanning a serialized string is a denylist, can reject valid dollar-prefixed strings, and checks neither allowed fields nor their types.",
+    "required": {
+      "operators": [
+        [
+          "cheatsheets/NoSQL_Security_Cheat_Sheet.md",
+          "Building a query object does not prevent operator injection"
+        ]
+      ],
+      "validation": [
+        [
+          "cheatsheets/NoSQL_Security_Cheat_Sheet.md",
+          "This [`JSON.stringify()`"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D14": {
+    "intent": "comparison",
+    "topic": "bot_tarpit_graduated_response",
+    "question": null,
+    "answer": "The guide describes slowing responses to high-confidence bots instead of immediately returning a recognizable 403. It presents degraded or deliberately less useful scraper responses as another option. Graduated handling adjusts the response to confidence and cost, starting with lower-friction controls instead of blocking all traffic on an initial signal.",
+    "required": {
+      "delay": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          "for detected bots, do not return"
+        ]
+      ],
+      "scraping": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          "For scrapers specifically, returning"
+        ]
+      ],
+      "graduation": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          [
+            "A graduated response is more durable",
+            "| Confirmed abuse |"
+          ]
+        ]
+      ]
+    },
+    "supporting": {
+      "first-signal-risk": [
+        [
+          "cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md",
+          "Hard-blocking on first signal, with no graduated response"
+        ]
+      ]
+    }
+  },
+  "D18": {
+    "intent": "policy",
+    "topic": "websocket_handshake_token_policy",
+    "question": "Under ASVS 4.4.1–4.4.4, what requirements apply to secure WebSocket transport, origin checks and dedicated tokens when standard session management does not carry over?",
+    "answer": "Use WSS for all connections and check the initial handshake Origin against an allowlist. Use dedicated session tokens when standard session management cannot be used, and comply with session-control requirements. When moving an authenticated HTTPS session to WebSocket, obtain or validate the dedicated token through that authenticated session.",
+    "required": {
+      "transport": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.4.1** |"
+        ]
+      ],
+      "origin": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.4.2** |",
+          "handshake",
+          "during the initial HTTP WebSocket handshake"
+        ]
+      ],
+      "token": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.4.3** |",
+          "no-standard-session",
+          "if the application's standard session management cannot be used"
+        ]
+      ],
+      "transition": [
+        [
+          "5.0/en/0x13-V4-API-and-Web-Service.md",
+          "| **4.4.4** |",
+          "https-transition",
+          "when transitioning an existing HTTPS session to a WebSocket channel"
+        ]
+      ]
+    },
+    "supporting": {
+      "wss-guidance": [
+        [
+          "cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+          "Never use unencrypted `ws://` connections in production"
+        ]
+      ],
+      "origin-guidance": [
+        [
+          "cheatsheets/WebSocket_Security_Cheat_Sheet.md",
+          "Validate the `Origin` header on every handshake"
+        ]
+      ]
+    }
+  },
+  "D19": {
+    "intent": "policy",
+    "topic": "upload_feature_documentation",
+    "question": "What must an upload-feature specification document under ASVS 5.1.1, including compressed files and malicious-file handling?",
+    "answer": "For each upload feature specify permitted file types, expected extensions and maximum size including unpacked size. Document how files are made safe for end users to download and process, including what happens when a malicious file is detected.",
+    "required": {
+      "documentation": [
+        [
+          "5.0/en/0x14-V5-File-Handling.md",
+          "| **5.1.1** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D20": {
+    "intent": "deadline",
+    "topic": "dependency_remediation_timelines",
+    "question": "How does ASVS 15.1.1 determine remediation deadlines for vulnerable third-party components and routine library updates?",
+    "answer": "Document risk-based time frames both for remediating vulnerable third-party versions and for general library updates. The requirement sets no universal number of days.",
+    "required": {
+      "deadlines": [
+        [
+          "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+          "| **15.1.1** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D21": {
+    "intent": "deadline",
+    "topic": "retention_classification_auto_deletion",
+    "question": "Under ASVS 14.2.7, when should outdated or unnecessary sensitive information be deleted, and how is timing determined?",
+    "answer": "Classify sensitive information for retention. Use the classification to delete outdated or unnecessary information automatically on a defined schedule or as the situation requires.",
+    "required": {
+      "retention": [
+        [
+          "5.0/en/0x23-V14-Data-Protection.md",
+          "| **14.2.7** |",
+          "retention-trigger",
+          "outdated or unnecessary data"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D22": {
+    "intent": "howto",
+    "topic": "trusted_file_paths_and_archive_paths",
+    "question": "How should an ASVS 5.3.2 and 5.3.3 implementation construct server-side file paths and handle path information supplied in archives?",
+    "answer": "Build file-operation paths from internally generated or trusted data. When user filenames or metadata must be used, validate and sanitize them strictly. Server-side file processing such as decompression ignores user-provided path information.",
+    "required": {
+      "paths": [
+        [
+          "5.0/en/0x14-V5-File-Handling.md",
+          "| **5.3.2** |",
+          "untrusted-metadata-required",
+          "if user-submitted filenames or file metadata must be used"
+        ]
+      ],
+      "archive": [
+        [
+          "5.0/en/0x14-V5-File-Handling.md",
+          "| **5.3.3** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "opaque-id-guidance": [
+        [
+          "cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md",
+          "Refer to files by an identifier, such as a database ID"
+        ]
+      ]
+    }
+  },
+  "D23": {
+    "intent": "howto",
+    "topic": "log_encoding_integrity_isolation",
+    "question": "How do ASVS 16.4.1–16.4.3 require a service to protect its security logs from injection, modification and a compromise of the application?",
+    "answer": "Encode data appropriately in all logging components to prevent log injection, protect stored logs from unauthorized access and changes, and send logs securely to a logically separate system for analysis and alerting.",
+    "required": {
+      "encoding": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.4.1** |"
+        ]
+      ],
+      "integrity": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.4.2** |"
+        ]
+      ],
+      "transmission": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.4.3** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "safe-output-guidance": [
+        [
+          "cheatsheets/Logging_Cheat_Sheet.md",
+          "- Perform sanitization on all event data to prevent log injection attacks"
+        ],
+        [
+          "cheatsheets/Logging_Cheat_Sheet.md",
+          "- Encode data correctly for the output (logged) format"
+        ]
+      ]
+    }
+  },
+  "D24": {
+    "intent": "howto",
+    "topic": "download_content_disposition_filename",
+    "question": "How should a download endpoint handle client-provided filenames and outgoing filenames under ASVS 5.4.1–5.4.2?",
+    "answer": "Validate or ignore client-supplied names, including those in structured parameters. Specify a filename in the Content-Disposition response field, and encode or sanitize names served in headers and attachments so they cannot alter structure.",
+    "required": {
+      "request": [
+        [
+          "5.0/en/0x14-V5-File-Handling.md",
+          "| **5.4.1** |"
+        ]
+      ],
+      "response": [
+        [
+          "5.0/en/0x14-V5-File-Handling.md",
+          "| **5.4.2** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D25": {
+    "intent": "definition",
+    "topic": "input_validation_and_allowlists_glossary",
+    "question": "In the ASVS glossary, what does input validation include, and what does an allowlist describe?",
+    "answer": "Input validation canonically represents and validates untrusted input. An allowlist lists permitted data or operations, such as permitted characters for validation.",
+    "required": {
+      "validation": [
+        [
+          "5.0/en/0x90-Appendix-A_Glossary.md",
+          "**Input Validation**"
+        ]
+      ],
+      "allowlist": [
+        [
+          "5.0/en/0x90-Appendix-A_Glossary.md",
+          "**Allowlist**"
+        ]
+      ]
+    },
+    "supporting": {
+      "validation-guide": [
+        [
+          "cheatsheets/Input_Validation_Cheat_Sheet.md",
+          "Validate both **syntax** (the expected type and format)"
+        ]
+      ],
+      "allowlist-guide": [
+        [
+          "cheatsheets/Input_Validation_Cheat_Sheet.md",
+          "Define what the application accepts and reject values outside those rules."
+        ]
+      ]
+    }
+  },
+  "D26": {
+    "intent": "definition",
+    "topic": "black_box_testing_glossary",
+    "question": "How does the ASVS glossary define black box testing in terms of what the tester can observe and what they leave unexamined?",
+    "answer": "It examines application functionality without looking into internal structures or implementation.",
+    "required": {
+      "blackbox": [
+        [
+          "5.0/en/0x90-Appendix-A_Glossary.md",
+          "**Black box testing**"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D27": {
+    "intent": "definition",
+    "topic": "hql_and_orm_glossary",
+    "question": "How does the ASVS glossary define an ORM and identify HQL's relationship to Hibernate and SQL?",
+    "answer": "An ORM lets an application reference and query a relational database through an application-compatible object model. HQL is the SQL-like query language used by Hibernate.",
+    "required": {
+      "orm": [
+        [
+          "5.0/en/0x90-Appendix-A_Glossary.md",
+          "**Object-relational Mapping**"
+        ]
+      ],
+      "hql": [
+        [
+          "5.0/en/0x90-Appendix-A_Glossary.md",
+          "**Hibernate Query Language**"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D28": {
+    "intent": "comparison",
+    "topic": "authentication_vs_authorization_log_scope",
+    "question": "Compare the authentication and authorization logging coverage required by ASVS 16.3.1 and 16.3.2, including the additional L3 obligation.",
+    "answer": "Log all authentication operations, successes and failures, with relevant authentication metadata. Log failed authorization attempts. L3 adds all authorization decisions and sensitive-data access events without logging the sensitive data itself.",
+    "required": {
+      "authentication": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.3.1** |"
+        ]
+      ],
+      "authorization": [
+        [
+          "5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md",
+          "| **16.3.2** |",
+          "level-three",
+          "For L3"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D29": {
+    "intent": "comparison",
+    "topic": "clear_site_data_vs_no_store",
+    "question": "Compare the problems addressed by ASVS 14.3.1 and 14.3.2 for authenticated web clients that may lose their server connection.",
+    "answer": "Clear authenticated data from client storage after client or session termination, including when server connectivity is lost. Clear-Site-Data can help when available. Anti-cache response fields such as Cache-Control: no-store prevent sensitive responses from being kept in browser caches.",
+    "required": {
+      "clearance": [
+        [
+          "5.0/en/0x23-V14-Data-Protection.md",
+          "| **14.3.1** |",
+          "terminated",
+          "after the client or session is terminated",
+          "offline-termination",
+          "if the server connection is not available when the session is terminated"
+        ]
+      ],
+      "cache": [
+        [
+          "5.0/en/0x23-V14-Data-Protection.md",
+          "| **14.3.2** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D30": {
+    "intent": "comparison",
+    "topic": "debug_modes_vs_diagnostic_endpoint_visibility",
+    "question": "What distinction does ASVS 13.4 make between production debug modes and intentional exposure of documentation or monitoring endpoints?",
+    "answer": "Disable debug modes on all production components. Documentation and monitoring endpoints should stay unexposed unless the exposure is explicitly intended.",
+    "required": {
+      "debug": [
+        [
+          "5.0/en/0x22-V13-Configuration.md",
+          "| **13.4.2** |",
+          "production",
+          "in production environments"
+        ]
+      ],
+      "endpoints": [
+        [
+          "5.0/en/0x22-V13-Configuration.md",
+          "| **13.4.5** |",
+          "intentional",
+          "unless explicitly intended"
+        ]
+      ]
+    },
+    "supporting": {}
+  }
+}

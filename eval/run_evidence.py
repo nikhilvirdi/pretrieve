@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import platform
 import random
 import sys
 from collections.abc import Callable
@@ -17,9 +18,17 @@ from pydantic import Field, model_validator
 from qdrant_client import QdrantClient
 
 from app.models.plan import Plan, PlanDecision, QueryType, SearchMode
+from app.retriever.retriever import (
+    MMR_DIVERSITY,
+    MMR_FETCH_K,
+    QueryTooLongError,
+    RetrievalError,
+)
 from eval.evidence_mapping import map_result, pinned_reader, verify_mapping
 from eval.evidence_metrics import evaluate
 from eval.evidence_schema import SHA256, ChunkManifest, Dataset, Spec, Split
+
+SCORING_VERSION = 3
 
 
 class RunConfig(Spec):
@@ -68,6 +77,28 @@ def load_input(path: Path):
     return json.loads(data, object_pairs_hook=unique_keys), sha256(data).hexdigest()
 
 
+def content_fingerprint(value) -> str:
+    return sha256(json_bytes(value)).hexdigest()
+
+
+def verify_dataset_manifest(path: Path, artifacts: dict, config: RunConfig) -> str:
+    provenance, file_hash = load_input(path)
+    if (
+        provenance.get("version") != 1
+        or provenance.get("scoring_version", SCORING_VERSION) != SCORING_VERSION
+        or provenance.get("split") != config.split
+        or provenance.get("collection_sha256") != config.collection_sha256
+    ):
+        raise ValueError("Dataset manifest does not match the run split and snapshot.")
+    hashes = provenance.get("artifacts_sha256", {})
+    if any(
+        hashes.get(name) != content_fingerprint(data)
+        for name, data in artifacts.items()
+    ):
+        raise ValueError("Run inputs differ from the packaged dataset manifest.")
+    return file_hash
+
+
 def collection_snapshot(client: QdrantClient, collection: str) -> dict:
     info = client.get_collection(collection)
     digests = {}
@@ -102,6 +133,8 @@ def collection_snapshot(client: QdrantClient, collection: str) -> dict:
 
 
 def latency_summary(values: list[float]) -> dict:
+    if not values:
+        return dict.fromkeys(("mean_ms", "median_ms", "p95_ms", "sd_ms"))
     return {
         "mean_ms": mean(values),
         "median_ms": median(values),
@@ -109,6 +142,76 @@ def latency_summary(values: list[float]) -> dict:
         if len(values) > 1
         else values[0],
         "sd_ms": stdev(values) if len(values) > 1 else 0.0,
+    }
+
+
+def retrieval_settings(plan: Plan) -> dict:
+    from app.ingestion.ingest import COLLECTION, SOURCE_FIELD, VECTOR_DIMENSION
+
+    return {
+        "collection": COLLECTION,
+        "vector_name": "",
+        "vector_dimensions": VECTOR_DIMENSION,
+        "distance": "cosine",
+        "source_field": SOURCE_FIELD,
+        "source_predicate": "MatchAny",
+        "sources": plan.doc_subset,
+        "depth": plan.top_k,
+        "mode": plan.search_mode.value,
+        "mmr": {"candidate_limit": MMR_FETCH_K, "diversity": MMR_DIVERSITY},
+    }
+
+
+def retrieval_runtime() -> dict:
+    import torch
+
+    return {
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "torch_threads": torch.get_num_threads(),
+        "torch_interop_threads": torch.get_num_interop_threads(),
+        **{
+            name: version(name)
+            for name in (
+                "qdrant-client",
+                "langchain-qdrant",
+                "torch",
+                "transformers",
+                "sentence-transformers",
+            )
+        },
+    }
+
+
+def summarize_scores(scores: list[dict], metric_names) -> dict:
+    metrics = {}
+    for name in metric_names:
+        values = [
+            score["metrics"][name]
+            for score in scores
+            if score["metrics"][name] is not None
+        ]
+        metrics[name] = {"mean": mean(values) if values else None, "n": len(values)}
+    completeness = {}
+    for name in (
+        "required_condition_coverage",
+        "primary_evidence_conditioned_completeness",
+    ):
+        counts = [score["completeness"][name] for score in scores]
+        numerator = sum(count["numerator"] for count in counts)
+        denominator = sum(count["denominator"] for count in counts)
+        completeness[name] = {
+            "numerator": numerator,
+            "denominator": denominator,
+            "micro": numerator / denominator if denominator else None,
+        }
+    return {
+        "metrics": metrics,
+        "completeness": completeness,
+        "judgments": {
+            label: sum(score["judgments"][label] for score in scores)
+            for label in ("relevant", "irrelevant", "unjudged")
+        },
     }
 
 
@@ -136,7 +239,21 @@ def run(
         for query_id in order:
             query = dataset.queries[query_id]
             started = perf_counter()
-            documents = retrieve(plan, query.question)
+            try:
+                documents = retrieve(plan, query.question)
+            except (RetrievalError, QueryTooLongError) as error:
+                rows.append(
+                    {
+                        "query_id": query_id,
+                        "repetition": repetition,
+                        "attributes": query.attributes,
+                        "failure": type(error).__name__,
+                        "latency_ms": (perf_counter() - started) * 1000,
+                        "ranked_chunks": None,
+                        "at_k": {},
+                    }
+                )
+                continue
             latency_ms = (perf_counter() - started) * 1000
             if len(documents) > plan.top_k:
                 raise ValueError("Retriever exceeded configured depth.")
@@ -147,6 +264,7 @@ def run(
                     "repetition": repetition,
                     "attributes": query.attributes,
                     "latency_ms": latency_ms,
+                    "failure": None,
                     "ranked_chunks": [chunk.id for chunk in ranked],
                     "at_k": {
                         str(k): evaluate(query, clauses, ranked, k)
@@ -156,29 +274,26 @@ def run(
             )
 
     aggregate = {}
+    successes = [row for row in rows if row["failure"] is None]
+    failures = [row for row in rows if row["failure"] is not None]
+    metric_names = evaluate(dataset.queries[selected[0]], clauses, [], 1)[
+        "metrics"
+    ].keys()
     for cutoff in map(str, sorted(config.cutoffs)):
-        scores = [row["at_k"][cutoff] for row in rows]
-        summary = {}
-        for name in scores[0]["metrics"]:
-            values = [
-                s["metrics"][name] for s in scores if s["metrics"][name] is not None
-            ]
-            summary[name] = {"mean": mean(values) if values else None, "n": len(values)}
-        aggregate[cutoff] = {
-            "metrics": summary,
-            "judgments": {
-                label: sum(s["judgments"][label] for s in scores)
-                for label in ("relevant", "irrelevant", "unjudged")
-            },
-        }
+        scores = [row["at_k"][cutoff] for row in successes]
+        aggregate[cutoff] = summarize_scores(scores, metric_names)
 
     return {
-        "version": 1,
+        "version": SCORING_VERSION,
         "config": config.model_dump(mode="json"),
         "query_count": len(selected),
         "rows": rows,
         "aggregate": aggregate,
-        "retrieval_latency": latency_summary([row["latency_ms"] for row in rows]),
+        "outcomes": {"succeeded": len(successes), "failed": len(failures)},
+        "retrieval_latency": latency_summary([row["latency_ms"] for row in successes]),
+        "failed_retrieval_latency": latency_summary(
+            [row["latency_ms"] for row in failures]
+        ),
     }
 
 
@@ -194,6 +309,7 @@ def main() -> None:
     for name in ("dataset", "mappings", "config", "output"):
         trial.add_argument(f"--{name}", type=Path, required=True)
     trial.add_argument("--corpus-root", type=Path)
+    trial.add_argument("--dataset-manifest", type=Path)
     args = parser.parse_args()
 
     # Set offline switches before loading the embedding stack.
@@ -223,14 +339,26 @@ def main() -> None:
     dataset = Dataset.model_validate(dataset_data)
     manifest = ChunkManifest.model_validate(mappings_data)
     config = RunConfig.model_validate(config_data)
+    manifest_sha = None
+    if args.dataset_manifest is not None:
+        manifest_sha = verify_dataset_manifest(
+            args.dataset_manifest,
+            {
+                "dataset.json": dataset_data,
+                "mappings.json": mappings_data,
+                "config.json": config_data,
+            },
+            config,
+        )
     known = {corpus.source: corpus.revision for corpus in CORPORA}
     if any(known.get(source) != pin for source, pin in dataset.sources.items()):
         raise ValueError("Dataset pins differ from the indexed corpus revisions.")
     verify_mapping(dataset, manifest, pinned_reader(args.corpus_root or CORPUS_ROOT))
-    warmup_query = next(
-        (q for q in dataset.queries.values() if q.split == config.split), None
+    warmup_id = min(
+        (qid for qid, q in dataset.queries.items() if q.split == config.split),
+        default=None,
     )
-    if warmup_query is None:
+    if warmup_id is None:
         raise ValueError("The selected split is empty.")
 
     client = QdrantClient(
@@ -244,7 +372,9 @@ def main() -> None:
             )
         embeddings = _embeddings()
         # Warm the same mode and endpoint outside measured calls.
-        execute_plan(config.execution_plan(), warmup_query.question)
+        warmup_started = perf_counter()
+        execute_plan(config.execution_plan(), dataset.queries[warmup_id].question)
+        warmup_ms = (perf_counter() - warmup_started) * 1000
         report = run(dataset, manifest, config, execute_plan, embeddings.token_count)
         if collection_snapshot(client, COLLECTION) != snapshot:
             raise ValueError("Collection changed during retrieval evaluation.")
@@ -255,7 +385,10 @@ def main() -> None:
         "dataset_sha256": dataset_sha,
         "mappings_sha256": mappings_sha,
         "config_sha256": config_sha,
+        "dataset_manifest_sha256": manifest_sha,
         "snapshot": snapshot,
+        "retrieval_settings": retrieval_settings(config.execution_plan()),
+        "warmup": {"query_id": warmup_id, "latency_ms": warmup_ms},
         "model": MODEL_ID,
         "model_revision": MODEL_REVISION,
         "code_sha256": {
@@ -268,16 +401,12 @@ def main() -> None:
                 "eval/evidence_metrics.py",
                 "eval/run_evidence.py",
                 "app/retriever/retriever.py",
+                "app/ingestion/ingest.py",
+                "uv.lock",
             )
         },
         "context_token_definition": "MiniLM content tokens summed per returned chunk",
-        "runtime": {
-            "python": sys.version.split()[0],
-            **{
-                name: version(name)
-                for name in ("qdrant-client", "langchain-qdrant", "torch")
-            },
-        },
+        "runtime": retrieval_runtime(),
         "source_revisions": dataset.sources,
     }
     with args.output.open("x", encoding="utf-8", newline="\n") as output:

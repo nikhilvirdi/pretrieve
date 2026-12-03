@@ -1,0 +1,81 @@
+{
+  "H63": {
+    "intent": "howto",
+    "topic": "bind_execution_record_to_expected_artifact_and_run",
+    "question": "How should a reviewer verify that a signed third-party execution record is about the intended artifact and the specific execution under review?",
+    "answer": "Recompute a collision-resistant digest of the expected artifact obtained independently of the report and compare it with the signed subject. Separately match the signed execution ID or challenge to the expected run. A valid signature about another artifact or run does not answer the question.",
+    "required": {
+      "artifact": [
+        [
+          "cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.md",
+          "Recompute a collision-resistant digest of the expected artifact"
+        ]
+      ],
+      "run": [
+        [
+          "cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.md",
+          "Separately match the signed execution identifier or challenge"
+        ]
+      ]
+    },
+    "supporting": {
+      "trusted-run-binding-example": [
+        [
+          "cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.md",
+          "A signed record verified against your trusted signer, with artifact digest and run identifier matched to your expectations"
+        ]
+      ],
+      "independent-verification": [
+        [
+          "cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.md",
+          "illustrate checking the signature, subject digest, and expected producer before relying on provenance."
+        ]
+      ]
+    }
+  },
+  "H64": {
+    "intent": "comparison",
+    "topic": "android_strongbox_vs_ios_secure_enclave_key_storage",
+    "question": "In the Mobile Application Security Cheat Sheet, how do the Android StrongBox and iOS Secure Enclave recommendations differ for protecting cryptographic keys?",
+    "answer": "On Android generate keys in a hardware-backed Keystore and request StrongBox when available, verify hardware backing, and fall back to regular hardware-backed Keystore if StrongBox is unavailable. On iOS use the Secure Enclave for keys that remain in secure hardware for cryptographic operations.",
+    "required": {
+      "android": [
+        [
+          "cheatsheets/Mobile_Application_Security_Cheat_Sheet.md",
+          [
+            "Use Android Keystore with hardware backing",
+            "Fall back to regular hardware-backed keystore if Strongbox isn't available."
+          ],
+          "strongbox-availability",
+          "when available (Android 9+)"
+        ]
+      ],
+      "ios": [
+        [
+          "cheatsheets/Mobile_Application_Security_Cheat_Sheet.md",
+          [
+            "Use Apple's Secure Enclave for secure cryptographic key storage",
+            "Keys created in the Secure Enclave never leave the secure hardware"
+          ]
+        ]
+      ]
+    },
+    "supporting": {
+      "platform-store-guidance": [
+        [
+          "cheatsheets/Mobile_Application_Security_Cheat_Sheet.md",
+          [
+            "Leverage hardware-based security features when available",
+            "Strongbox on Android) for key storage and cryptographic operations"
+          ]
+        ]
+      ],
+      "authenticator-hardware-context": [
+        [
+          "cheatsheets/Authentication_Cheat_Sheet.md",
+          "keys may be protected using hardware-backed components such as the Trusted Platform Module"
+        ]
+      ]
+    }
+  }
+}

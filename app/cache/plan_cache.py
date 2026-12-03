@@ -106,24 +106,28 @@ def _require_compatible(plan: Plan, query_type: QueryType) -> Plan:
 def _read(client: Redis, query_type: QueryType, namespace: str = "plan") -> Plan | None:
     key = _key(query_type, namespace)
     started = perf_counter()
-    with _redis_operation(query_type, "lookup"):
-        raw = client.get(key)
+    outcome = "failure"
     plan = None
-    if raw is not None:
-        try:
-            plan = Plan.model_validate_json(raw)
-        except ValidationError:
-            pass
-        if plan is None:
-            LOGGER.warning(
-                "plan_cache_invalid_plan", extra={"query_type": query_type.value}
-            )
-            raise PlanCacheValidationError(
-                f"Invalid cached JSON for {query_type.value}."
-            )
-        _require_compatible(plan, query_type)
-    duration_ms = round((perf_counter() - started) * 1000, 2)
-    record_cache_lookup(duration_ms)
+    try:
+        with _redis_operation(query_type, "lookup"):
+            raw = client.get(key)
+        if raw is not None:
+            try:
+                plan = Plan.model_validate_json(raw)
+            except ValidationError:
+                pass
+            if plan is None:
+                LOGGER.warning(
+                    "plan_cache_invalid_plan", extra={"query_type": query_type.value}
+                )
+                raise PlanCacheValidationError(
+                    f"Invalid cached JSON for {query_type.value}."
+                )
+            _require_compatible(plan, query_type)
+        outcome = "hit" if plan is not None else "miss"
+    finally:
+        duration_ms = (perf_counter() - started) * 1000
+        record_cache_lookup(duration_ms, outcome)
     LOGGER.info(
         "plan_cache_lookup",
         extra={

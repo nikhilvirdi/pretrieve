@@ -1,0 +1,123 @@
+{
+  "retirements": {
+    "H25": {
+      "replacement": "H63",
+      "historical_pairs": [
+        "howto-05"
+      ],
+      "decision": "Retire for actual evidence reuse. Core request intent differs, but the old holdout's corroboration overlaps a positive historical signature-verification chunk that also covers the rotation procedure. Preserve the prior record in the 60-question parent release."
+    },
+    "H30": {
+      "replacement": "H64",
+      "historical_pairs": [
+        "policy-01",
+        "deadline-04"
+      ],
+      "decision": "Retire because the historical policy question and holdout required the same ASVS 6.2.5 rule. The relation to deadline-04 is header-only under V6.2: 6.2.10 rotation and 6.2.12 breach checks establish different claims."
+    }
+  },
+  "preserved_development_flags": {
+    "historical": [
+      [
+        "D25",
+        "definition-01"
+      ],
+      [
+        "D25",
+        "definition-03"
+      ],
+      [
+        "D25",
+        "definition-05"
+      ],
+      [
+        "D25",
+        "comparison-01"
+      ],
+      [
+        "D25",
+        "comparison-05"
+      ],
+      [
+        "D26",
+        "definition-01"
+      ],
+      [
+        "D26",
+        "definition-03"
+      ],
+      [
+        "D26",
+        "definition-05"
+      ],
+      [
+        "D26",
+        "comparison-01"
+      ],
+      [
+        "D26",
+        "comparison-05"
+      ],
+      [
+        "D27",
+        "definition-01"
+      ],
+      [
+        "D27",
+        "definition-03"
+      ],
+      [
+        "D27",
+        "definition-05"
+      ],
+      [
+        "D27",
+        "comparison-01"
+      ],
+      [
+        "D27",
+        "comparison-05"
+      ]
+    ],
+    "pilot_v2_1": [
+      [
+        "D09",
+        "P08"
+      ],
+      [
+        "D25",
+        "P07"
+      ],
+      [
+        "D26",
+        "P07"
+      ],
+      [
+        "D27",
+        "P07"
+      ]
+    ],
+    "pilot_v2_2": [
+      [
+        "D09",
+        "P08"
+      ],
+      [
+        "D25",
+        "P07"
+      ],
+      [
+        "D26",
+        "P07"
+      ],
+      [
+        "D27",
+        "P07"
+      ]
+    ]
+  },
+  "preserved_development_rationale": {
+    "historical": "The glossary has one appendix heading for unrelated terms. Three checks detect physical overlap with legacy positive chunk boundaries, including unrelated entries carried in the same chunk. The target definitions are distinct. Existing development records are preserved. Treat these pairs as a dependence in retrospective evaluations.",
+    "pilots": "P07's Security Architecture definition shares the Appendix A heading with three different glossary definitions. D09 and P08 share V1.2 Injection Prevention, but the reviewed claims concern OS-command defenses and SQL context-sensitive escaping respectively, with disjoint exact clauses."
+  }
+}

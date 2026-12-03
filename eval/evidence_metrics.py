@@ -15,6 +15,7 @@ class Evaluation(TypedDict):
     ranks: list[Judgment]
     completed: list[str]
     complete_clauses: list[str]
+    completeness: dict
 
 
 def add_interval(intervals: list[tuple[int, int]], start: int, end: int) -> bool:
@@ -109,15 +110,26 @@ def evaluate(
     covered_aspects = sum(
         groups <= completed_at.keys() for groups in query.aspects.values()
     )
-    eligible = {
-        group_id
-        for group_id in required
-        if any(option.conditions for option in query.groups[group_id].alternatives)
-        and any(
-            option.content <= complete_clauses
+    conditional = {
+        group_id: [
+            option
             for option in query.groups[group_id].alternatives
-        )
+            if option.conditions and option.content <= complete_clauses
+        ]
+        for group_id in required
     }
+    eligible = sorted(group_id for group_id, options in conditional.items() if options)
+    satisfied = sorted(
+        group_id
+        for group_id in eligible
+        if any(
+            option.conditions <= complete_clauses for option in conditional[group_id]
+        )
+    )
+    mandatory = query.required_conditions or {}
+    covered = sorted(
+        name for name, witnesses in mandatory.items() if witnesses & complete_clauses
+    )
     ideal = sorted(
         (GRADE[group.role] for group in query.groups.values()), reverse=True
     )[:k]
@@ -138,8 +150,10 @@ def evaluate(
             "aspect_coverage": covered_aspects / len(query.aspects)
             if query.aspects
             else None,
-            "conditional_completeness": len(eligible & completed_at.keys())
-            / len(eligible)
+            "required_condition_coverage": len(covered) / len(mandatory)
+            if mandatory
+            else None,
+            "primary_evidence_conditioned_completeness": len(satisfied) / len(eligible)
             if eligible
             else None,
             "evidence_redundancy": redundant / relevant if relevant else None,
@@ -154,4 +168,46 @@ def evaluate(
         "ranks": judgments,
         "completed": sorted(completed_at),
         "complete_clauses": sorted(complete_clauses),
+        "completeness": {
+            "required_condition_coverage": {
+                "annotated": query.required_conditions is not None,
+                "numerator": len(covered),
+                "denominator": len(mandatory),
+                "covered": covered,
+                "missing": sorted(mandatory.keys() - set(covered)),
+            },
+            "primary_evidence_conditioned_completeness": {
+                "numerator": len(satisfied),
+                "denominator": len(eligible),
+                "covered_groups": satisfied,
+                "eligible_groups": eligible,
+            },
+        },
+    }
+
+
+def evaluate_legacy(
+    query: Query, clauses: dict[str, Clause], ranked: list[RankedChunk], k: int
+) -> dict:
+    """Reproduce the historical pilot result format and condition denominator."""
+    result = evaluate(query, clauses, ranked, k)
+    complete_clauses = set(result["complete_clauses"])
+    eligible = {
+        name
+        for name, group in query.groups.items()
+        if group.role == "required"
+        and any(alt.conditions for alt in group.alternatives)
+        and any(alt.content <= complete_clauses for alt in group.alternatives)
+    }
+    metrics = result["metrics"].copy()
+    del metrics["required_condition_coverage"]
+    del metrics["primary_evidence_conditioned_completeness"]
+    metrics["conditional_completeness"] = (
+        len(eligible.intersection(result["completed"])) / len(eligible)
+        if eligible
+        else None
+    )
+    return {
+        **{key: value for key, value in result.items() if key != "completeness"},
+        "metrics": metrics,
     }

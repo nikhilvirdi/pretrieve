@@ -1,0 +1,20 @@
+{
+  "6adfd471-c598-54c8-ab63-423cf6cd77e0": {
+    "end": 3173,
+    "id": "6adfd471-c598-54c8-ab63-423cf6cd77e0",
+    "path": "cheatsheets/PHP_Configuration_Cheat_Sheet.md",
+    "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+    "sha256": "6fb6920d385e9433c7e49be7f5bc9dd2b5e60302278e6ec816b0b65a8d701d86",
+    "source": "cheatsheets",
+    "start": 2790
+  },
+  "8fb3a5aa-34f6-54a9-b898-0f682b68b193": {
+    "end": 4663,
+    "id": "8fb3a5aa-34f6-54a9-b898-0f682b68b193",
+    "path": "cheatsheets/PHP_Configuration_Cheat_Sheet.md",
+    "revision": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89",
+    "sha256": "a77911973df868ba87a988e8871bd2f8faa2705fe14cceb10c58e7976f64acbd",
+    "source": "cheatsheets",
+    "start": 4431
+  }
+}

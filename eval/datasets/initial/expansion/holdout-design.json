@@ -1,0 +1,684 @@
+{
+  "H01": {
+    "intent": "policy",
+    "topic": "github_actions_fork_approval",
+    "question": null,
+    "answer": "Require approval for all external contributors because first-time approval stops applying after a contributor is trusted. Avoid running untrusted code in privileged pull_request_target and workflow_run jobs. Configure the default token permissions to read repository contents and packages, granting extra permissions only when required. Ordinary public fork pull_request runs have a read-only token and no other secrets.",
+    "required": {
+      "approval": [
+        [
+          "cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md",
+          [
+            "Require approval for first-time contributors",
+            "Enable the setting `Require approval for all external contributors`"
+          ]
+        ]
+      ],
+      "triggers": [
+        [
+          "cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md",
+          "run in the context of the base (target) repository"
+        ],
+        [
+          "cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md",
+          "The `workflow_run` trigger automates"
+        ],
+        [
+          "cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md",
+          "where untrusted code is not checked out"
+        ]
+      ],
+      "token": [
+        [
+          "cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md",
+          "Restrict default `GITHUB_TOKEN` permissions"
+        ]
+      ],
+      "ordinary-fork-permissions": [
+        [
+          "cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md",
+          "Applying a label does not elevate workflow permissions."
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H08": {
+    "intent": "howto",
+    "topic": "pqc_hybrid_dual_signature",
+    "question": null,
+    "answer": "Use a supported ML-KEM implementation for establishment of key material and a supported signature format using ML-DSA for signatures. If the approved dual-signature construction requires both signatures, reject if either fails or is missing. Exercise the real deployment path and verify that PQC-required failures cannot cause a silent classical-only retry.",
+    "required": {
+      "kem": [
+        [
+          "cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+          "ML-KEM (FIPS 203)"
+        ]
+      ],
+      "signature": [
+        [
+          "cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+          "ML-DSA (FIPS 204)"
+        ]
+      ],
+      "both": [
+        [
+          "cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+          "Where a supported dual-signature scheme",
+          "both-required",
+          "Where a supported dual-signature scheme requires both signatures"
+        ]
+      ],
+      "test": [
+        [
+          "cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+          "For paths requiring PQC",
+          "pqc-required",
+          "For paths requiring PQC"
+        ]
+      ]
+    },
+    "supporting": {
+      "hybrid-purpose": [
+        [
+          "cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+          "A hybrid construction combines classical and post-quantum algorithms."
+        ]
+      ]
+    }
+  },
+  "H11": {
+    "intent": "deadline",
+    "topic": "cryptoperiod_nist_aesgcm",
+    "question": "What representative cryptoperiods does the OWASP Key Management Cheat Sheet give for symmetric data encryption and private signing or key agreement, and what per-key usage bound applies to AES-GCM with random 96-bit IVs?",
+    "answer": "For low-volume symmetric data encryption the originator period is up to two years, much shorter for high-volume or link encryption, and the recipient period generally up to three years beyond it. Private signing keys typically use one to three years, with public verification keys retained longer where needed. Static key-agreement keys typically use up to one to two years; ephemeral pairs are for one transaction. For random 96-bit AES-GCM IVs, cap encryption invocations at 2^32 across devices sharing one key.",
+    "required": {
+      "dek": [
+        [
+          "cheatsheets/Key_Management_Cheat_Sheet.md",
+          "Originator usage (encrypting new data)",
+          "low-volume",
+          "for general low-volume applications",
+          "high-volume",
+          "for high-volume or link-encryption systems"
+        ]
+      ],
+      "signing": [
+        [
+          "cheatsheets/Key_Management_Cheat_Sheet.md",
+          "Private signing keys typically"
+        ]
+      ],
+      "agreement": [
+        [
+          "cheatsheets/Key_Management_Cheat_Sheet.md",
+          "Static key-agreement pairs typically"
+        ]
+      ],
+      "gcm": [
+        [
+          "cheatsheets/Key_Management_Cheat_Sheet.md",
+          "random 96-bit initialization vectors",
+          "random-iv",
+          "with random 96-bit initialization vectors"
+        ]
+      ]
+    },
+    "supporting": {
+      "risk-based-periods": [
+        [
+          "cheatsheets/Key_Management_Cheat_Sheet.md",
+          "Representative cryptoperiods vary depending on the algorithm"
+        ]
+      ]
+    }
+  },
+  "H15": {
+    "intent": "comparison",
+    "topic": "saml_x509_hierarchy",
+    "question": null,
+    "answer": "The WebPKI certificate lifetime schedule makes public CA-issued signing certificates harder to coordinate with SPs, but the CAB Forum does not govern SAML certificate lifetimes. Private CAs entail lifecycle and audit costs, and the guide calls for assurance for third-party CAs. Self-signed certificates can suit explicit pinning without CA constraints but still need key-life-cycle and rotation controls. Authenticated TLS metadata gives SPs a trusted rotation channel regardless of the issuer.",
+    "required": {
+      "public": [
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "make Public CA issued certificates less appealing"
+        ],
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "does not have governance around the use or acquisition of SAML"
+        ]
+      ],
+      "private": [
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "If you rely on third-party CAs",
+          "third-party",
+          "If you rely on third-party CAs"
+        ]
+      ],
+      "self": [
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "self-signed certificates are ideal for the use case"
+        ],
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "same lifetime and rotation policy"
+        ]
+      ],
+      "metadata": [
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "updating the Signing certificate information"
+        ],
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "metadata URL should be protected using TLS"
+        ]
+      ]
+    },
+    "supporting": {
+      "hierarchy-context": [
+        [
+          "cheatsheets/SAML_Security_Cheat_Sheet.md",
+          "The SAML signing certificate can be signed by one of three things."
+        ]
+      ]
+    }
+  },
+  "H17": {
+    "intent": "definition",
+    "topic": "kubernetes_release_skew_rbac",
+    "question": null,
+    "answer": "The guide describes release branches for the three most recent minor Kubernetes releases with applicable fixes backported. For production or larger clusters it prefers external API authentication because the internal mechanisms are weaker. A dashboard with cluster-admin could expose broad cluster power through the UI; restrict its service account and enforce per-user access.",
+    "required": {
+      "branches": [
+        [
+          "cheatsheets/Kubernetes_Security_Cheat_Sheet.md",
+          "most recent three minor releases"
+        ]
+      ],
+      "authentication": [
+        [
+          "cheatsheets/Kubernetes_Security_Cheat_Sheet.md",
+          "Due to the weakness of Kubernetes' internal mechanisms",
+          "large-production",
+          "larger or production clusters"
+        ]
+      ],
+      "ui": [
+        [
+          "cheatsheets/Kubernetes_Security_Cheat_Sheet.md",
+          [
+            "Turn on Role-Based Access Control (see below)",
+            "Check that no role binding gives the UI's service account"
+          ]
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H18": {
+    "intent": "policy",
+    "topic": "sensitive_actions_step_up",
+    "question": "What does ASVS 7.5 require before sensitive account-attribute changes versus highly sensitive transactions?",
+    "answer": "Require full re-authentication before changing account attributes that can affect authentication. For highly sensitive transactions, require further authentication with at least one factor or secondary verification.",
+    "required": {
+      "account": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.5.1** |",
+          "attribute-change",
+          "before allowing modifications to sensitive account attributes"
+        ]
+      ],
+      "transaction": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.5.3** |",
+          "sensitive-operation",
+          "before performing highly sensitive transactions or operations"
+        ]
+      ]
+    },
+    "supporting": {
+      "current-credentials-guidance": [
+        [
+          "cheatsheets/Authentication_Cheat_Sheet.md",
+          "it's important to require the current credentials for an account"
+        ]
+      ]
+    }
+  },
+  "H19": {
+    "intent": "policy",
+    "topic": "cryptographic_inventory_allowed_key_uses",
+    "question": "Under ASVS 11.1.2–11.1.3, what must a cryptographic inventory record and how must deployments discover cryptographic use?",
+    "answer": "Maintain and regularly update the inventory of keys, algorithms and certificates. Record where keys may or may not be used and what data they may or may not protect. Use discovery mechanisms for encryption, hashing, and signing occurrences.",
+    "required": {
+      "inventory": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.1.2** |"
+        ]
+      ],
+      "discovery": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.1.3** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "migration-inventory-example": [
+        [
+          "cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md",
+          "Map each transport connection separately"
+        ]
+      ]
+    }
+  },
+  "H20": {
+    "intent": "policy",
+    "topic": "authorization_changes_and_token_staleness",
+    "question": "Under ASVS 8.3.2, what policy applies to authorization changes if immediate propagation is impossible, and what limitation remains?",
+    "answer": "Apply changes immediately. If that is impossible, alert when the consumer acts using obsolete authorization and revert the change. Those mitigations do not repair information leakage.",
+    "required": {
+      "changes": [
+        [
+          "5.0/en/0x17-V8-Authorization.md",
+          "| **8.3.2** |",
+          "immediate-impossible",
+          "Where changes cannot be applied immediately"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H21": {
+    "intent": "deadline",
+    "topic": "idle_and_absolute_reauthentication",
+    "question": "Under ASVS 7.3, which session deadlines trigger re-authentication, and how should their durations be chosen?",
+    "answer": "Enforce both inactivity timeout and absolute maximum lifetime, with re-authentication when either relevant limit is reached. Choose durations through risk analysis and documented security decisions.",
+    "required": {
+      "idle": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.3.1** |"
+        ]
+      ],
+      "absolute": [
+        [
+          "5.0/en/0x16-V7-Session-Management.md",
+          "| **7.3.2** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "absolute-session-guidance": [
+        [
+          "cheatsheets/Session_Management_Cheat_Sheet.md",
+          "All sessions should implement an absolute timeout"
+        ]
+      ],
+      "risk-based-expiration": [
+        [
+          "cheatsheets/Session_Management_Cheat_Sheet.md",
+          "The shorter the session interval is"
+        ]
+      ]
+    }
+  },
+  "H22": {
+    "intent": "deadline",
+    "topic": "dynamic_database_secret_lease",
+    "question": "According to OWASP Secrets Management, how long should a dynamically issued database password remain usable, and what ends its validity if the application restarts?",
+    "answer": "Use dynamic credentials where possible, configure a short lease and revoke credentials when no longer needed. Restarting the application alone cannot invalidate issued credentials. They remain usable until the backing service expires or revokes them.",
+    "required": {
+      "lease": [
+        [
+          "cheatsheets/Secrets_Management_Cheat_Sheet.md",
+          "Restarting the application does not itself revoke stolen credentials"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H23": {
+    "intent": "deadline",
+    "topic": "webhook_replay_id_and_retry_retention",
+    "question": "In the OWASP Webhook Security Cheat Sheet, how long should replay-cache IDs live relative to the timestamp tolerance, and how does this differ from the processed-event retention period?",
+    "answer": "For a protocol with authenticated timestamps and event IDs, cache IDs after signature and freshness validation for at least twice the tolerance, such as ten minutes for a five-minute tolerance. Retain the durable processed-event record through the publisher's retry period. The short replay cache cannot replace it.",
+    "required": {
+      "replay": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          [
+            "For protocols with authenticated delivery timestamps",
+            "Keep each ID for at least twice the tolerance"
+          ],
+          "authenticated-replay-metadata",
+          "For protocols with authenticated delivery timestamps and event IDs"
+        ]
+      ],
+      "idempotency": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "Retain this record across the publisher's retry period"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H24": {
+    "intent": "howto",
+    "topic": "validate_internal_service_certificates",
+    "question": "How does ASVS 12.3.2 and 12.3.4 say a client should validate an internal TLS service when the peer uses an internal CA or a self-signed certificate?",
+    "answer": "Validate the TLS certificate before communicating. For internal CA or self-signed certificates, restrict trust to the specified internal CAs or specified self-signed certificates. Do not broadly disable validation.",
+    "required": {
+      "tls": [
+        [
+          "5.0/en/0x21-V12-Secure-Communication.md",
+          "| **12.3.2** |"
+        ]
+      ],
+      "private": [
+        [
+          "5.0/en/0x21-V12-Secure-Communication.md",
+          "| **12.3.4** |",
+          "internal-or-self-signed",
+          "Where internally generated or self-signed certificates are used"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H25": {
+    "intent": "howto",
+    "topic": "webhook_signature_raw_body_comparison",
+    "question": "How should a webhook subscriber preserve the signed bytes and verify delivery authenticity according to the OWASP Webhook Security Cheat Sheet?",
+    "answer": "Use the publisher's exact signing format, preferably its maintained verifier, and pass the raw body before parsing. Recalculate HMAC and compare in constant time. Accept only the expected scheme and reject missing or invalid signatures with a generic 401.",
+    "required": {
+      "bytes": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "Supply the raw request body"
+        ]
+      ],
+      "compare": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "Recompute the HMAC"
+        ]
+      ],
+      "scheme": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "Accept only the signature scheme you expect"
+        ]
+      ],
+      "failure": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "Return `401` when the signature is missing"
+        ]
+      ]
+    },
+    "supporting": {
+      "signature-context": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "Signing lets the subscriber confirm that a delivery came from the legitimate publisher"
+        ]
+      ],
+      "signed-fields-by-provider": [
+        [
+          "cheatsheets/Webhook_Security_Cheat_Sheet.md",
+          "For a new protocol, use a documented signature scheme that authenticates the event ID"
+        ]
+      ]
+    }
+  },
+  "H26": {
+    "intent": "howto",
+    "topic": "unpredictable_random_string_generation",
+    "question": "How do ASVS 11.5.1–11.5.2 require a service to generate non-guessable strings reliably during a traffic surge?",
+    "answer": "Generate non-guessable values with a CSPRNG and at least 128 bits of entropy; UUIDs do not satisfy that rule. Ensure the generation mechanism operates securely even under heavy demand.",
+    "required": {
+      "entropy": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.5.1** |",
+          "non-guessable",
+          "which are intended to be non-guessable"
+        ]
+      ],
+      "load": [
+        [
+          "5.0/en/0x20-V11-Cryptography.md",
+          "| **11.5.2** |"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "H27": {
+    "intent": "definition",
+    "topic": "serialization_data_representation",
+    "question": "How does the OWASP Security Terminology Cheat Sheet define serialization, and what distinguishes unsafe deserialization from normal reconstruction?",
+    "answer": "Serialization turns objects or data structures into a representation for storage or transport and later reconstruction. Unsafe deserialization uses untrusted data to reconstruct an object in a way that can create security impact.",
+    "required": {
+      "definition": [
+        [
+          "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+          "Converting an object or data structure"
+        ]
+      ],
+      "risk": [
+        [
+          "cheatsheets/Security_Terminology_Cheat_Sheet.md",
+          "**Insecure Deserialization** occurs"
+        ]
+      ]
+    },
+    "supporting": {
+      "normal-reconstruction": [
+        [
+          "cheatsheets/Deserialization_Cheat_Sheet.md",
+          "**Deserialization** is the reverse of that process"
+        ]
+      ],
+      "untrusted-input-risk": [
+        [
+          "cheatsheets/Deserialization_Cheat_Sheet.md",
+          "the features of these native deserialization mechanisms can sometimes be repurposed"
+        ]
+      ]
+    }
+  },
+  "H28": {
+    "intent": "definition",
+    "topic": "attack_surface_components",
+    "question": "In the OWASP Attack Surface Analysis Cheat Sheet, which four components make up an application's attack surface?",
+    "answer": "It comprises paths for data or commands, code protecting those paths, valuable data, and code protecting the data.",
+    "required": {
+      "surface": [
+        [
+          "cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.md",
+          [
+            "sum of all paths for data/commands",
+            "the code that protects these data"
+          ]
+        ]
+      ]
+    },
+    "supporting": {
+      "measurement-scope": [
+        [
+          "cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.md",
+          "Michael Howard at Microsoft and other researchers"
+        ]
+      ]
+    }
+  },
+  "H29": {
+    "intent": "definition",
+    "topic": "stride_as_threat_prompt",
+    "question": "How does the OWASP Threat Modeling Cheat Sheet define STRIDE's role in technical design review, and which six security properties do its prompts correspond to?",
+    "answer": "It is a mnemonic used to prompt discussion of potential threats affecting a system design. Spoofing concerns authentication, tampering integrity, repudiation accounting, disclosure confidentiality, denial of service availability, and elevation of privilege authorization.",
+    "required": {
+      "purpose": {
+        "alternatives": [
+          [
+            [
+              "cheatsheets/Threat_Modeling_Cheat_Sheet.md",
+              "STRIDE is a mature and popular threat modeling technique"
+            ]
+          ],
+          [
+            [
+              "cheatsheets/Threat_Modeling_Cheat_Sheet.md",
+              "Use STRIDE's six categories as prompts"
+            ],
+            [
+              "cheatsheets/Threat_Modeling_Cheat_Sheet.md",
+              "| Security threats in a technical design |"
+            ]
+          ]
+        ]
+      },
+      "prompts": [
+        [
+          "cheatsheets/Threat_Modeling_Cheat_Sheet.md",
+          [
+            "**S**poofing",
+            "**E**levation of Privileges"
+          ]
+        ]
+      ]
+    },
+    "supporting": {
+      "scope-selection": [
+        [
+          "cheatsheets/Threat_Modeling_Cheat_Sheet.md",
+          "Start with STRIDE for a technical design"
+        ]
+      ]
+    }
+  },
+  "H30": {
+    "intent": "comparison",
+    "topic": "password_composition_vs_compromised_password_checks",
+    "question": "Compare ASVS 6.2.5 and 6.2.12 for a registration form considering character rules and known-compromised passwords.",
+    "answer": "Permit any composition without mandatory character classes. Screen submitted passwords during registration and changes against a set of breached passwords.",
+    "required": {
+      "composition": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.2.5** |"
+        ]
+      ],
+      "known": [
+        [
+          "5.0/en/0x15-V6-Authentication.md",
+          "| **6.2.12** |",
+          "submit-or-change",
+          "during account registration or password changes"
+        ]
+      ]
+    },
+    "supporting": {
+      "breach-check-background": [
+        [
+          "cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.md",
+          "provision (2.1.7) on verifying new passwords presence in breached password datasets"
+        ]
+      ]
+    }
+  },
+  "H31": {
+    "intent": "comparison",
+    "topic": "external_and_internal_tls_scope",
+    "question": "How do ASVS 12.2 and 12.3 differ on the transport protection expected for external HTTP-facing services versus internal HTTP service links?",
+    "answer": "External HTTP-facing services require TLS without insecure fallback and publicly trusted certificates. Internal HTTP links require TLS or suitable transport encryption without fallback. If they use internal CA or self-signed TLS certificates, restrict trust to the approved ones.",
+    "required": {
+      "external": [
+        [
+          "5.0/en/0x21-V12-Secure-Communication.md",
+          "| **12.2.1** |"
+        ],
+        [
+          "5.0/en/0x21-V12-Secure-Communication.md",
+          "| **12.2.2** |"
+        ]
+      ],
+      "internal": [
+        [
+          "5.0/en/0x21-V12-Secure-Communication.md",
+          "| **12.3.3** |"
+        ],
+        [
+          "5.0/en/0x21-V12-Secure-Communication.md",
+          "| **12.3.4** |",
+          "private-trust",
+          "Where internally generated or self-signed certificates are used"
+        ]
+      ]
+    },
+    "supporting": {
+      "external-https-guidance": [
+        [
+          "cheatsheets/REST_Security_Cheat_Sheet.md",
+          "Secure REST services must only provide HTTPS endpoints."
+        ]
+      ],
+      "inter-service-tls-guidance": [
+        [
+          "cheatsheets/Web_Service_Security_Cheat_Sheet.md",
+          "All communication with and between web services containing sensitive features"
+        ]
+      ]
+    }
+  },
+  "H32": {
+    "intent": "comparison",
+    "topic": "authorization_enforcement_vs_originating_subject",
+    "question": "Compare the enforcement location in ASVS 8.3.1 with the identity whose permission is checked under ASVS 8.3.3 when a service calls another service.",
+    "answer": "Enforce rules at a trusted service layer rather than relying on consumer-controlled checks. For access through an intermediary, base the object decision on the originating subject's permissions rather than the intermediary's own permissions.",
+    "required": {
+      "enforcement": [
+        [
+          "5.0/en/0x17-V8-Authorization.md",
+          "| **8.3.1** |"
+        ]
+      ],
+      "subject": [
+        [
+          "5.0/en/0x17-V8-Authorization.md",
+          "| **8.3.3** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "per-service-guidance": [
+        [
+          "cheatsheets/Microservices_Security_Cheat_Sheet.md",
+          "Each service must enforce access to its protected operations"
+        ]
+      ],
+      "separate-service-and-user": [
+        [
+          "cheatsheets/Identity_Propagation_Patterns_Cheat_Sheet.md",
+          "Separate the identity of the calling service from the user on whose behalf it acts."
+        ]
+      ],
+      "authorize-after-validation": [
+        [
+          "cheatsheets/Identity_Propagation_Patterns_Cheat_Sheet.md",
+          "Each receiving service must still authorize the requested action and resource."
+        ]
+      ]
+    }
+  }
+}

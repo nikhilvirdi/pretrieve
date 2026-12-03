@@ -5,82 +5,30 @@ import json
 import os
 import random
 import re
-from collections import Counter
 from functools import cache
 from hashlib import sha256
-from math import log
 from pathlib import Path
 from time import perf_counter
 
 import yaml
 from httpx import Limits
-from qdrant_client import QdrantClient, models
+from qdrant_client import QdrantClient
 
+from eval.candidate_pool import (
+    BM25,
+    DEPTH,
+    METHODS,
+    rank,
+    read_points,
+    settings,
+)
 from eval.evidence_mapping import canonical_source, pinned_reader
 from eval.evidence_schema import DocumentRef
 from eval.run_evidence import collection_snapshot, json_bytes
 
 ROOT = Path(__file__).resolve().parent
-DEPTH = 10
 SEED = 20261202
 REPEATS = 3
-TOKEN_PATTERN = re.compile(r"\b\w+\b")
-METHODS = ("sim", "mmr", "bm25", "asvs_sim", "cheatsheets_sim")
-SOURCES = {"asvs_sim": "asvs", "cheatsheets_sim": "cheatsheets"}
-
-
-def words(text):
-    return TOKEN_PATTERN.findall(text.casefold())
-
-
-class BM25:
-    """Okapi scoring with the negative-IDF floor used by rank_bm25."""
-
-    def __init__(self, points):
-        self.counts = {
-            key: Counter(words(p["page_content"])) for key, p in points.items()
-        }
-        frequencies = Counter(
-            word for counts in self.counts.values() for word in counts
-        )
-        n = len(points)
-        self.idf = {
-            word: log((n - df + 0.5) / (df + 0.5)) for word, df in frequencies.items()
-        }
-        floor = 0.25 * sum(self.idf.values()) / len(self.idf)
-        self.idf = {
-            word: score if score >= 0 else floor for word, score in self.idf.items()
-        }
-        sizes = {key: counts.total() for key, counts in self.counts.items()}
-        average = sum(sizes.values()) / n
-        self.norm = {
-            key: 1.5 * (0.25 + 0.75 * size / average) for key, size in sizes.items()
-        }
-
-    def search(self, query):
-        terms = Counter(word for word in words(query) if word in self.idf)
-        scores = {
-            key: sum(
-                count * self.idf[word] * frequency * 2.5 / (frequency + self.norm[key])
-                for word, count in terms.items()
-                if (frequency := counts[word])
-            )
-            for key, counts in self.counts.items()
-        }
-        return sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))[:DEPTH]
-
-
-def read_points(client, collection):
-    points = {}
-    offset = None
-    while True:
-        rows, offset = client.scroll(
-            collection, limit=256, offset=offset, with_payload=True
-        )
-        for row in rows:
-            points[str(row.id)] = row.payload
-        if offset is None:
-            return points
 
 
 def source_anchors(questions, points, corpus_root):
@@ -145,7 +93,7 @@ def main():
 
     from app.config import Settings
     from app.ingestion.corpus import CORPUS_ROOT
-    from app.ingestion.ingest import COLLECTION, MODEL_ID, MODEL_REVISION, SOURCE_FIELD
+    from app.ingestion.ingest import COLLECTION, MODEL_ID, MODEL_REVISION
     from app.retriever.retriever import _embeddings
 
     torch.set_num_threads(4)
@@ -178,43 +126,7 @@ def main():
                 rng.shuffle(methods)
                 for name in methods:
                     started = perf_counter()
-                    text = question["question"]
-                    if name == "bm25":
-                        results = index.search(text)
-                    else:
-                        vector = embed.embed_query(text)
-                        query = (
-                            models.NearestQuery(
-                                nearest=vector,
-                                mmr=models.Mmr(candidates_limit=20, diversity=0.5),
-                            )
-                            if name == "mmr"
-                            else vector
-                        )
-                        scope = (
-                            models.Filter(
-                                must=[
-                                    models.FieldCondition(
-                                        key=SOURCE_FIELD,
-                                        match=models.MatchValue(value=SOURCES[name]),
-                                    )
-                                ]
-                            )
-                            if name in SOURCES
-                            else None
-                        )
-                        results = [
-                            (str(point.id), point.score)
-                            for point in client.query_points(
-                                COLLECTION,
-                                query=query,
-                                using="",
-                                query_filter=scope,
-                                limit=DEPTH,
-                                with_vectors=False,
-                                with_payload=True,
-                            ).points
-                        ]
+                    results = rank(client, index, embed, name, question["question"])
                     elapsed = (perf_counter() - started) * 1000
                     ranks = runs[question["id"]][name]
                     if ranks and [r[0] for r in ranks[0]["ranking"]] != [
@@ -259,6 +171,7 @@ def main():
             ],
             "supplied_judgment_ids": exports[qid],
         }
+    retrieval = settings()
     report = {
         "snapshot": before,
         "payload_sha256": sha256(json_bytes(points)).hexdigest(),
@@ -268,16 +181,14 @@ def main():
         "seed": SEED,
         "repeats": REPEATS,
         "torch_threads": 4,
-        "mmr": {"candidate_limit": 20, "diversity": 0.5},
-        "source_filters": SOURCES,
-        "dense_unfiltered": ["sim", "mmr"],
+        **{
+            key: retrieval[key] for key in ("mmr", "source_filters", "dense_unfiltered")
+        },
         "bm25": {
-            "pattern": TOKEN_PATTERN.pattern,
-            "casefold": True,
-            "k1": 1.5,
-            "b": 0.75,
-            "negative_idf_floor": "0.25 * average_idf",
-            "ties": "ascending chunk UUID",
+            key: value
+            for key, value in retrieval["bm25"].items()
+            if key
+            not in ("normalization", "repeated_query_terms", "unmatched_documents")
         },
         "queries": output,
     }

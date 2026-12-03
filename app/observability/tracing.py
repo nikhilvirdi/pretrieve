@@ -21,6 +21,7 @@ from app.config import Settings
 
 LOGGER = logging.getLogger(__name__)
 MARKER = "langfuse.observation.metadata.instrumentation"
+# Frozen text-token list-price assumptions for benchmark estimates, in USD per 1M.
 PRICES = {
     "gemini-3.5-flash": (1.50, 0.15, 9.00),
     "openai/gpt-oss-120b": (0.15, 0.075, 0.60),
@@ -231,8 +232,11 @@ def record_query(**metadata) -> None:
         root.metadata.update(metadata)
 
 
-def record_cache_lookup(duration_ms: float) -> None:
+def record_cache_lookup(duration_ms: float, outcome: str) -> None:
     if (cache := _current.get()) is not None:
+        cache.metadata.setdefault("lookups", []).append(
+            {"latency_ms": round(duration_ms, 2), "outcome": outcome}
+        )
         cache.metadata["lookup_ms"] = round(
             cache.metadata.get("lookup_ms", 0) + duration_ms, 2
         )
@@ -248,6 +252,63 @@ def _usage(values, names: tuple[str, str, str, str]) -> dict[str, int]:
         )
         if type(values.get(name)) is int and values[name] >= 0
     }
+
+
+def _combine_tokens(usage: dict, raw: dict, target: str, extra: str) -> None:
+    count = raw.get(extra)
+    if target in usage and type(count) is int and count >= 0:
+        usage[target] += count
+
+
+def _wire_usage(provider: str, data: dict) -> dict[str, int]:
+    if provider == "gemini":
+        raw = data.get("usageMetadata")
+        result = _usage(
+            raw,
+            (
+                "promptTokenCount",
+                "candidatesTokenCount",
+                "totalTokenCount",
+                "cachedContentTokenCount",
+            ),
+        )
+        if isinstance(raw, dict):
+            _combine_tokens(result, raw, "input", "toolUsePromptTokenCount")
+            _combine_tokens(result, raw, "output", "thoughtsTokenCount")
+            for field, wire in (
+                ("reasoning_output", "thoughtsTokenCount"),
+                ("tool_input", "toolUsePromptTokenCount"),
+            ):
+                if type(raw.get(wire)) is int and raw[wire] >= 0:
+                    result[field] = raw[wire]
+        return result
+    raw = data.get("usage")
+    result = _usage(
+        raw, ("prompt_tokens", "completion_tokens", "total_tokens", "unused")
+    )
+    details = raw.get("prompt_tokens_details") if isinstance(raw, dict) else None
+    if isinstance(details, dict):
+        cached = details.get("cached_tokens")
+        if type(cached) is int and cached >= 0:
+            result["cached_input"] = cached
+    return result
+
+
+def _estimate(usage: dict, model: str) -> dict[str, float]:
+    price = PRICES.get(model)
+    if price is None:
+        return {}
+    estimate = {}
+    cached = usage.get("cached_input", 0)
+    if "input" in usage and cached <= usage["input"]:
+        estimate["input"] = (
+            (usage["input"] - cached) * price[0] + cached * price[1]
+        ) / 1_000_000
+    if "output" in usage:
+        estimate["output"] = usage["output"] * price[2] / 1_000_000
+    if estimate:
+        estimate["total"] = sum(estimate.values())
+    return estimate
 
 
 class ProviderMetrics(BaseCallbackHandler):
@@ -270,55 +331,95 @@ class ProviderMetrics(BaseCallbackHandler):
             if type(cache_read) is int and cache_read >= 0:
                 self.usage["cached_input"] = cache_read
 
-    def end_http_attempt(self, status: int | None = None, usage=None) -> None:
+    def on_llm_error(self, error: BaseException, **kwargs) -> None:
+        if isinstance(response := kwargs.get("response"), LLMResult):
+            self.on_llm_end(response)
+
+    def end_http_attempt(
+        self,
+        status: int | None = None,
+        *,
+        redirect: bool = False,
+        body_usage: dict | None = None,
+        body_error: bool = False,
+    ) -> None:
         if self.started is None:
             return
         attempt = {"duration_ms": round((perf_counter() - self.started) * 1000, 2)}
-        if status is None:
-            attempt["status"] = "transport_error"
-        else:
+        if status is not None:
             attempt["http_status"] = status
-        if usage:
-            attempt["usage"] = usage
+        attempt["status"] = (
+            "transport_error"
+            if status is None or body_error
+            else "redirect"
+            if redirect
+            else "http_error"
+            if not 200 <= status < 300
+            else "http_success"
+        )
+        if body_usage is not None:
+            attempt.update(usage=body_usage, usage_source="provider_response")
         self.attempts.append(attempt)
         self.started = None
 
     def summarize(self, observation: Observation, model: str) -> None:
         self.end_http_attempt()
-        if self.attempts:
-            redirects = sum(
-                300 <= attempt.get("http_status", 0) < 400
-                for attempt in self.attempts[:-1]
-            )
-            observation.metadata.update(
-                http_attempts=self.attempts,
-                retry_count=len(self.attempts) - 1 - redirects,
-            )
-        usage = self.usage.copy()
-        for attempt in self.attempts:
-            for key, count in attempt.get("usage", {}).items():
-                usage[key] = usage.get(key, 0) + count
+        requests = [
+            attempt for attempt in self.attempts if attempt["status"] != "redirect"
+        ]
+        if self.usage and (
+            not requests
+            or requests[-1]["status"] == "http_success"
+            and "usage" not in requests[-1]
+        ):
+            if not requests:
+                requests = [{"status": "http_unobserved"}]
+            requests[-1].update(usage=self.usage, usage_source="sdk_callback")
 
-        observation.metadata["usage_available"] = bool(usage)
-        if not usage:
-            return
+        observed = bool(self.attempts)
+        observation.metadata.update(
+            http_attempts=self.attempts,
+            http_attempt_count=len(self.attempts) if observed else None,
+            retry_count=len(requests) - 1 if requests and observed else None,
+            redirect_count=len(self.attempts) - len(requests) if observed else None,
+        )
+        if not requests:
+            requests = [{"status": "http_unobserved"}]
+
+        usage: dict[str, int] = {}
+        cost: dict[str, float] = {}
+        coverage = dict.fromkeys(
+            ("input", "output", "total", "cached_input", "cost"), 0
+        )
+        for attempt in requests:
+            known = attempt.get("usage", {})
+            for key in ("input", "output", "total", "cached_input"):
+                if key in known:
+                    coverage[key] += 1
+                    usage[key] = usage.get(key, 0) + known[key]
+            estimate = _estimate(known, model)
+            if estimate:
+                attempt["estimated_cost"] = estimate
+                if "input" in estimate:
+                    attempt["cache_discount_assumed_zero"] = "cached_input" not in known
+                coverage["cost"] += {"input", "output"} <= estimate.keys()
+                for key, value in estimate.items():
+                    cost[key] = cost.get(key, 0.0) + value
+
         if "cached_input" in usage:
             observation.metadata["cached_input_tokens"] = usage.pop("cached_input")
+        observation.metadata.update(
+            usage_available=bool(usage),
+            usage_coverage={
+                key: {"known": n, "expected": len(requests)}
+                for key, n in coverage.items()
+            },
+        )
+        if not observed and self.usage:
+            observation.metadata["unobserved_http_usage"] = self.usage
         observation.usage = usage
-        price = PRICES.get(model)
-        if price and "input" in usage and "output" in usage:
-            cached = min(
-                observation.metadata.get("cached_input_tokens", 0), usage["input"]
-            )
-            input_cost = (
-                (usage["input"] - cached) * price[0] + cached * price[1]
-            ) / 1_000_000
-            output_cost = usage["output"] * price[2] / 1_000_000
-            observation.cost = {
-                "input": input_cost,
-                "output": output_cost,
-                "total": input_cost + output_cost,
-            }
+        observation.cost = cost
+        if cost:
             observation.metadata["cost_kind"] = "estimated_list_price_usd"
 
 
@@ -335,39 +436,24 @@ def _request_started(_request) -> None:
 
 def _response_received(response) -> None:
     if (metrics := _provider.get()) is not None:
-        usage = {}
-        if response.status_code >= 400:
-            try:
-                response.read()
-                data = response.json()
-                if metrics.provider == "gemini":
-                    usage = _usage(
-                        data.get("usageMetadata"),
-                        (
-                            "promptTokenCount",
-                            "candidatesTokenCount",
-                            "totalTokenCount",
-                            "cachedContentTokenCount",
-                        ),
-                    )
-                    thoughts = (data.get("usageMetadata") or {}).get(
-                        "thoughtsTokenCount"
-                    )
-                    if type(thoughts) is int and thoughts >= 0:
-                        usage["output"] = usage.get("output", 0) + thoughts
-                else:
-                    usage = _usage(
-                        data.get("usage"),
-                        (
-                            "prompt_tokens",
-                            "completion_tokens",
-                            "total_tokens",
-                            "unused",
-                        ),
-                    )
-            except Exception:
-                pass
-        metrics.end_http_attempt(response.status_code, usage)
+        if response.has_redirect_location:
+            metrics.end_http_attempt(response.status_code, redirect=True)
+            return
+        try:
+            response.read()
+        except Exception:
+            metrics.end_http_attempt(response.status_code, body_error=True)
+            raise
+        try:
+            data = response.json()
+        except ValueError:
+            data = None
+        metrics.end_http_attempt(
+            response.status_code,
+            body_usage=_wire_usage(metrics.provider, data)
+            if isinstance(data, dict)
+            else None,
+        )
 
 
 HTTP_HOOKS = {"request": [_request_started], "response": [_response_received]}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "algorithm": "bm25",
+  "source_revisions": {
+    "asvs": "5cf9b032440be53ce345ab3c130fda46ba1ce7a2",
+    "cheatsheets": "f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89"
+  },
+  "tokenizer_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "tokenizer_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "child_pack_target": 180,
+  "child_content_limit": 254,
+  "parent_target": 450,
+  "lexical_tokenizer": "casefolded_words",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "bm25_negative_idf_fraction": 0.25,
+  "candidate_children": 20,
+  "top_k": 8,
+  "context_token_cap": 1200
+}

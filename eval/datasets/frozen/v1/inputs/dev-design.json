@@ -1,0 +1,593 @@
+{
+  "D31": {
+    "intent": "policy",
+    "topic": "validation_scope_and_trusted_service",
+    "question": "Under ASVS 2.2.1 and 2.2.2, may a Level 1 app validate only business-critical inputs, and can it rely on browser checks? How does the scope change at Level 2?",
+    "answer": "L1 can focus on input used for specific business or security decisions. L2 and higher cover all input. Use positive validation or expected structure and logical limits. The trusted service layer enforces the checks. Browser validation helps usability.",
+    "required": {
+      "scope": [
+        [
+          "5.0/en/0x11-V2-Validation-and-Business-Logic.md",
+          "| **2.2.1** |",
+          "l1",
+          "For L1, this can focus on input which is used to make specific business or security decisions.",
+          "l2",
+          "For L2 and up, this should apply to all input."
+        ]
+      ],
+      "server": [
+        [
+          "5.0/en/0x11-V2-Validation-and-Business-Logic.md",
+          "| **2.2.2** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "server-guidance": [
+        [
+          "cheatsheets/Input_Validation_Cheat_Sheet.md",
+          "**Client-only checks:** Validate on the server even when the browser checks the same fields."
+        ]
+      ]
+    }
+  },
+  "D32": {
+    "intent": "policy",
+    "topic": "external_redirect_allowlist_and_cancellation",
+    "question": "May a web application automatically send a user to a hostname it does not control under ASVS 3.7.2 and 3.7.3? Which parsed URL components does the OWASP redirect guidance say to check?",
+    "answer": "Only automatic destinations on an allowlist are permitted. At L3 notify the user of the external navigation and offer cancellation. Compare parsed scheme, canonical host and effective port against the allowlist, and restrict paths when only specific endpoints are approved.",
+    "required": {
+      "allowlist": [
+        [
+          "5.0/en/0x12-V3-Web-Frontend-Security.md",
+          "| **3.7.2** |",
+          "outside-control",
+          "which is not controlled by the application"
+        ]
+      ],
+      "notice": [
+        [
+          "5.0/en/0x12-V3-Web-Frontend-Security.md",
+          "| **3.7.3** |",
+          "redirecting-outside",
+          "when the user is being redirected to a URL outside of the application's control"
+        ]
+      ],
+      "parser": [
+        [
+          "cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md",
+          "Compare the parsed scheme, canonical host, and effective port against an explicit allowlist"
+        ]
+      ]
+    },
+    "supporting": {
+      "framework-allowlist-example": [
+        [
+          "cheatsheets/Ruby_on_Rails_Cheat_Sheet.md",
+          [
+            "url = ACCEPTABLE_URLS[\"#{params[:url]}\"]",
+            "redirect_to url if url"
+          ]
+        ]
+      ],
+      "parsed-navigation": [
+        [
+          "cheatsheets/React_Security_Cheat_Sheet.md",
+          "For navigation intended to remain within trusted sites, validate the destination against an origin allow-list as well."
+        ]
+      ]
+    }
+  },
+  "D33": {
+    "intent": "policy",
+    "topic": "expected_package_repository_and_dependency_confusion",
+    "question": "What does ASVS 15.2.4 require for third-party dependency sources, including transitive dependencies, and how does the NPM Security Cheat Sheet tell teams to route requests for a private scope?",
+    "answer": "Use the expected repository for every direct and transitive dependency and prevent dependency confusion. Configure the npm scope to use the private registry explicitly.",
+    "required": {
+      "repository": [
+        [
+          "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+          "| **15.2.4** |"
+        ]
+      ],
+      "scope": [
+        [
+          "cheatsheets/NPM_Security_Cheat_Sheet.md",
+          "Configure your `.npmrc` to explicitly point scoped packages to your private registry"
+        ]
+      ]
+    },
+    "supporting": {
+      "private-feed-guidance": [
+        [
+          "cheatsheets/CI_CD_Security_Cheat_Sheet.md",
+          "Prefer using private repositories where possible, and configure the package manager to use only a single private feed"
+        ]
+      ]
+    }
+  },
+  "D34": {
+    "intent": "policy",
+    "topic": "sensitive_data_classification_and_required_handling_policy",
+    "question": "Under ASVS 14.1.1 and 14.1.2, what must a data protection inventory classify, and which protections need documentation for each level?",
+    "answer": "Identify and classify all sensitive data created or processed, including values that were merely encoded. Account for applicable requirements. Document protection requirements per level, including encryption, integrity checks, retention, logging and access to sensitive log data, database encryption, and privacy measures.",
+    "required": {
+      "classification": [
+        [
+          "5.0/en/0x23-V14-Data-Protection.md",
+          "| **14.1.1** |"
+        ]
+      ],
+      "policy": [
+        [
+          "5.0/en/0x23-V14-Data-Protection.md",
+          "| **14.1.2** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "classification-purpose": [
+        [
+          "5.0/en/0x23-V14-Data-Protection.md",
+          "A key prerequisite for being able to protect data is to categorize what data should be considered sensitive."
+        ]
+      ],
+      "classification-inventory": [
+        [
+          "cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md",
+          "To verify that all sensitive data is identified and classified into protection levels"
+        ]
+      ]
+    }
+  },
+  "D35": {
+    "intent": "deadline",
+    "topic": "grpc_server_defensive_request_deadline",
+    "question": "In the gRPC Cheat Sheet's Go timeout illustration, when is a caller's deadline retained, and what time budget does the server set otherwise?",
+    "answer": "The example retains a client deadline with less than five seconds remaining. Otherwise it sets a five-second timeout. Set client and server timeouts for the use case to limit resource exhaustion.",
+    "required": {
+      "retain": [
+        [
+          "cheatsheets/gRPC_Security_Cheat_Sheet.md",
+          "time.Until(deadline) < 5*time.Second",
+          "shorter-client-deadline",
+          "deadline, ok := ctx.Deadline(); ok && time.Until(deadline) < 5*time.Second"
+        ]
+      ],
+      "limit": [
+        [
+          "cheatsheets/gRPC_Security_Cheat_Sheet.md",
+          "context.WithTimeout(ctx, 5*time.Second)"
+        ]
+      ],
+      "scope": [
+        [
+          "cheatsheets/gRPC_Security_Cheat_Sheet.md",
+          "Configure both client-side and server-side timeouts appropriately for your use case."
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D36": {
+    "intent": "deadline",
+    "topic": "abuse_case_workshop_timebox",
+    "question": "How much time does the Abuse Case Cheat Sheet suggest budgeting as a starting point for the sprint abuse-case workshop, and what affects that duration?",
+    "answer": "Start with about four hours. The duration depends on the size of the feature list. The workshop processes the features and produces a list of abuse cases with risk ratings to support filtering and prioritization.",
+    "required": {
+      "duration": [
+        [
+          "cheatsheets/Abuse_Case_Cheat_Sheet.md",
+          "duration will depend on the size of the feature list, but 4 hours is a good start"
+        ]
+      ]
+    },
+    "supporting": {
+      "post-workshop-output": [
+        [
+          "cheatsheets/Abuse_Case_Cheat_Sheet.md",
+          "The spreadsheet contains (at this stage) the list of all abuse cases that must be handled"
+        ]
+      ]
+    }
+  },
+  "D37": {
+    "intent": "deadline",
+    "topic": "synchronous_dependency_timeouts_and_retry_budget",
+    "question": "What does ASVS 13.1.3 say to document about external dependency time budgets, and when should synchronous HTTP retries be disabled or tightly limited?",
+    "answer": "Record resource-release procedures, timeouts and failure handling. If retries are used, document limits, delays and backoff. For synchronous HTTP request–response operations, use short timeouts and either disable retries or strictly limit them to avoid cascading delays and resource exhaustion.",
+    "required": {
+      "budget": [
+        [
+          "5.0/en/0x22-V13-Configuration.md",
+          "| **13.1.3** |",
+          "retry-implemented",
+          "where retry logic is implemented",
+          "sync-http",
+          "For synchronous HTTP request–response operations"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D38": {
+    "intent": "deadline",
+    "topic": "email_verification_before_account_activation",
+    "question": "According to OWASP email ownership guidance, when may an account be enabled, and what validity window does the guide require for the ownership token?",
+    "answer": "Enable the account only after ownership is verified. The verification token should be random, cryptographically secure, single-use and time-limited. The section does not specify a fixed duration.",
+    "required": {
+      "activation": {
+        "alternatives": [
+          [
+            [
+              "cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md",
+              "Email ownership must be verified before enabling account use."
+            ]
+          ],
+          [
+            [
+              "cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md",
+              "- Do not activate accounts before verification is completed"
+            ]
+          ]
+        ]
+      },
+      "token": [
+        [
+          "cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md",
+          [
+            "- Use cryptographically secure, random tokens",
+            "    - Time-limited"
+          ]
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D39": {
+    "intent": "howto",
+    "topic": "mcp_tool_schema_pinning_limits",
+    "question": "How should a team pin an MCP tool definition after review, which fields must the hash cover, and what can a matching hash actually establish?",
+    "answer": "Inspect descriptions, parameter names and types, and return schemas. Hash the full definition, including input and output schemas and annotations, and review changes. The hash detects changed metadata. It cannot prove the server code or behavior stayed the same.",
+    "required": {
+      "review": [
+        [
+          "cheatsheets/MCP_Security_Cheat_Sheet.md",
+          "Inspect all tool descriptions, parameter names, types, and return schemas before approval."
+        ]
+      ],
+      "pin": [
+        [
+          "cheatsheets/MCP_Security_Cheat_Sheet.md",
+          "Pin reviewed tool definitions using cryptographic hashes"
+        ]
+      ]
+    },
+    "supporting": {
+      "checklist-pinning": [
+        [
+          "cheatsheets/MCP_Security_Cheat_Sheet.md",
+          "- Inspect and pin all tool descriptions and schemas."
+        ]
+      ],
+      "consent-on-change": [
+        [
+          "cheatsheets/MCP_Security_Cheat_Sheet.md",
+          "- Re-prompt for consent when tool definitions change."
+        ]
+      ]
+    }
+  },
+  "D40": {
+    "intent": "howto",
+    "topic": "model_artifact_registry_and_predeployment_checks",
+    "question": "How should model artifacts and training datasets be stored and verified before production use according to Secure AI/ML Model Ops?",
+    "answer": "Store models in access-controlled registries, sign binaries, encrypt model weights and datasets at rest, restrict access to training logs and intermediate outputs, and validate third-party or pre-trained models before production for integrity and safe behavior.",
+    "required": {
+      "registry": [
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "Store models in access-controlled registries."
+        ]
+      ],
+      "signature": [
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "Sign model binaries with digital signatures."
+        ]
+      ],
+      "storage": [
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "Ensure encryption at rest for model weights and datasets."
+        ],
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "Restrict access to training logs and intermediate outputs."
+        ]
+      ],
+      "validation": [
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "Validate third-party or pre-trained models before production",
+          "third-party-or-pretrained",
+          "third-party or pre-trained models"
+        ]
+      ]
+    },
+    "supporting": {
+      "pretrained-validation-risk": [
+        [
+          "cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md",
+          "Unvalidated Third-party Models – Use of external pre-trained models"
+        ]
+      ]
+    }
+  },
+  "D41": {
+    "intent": "howto",
+    "topic": "manifest_v3_permission_scope_minimization",
+    "question": "How should a Manifest V3 browser extension reduce access grants, and where should it declare required and optional URL access?",
+    "answer": "Request only necessary permissions, prefer optional grants where possible, and audit and remove unused permissions. Declare URL access separately through host_permissions or optional_host_permissions.",
+    "required": {
+      "permissions": [
+        [
+          "cheatsheets/Browser_Extension_Vulnerabilities_Cheat_Sheet.md",
+          "Follow the Principle of Least Privilege (PoLP) and request only the permissions that are absolutely necessary."
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D42": {
+    "intent": "howto",
+    "topic": "atomic_resource_check_and_lock_ownership",
+    "question": "How should a concurrent service keep a resource check and its dependent action safe under ASVS 15.4.2 and 15.4.3, and where should locking logic live?",
+    "answer": "Perform checks such as existence or permissions and their dependent action in one atomic operation. Use locking consistently to avoid waiting or retrying indefinitely, and keep locking logic inside the code that manages the resource.",
+    "required": {
+      "atomic": [
+        [
+          "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+          "| **15.4.2** |"
+        ]
+      ],
+      "locks": [
+        [
+          "5.0/en/0x24-V15-Secure-Coding-and-Architecture.md",
+          "| **15.4.3** |"
+        ]
+      ]
+    },
+    "supporting": {
+      "check-then-act-example": [
+        [
+          "cheatsheets/Business_Logic_Security_Cheat_Sheet.md",
+          "At the default isolation level of most databases, the check and the update run separately"
+        ]
+      ],
+      "checklist-atomicity": [
+        [
+          "cheatsheets/Business_Logic_Security_Cheat_Sheet.md",
+          "Is every check-then-act operation atomic"
+        ]
+      ]
+    }
+  },
+  "D43": {
+    "intent": "definition",
+    "topic": "dpop_access_token_binding_and_proof",
+    "question": "What does the OAuth2 Cheat Sheet mean by DPoP-bound access token proof? What does the authorization server bind and what does the resource server verify?",
+    "answer": "The authorization server binds the access token to the client's public key. The client sends a signed proof with a hash of that access token. The resource server verifies the token and the proof, including the token hash, so possession of the token by itself is insufficient.",
+    "required": {
+      "proof": [
+        [
+          "cheatsheets/OAuth2_Cheat_Sheet.md",
+          "The Authorization Server binds each DPoP access token to this public key."
+        ]
+      ]
+    },
+    "supporting": {
+      "client-key-context": [
+        [
+          "cheatsheets/OAuth2_Cheat_Sheet.md",
+          "**Proof of Possession (PoP) tokens**: Access tokens or refresh tokens that are cryptographically bound"
+        ]
+      ],
+      "private-key-proof": [
+        [
+          "cheatsheets/OAuth2_Cheat_Sheet.md",
+          "Sender-constrained tokens establish a binding between the token and the client."
+        ]
+      ]
+    }
+  },
+  "D44": {
+    "intent": "definition",
+    "topic": "jaas_subject_principals_and_credential_visibility",
+    "question": "What does a JAAS Subject contain after a successful login, and how does the Cheat Sheet distinguish public credentials, private credentials and principals?",
+    "answer": "A Subject holds associated identities and credentials. Principals identify the authenticated subject, for example by employee number or membership ID. Public credentials are intended to be shared, such as certificates. Private credentials include passwords or private keys and need extra protection.",
+    "required": {
+      "subject": [
+        [
+          "cheatsheets/JAAS_Cheat_Sheet.md",
+          "Once the users credentials are successfully verified during `login()`"
+        ]
+      ],
+      "visibility": [
+        [
+          "cheatsheets/JAAS_Cheat_Sheet.md",
+          "- Public credentials are intended to be shared"
+        ],
+        [
+          "cheatsheets/JAAS_Cheat_Sheet.md",
+          "- Private credentials require special protection"
+        ]
+      ],
+      "principal": [
+        [
+          "cheatsheets/JAAS_Cheat_Sheet.md",
+          "Principals (i.e. Identities the subject has other than their login name)"
+        ]
+      ]
+    },
+    "supporting": {
+      "shared-subject-lifecycle": [
+        [
+          "cheatsheets/JAAS_Cheat_Sheet.md",
+          "Stores the supplied shared `Subject`; successful `commit()` associates authenticated principals and credentials"
+        ]
+      ]
+    }
+  },
+  "D45": {
+    "intent": "definition",
+    "topic": "micro_frontend_shadow_dom_isolation_boundary",
+    "question": "In a micro-frontend shell, what does Shadow DOM isolate, and what browser boundary does the guide use when a feature must be separated from the host DOM and storage?",
+    "answer": "Shadow DOM and scoped styles do not isolate a component's scripts from the host. Use a separately originated iframe when host DOM and storage isolation is needed, with restricted capabilities and controlled cross-boundary messages.",
+    "required": {
+      "shadow": [
+        [
+          "cheatsheets/Micro_Frontend_Security_Cheat_Sheet.md",
+          "Shadow DOM (Document Object Model) and scoped styles do not isolate their scripts from the host."
+        ]
+      ],
+      "frame": [
+        [
+          "cheatsheets/Micro_Frontend_Security_Cheat_Sheet.md",
+          "Use when the feature must be separated from the host's DOM and origin storage."
+        ]
+      ]
+    },
+    "supporting": {
+      "iframe-scope": [
+        [
+          "cheatsheets/Micro_Frontend_Security_Cheat_Sheet.md",
+          "Origin separation limits direct access to the host's DOM and storage."
+        ]
+      ]
+    }
+  },
+  "D46": {
+    "intent": "definition",
+    "topic": "slopsquatting_package_name_origin",
+    "question": "In the NPM Security Cheat Sheet, what is slopsquatting, and how is the origin of the suggested package name different from typosquatting?",
+    "answer": "Slopsquatting targets plausible but nonexistent package names invented by AI coding assistants. Typosquatting targets mistakes people make when typing or recognizing the name of an existing package.",
+    "required": {
+      "name": [
+        [
+          "cheatsheets/NPM_Security_Cheat_Sheet.md",
+          "Unlike typosquatting which exploits human typing errors, slopsquatting exploits AI's tendency"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D47": {
+    "intent": "comparison",
+    "topic": "csp_report_only_vs_enforced_parallel_policy",
+    "question": "How do Content-Security-Policy and Content-Security-Policy-Report-Only differ, and why might a site send both while rolling out a stricter policy?",
+    "answer": "The enforcing header applies its policy. Report-Only reports violations without blocking based on that policy. Send a stricter Report-Only policy with a looser enforced policy to observe what would break while maintaining protection.",
+    "required": {
+      "effects": [
+        [
+          "cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+          "you can deliver a CSP that doesn't get enforced."
+        ]
+      ],
+      "parallel": [
+        [
+          "cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+          "Browsers fully support the ability of a site to use both"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D48": {
+    "intent": "comparison",
+    "topic": "docker_compose_file_secrets_vs_swarm_distribution",
+    "question": "How does Docker's Cheat Sheet compare local Compose secrets to Swarm-managed secrets in storage and distribution?",
+    "answer": "Local Compose file-backed secrets are bind mounts. Protect the source files with host permissions and storage encryption because Compose does not encrypt them. Swarm-managed secrets are distributed over mutual TLS and stored in an encrypted Raft log.",
+    "required": {
+      "delivery": [
+        [
+          "cheatsheets/Docker_Security_Cheat_Sheet.md",
+          "For local Docker Compose, [file-backed secrets are bind mounts]"
+        ]
+      ]
+    },
+    "supporting": {}
+  },
+  "D49": {
+    "intent": "comparison",
+    "topic": "authorized_id_list_vs_data_layer_filter",
+    "question": "How do the Authorization Decisions and Output Handling patterns of retrieving authorized identifiers and applying an authorization filter differ, and what does a truncated identifier result mean?",
+    "answer": "With identifiers, constrain retrieval to the returned authorized IDs plus tenant and business predicates. A truncated list can be displayed as partial when each returned item is guaranteed permitted, but it cannot prove completeness. With a filter, apply the policy predicate in the data layer with a compatible adapter.",
+    "required": {
+      "ids": [
+        [
+          "cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md",
+          "The PDP returns identifiers that the subject may access"
+        ]
+      ],
+      "truncation": [
+        [
+          "cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md",
+          "A truncated authorized subset can be displayed as partial",
+          "partial-guarantee",
+          "when the API guarantees each returned item is permitted"
+        ]
+      ],
+      "filter": [
+        [
+          "cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md",
+          "The PDP returns a predicate or query plan that the data layer enforces"
+        ]
+      ]
+    },
+    "supporting": {
+      "intersect-business-predicates": [
+        [
+          "cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md",
+          "Combine authorization restrictions with application and tenant predicates using logical AND."
+        ]
+      ]
+    }
+  },
+  "D50": {
+    "intent": "comparison",
+    "topic": "npm_ci_vs_install_lockfile_reproducibility",
+    "question": "What differences between npm install and npm ci explain the NPM Cheat Sheet's choice for deterministic CI builds, especially when the manifest and lockfile disagree?",
+    "answer": "npm ci installs from the lockfile and fails when it disagrees with the manifest. npm install can select different versions based on the manifest. Use npm ci in CI for reproducible dependency installation.",
+    "required": {
+      "repro": [
+        [
+          "cheatsheets/NPM_Security_Cheat_Sheet.md",
+          "When they detect an inconsistency between the project’s `package.json` and the lockfile"
+        ],
+        [
+          "cheatsheets/NPM_Security_Cheat_Sheet.md",
+          "Any inconsistency will abort the installation."
+        ],
+        [
+          "cheatsheets/NPM_Security_Cheat_Sheet.md",
+          "If you’re using npm run `npm ci`."
+        ]
+      ]
+    },
+    "supporting": {
+      "lockfile-pinning-rationale": [
+        [
+          "cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.md",
+          "This is commonly accomplished using lockfiles such as the package-lock.json file used by npm."
+        ]
+      ],
+      "container-ci-example": [
+        [
+          "cheatsheets/NodeJS_Docker_Cheat_Sheet.md",
+          "Enforce deterministic builds with `npm ci`."
+        ]
+      ]
+    }
+  }
+}

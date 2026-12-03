@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from functools import partial
 from hashlib import sha256
+from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter, sleep
 from uuid import UUID, uuid4
@@ -19,17 +20,29 @@ from app.cache import plan_cache
 from app.classifier.classifier import _classifier_chain, classify
 from app.config import Settings
 from app.ingestion.corpus import CORPORA
-from app.ingestion.ingest import COLLECTION, MODEL_REVISION, existing_point_ids
+from app.ingestion.ingest import (
+    COLLECTION,
+    MODEL_ID,
+    MODEL_REVISION,
+    existing_point_ids,
+)
 from app.llm.generator import (
     CITATION,
     INSUFFICIENT_CONTEXT,
     _generation_chain,
     generate_answer,
 )
-from app.llm.llm_router import GEMINI_MODEL
+from app.llm.llm_router import (
+    GEMINI_ATTEMPTS,
+    GEMINI_MODEL,
+    GROQ_RETRIES,
+    REQUEST_TIMEOUT,
+    Provider,
+)
 from app.models.plan import Plan, QueryType, SearchMode
 from app.models.query import QueryRequest
 from app.observability.tracing import (
+    PRICES,
     capture_observations,
     create_client,
     flush,
@@ -39,6 +52,7 @@ from app.observability.tracing import (
 from app.planning.planner import _planner_chain, decide_plan
 from app.retriever.retriever import execute_plan
 from eval.metrics import retrieval_scores
+from eval.run_evidence import collection_snapshot, retrieval_runtime, retrieval_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = Path(__file__).with_name("test_questions.yaml")
@@ -129,7 +143,7 @@ def static_plan() -> Plan:
 
 
 def execute(
-    item: Question, system: str, provider: str, namespace: str, client=None
+    item: Question, system: str, provider: Provider | None, namespace: str, client=None
 ) -> dict:
     start = perf_counter()
     output = {
@@ -156,27 +170,29 @@ def execute(
                         plan = decide_plan(kind, query, provider=provider)
                 else:
                     stage = "plan_cache"
-                    with observe(stage):
+                    with observe(stage) as cache:
                         plan, hit = plan_cache.get_or_create_plan(
                             kind,
                             query,
                             namespace=namespace,
                             planner=partial(decide_plan, provider=provider),
                         )
+                        cache.metadata["cache_hit"] = hit
                     output["cache_hit"] = hit
 
             output["plan"] = plan.model_dump(mode="json")
             stage = "retrieval"
-            with observe(stage):
+            with observe(stage, as_type="retriever"):
                 documents = execute_plan(plan, query)
-            output["chunks"] = [doc.metadata["chunk_id"] for doc in documents]
-            output["retrieved_sources"] = [
-                {
-                    key: doc.metadata[key]
-                    for key in ("source", "file", "section_title", "chunk_id")
-                }
-                for doc in documents
-            ]
+                sources_retrieved = [
+                    {
+                        key: doc.metadata[key]
+                        for key in ("source", "file", "section_title", "chunk_id")
+                    }
+                    for doc in documents
+                ]
+            output["retrieved_sources"] = sources_retrieved
+            output["chunks"] = [entry["chunk_id"] for entry in sources_retrieved]
             stage = "generation"
             with observe(stage):
                 answer, sources = generate_answer(query, documents, provider=provider)
@@ -209,6 +225,23 @@ def execute(
             "source_coverage": len(sources & by_file) / len(sources),
         }
     return output
+
+
+def token_counts(
+    records: list[dict], reserve: int = 2000
+) -> tuple[int | None, int, int]:
+    totals = [record["usage"].get("total") for record in records]
+    known = sum(count for count in totals if count is not None)
+    missing = sum(
+        coverage["expected"] - coverage["known"]
+        if (coverage := record["metadata"].get("usage_coverage", {}).get("total"))
+        else total is None
+        for record, total in zip(records, totals, strict=True)
+    )
+    reported = (
+        known if not records or any(count is not None for count in totals) else None
+    )
+    return reported, missing, known + missing * reserve
 
 
 def atomic_json(path: Path, value) -> None:
@@ -318,6 +351,16 @@ def file_hash(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
 
+def retrieval_snapshot(settings: Settings) -> dict:
+    client = QdrantClient(
+        url=str(settings.qdrant_url), timeout=10, check_compatibility=False
+    )
+    try:
+        return collection_snapshot(client, COLLECTION)
+    finally:
+        client.close()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Benchmark the frozen evaluation dataset."
@@ -327,7 +370,9 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=20261130)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--mode", choices=("cold", "cold-warm"), default="cold-warm")
-    parser.add_argument("--provider", choices=("groq", "gemini"), default="groq")
+    parser.add_argument(
+        "--provider", choices=("groq", "gemini", "auto"), default="groq"
+    )
     parser.add_argument("--tokens-per-minute", type=int, default=7100)
     parser.add_argument("--minimum-interval", type=float, default=3.0)
     parser.add_argument("--resume", action="store_true")
@@ -340,7 +385,18 @@ def main() -> int:
     if len(args.systems) != len(set(args.systems)):
         parser.error("Each system may be selected once.")
     settings = Settings()
-    model = settings.groq_model if args.provider == "groq" else GEMINI_MODEL
+    provider = None if args.provider == "auto" else args.provider
+    models = {}
+    if provider != "groq":
+        models["gemini"] = GEMINI_MODEL
+    if provider == "groq" or (
+        provider is None
+        and settings.groq_api_key
+        and settings.groq_api_key.get_secret_value().strip()
+        and settings.groq_model
+    ):
+        models["groq"] = settings.groq_model
+    model = models["groq" if provider == "groq" else "gemini"]
     questions = load_dataset()
     schedule = build_schedule(
         questions, args.systems, args.seed, args.repetitions, args.mode
@@ -348,18 +404,33 @@ def main() -> int:
     code = sorted(ROOT.glob("app/**/*.py")) + [
         Path(__file__),
         Path(__file__).with_name("metrics.py"),
+        Path(__file__).with_name("run_evidence.py"),
         ROOT / "uv.lock",
     ]
     config = {
+        "instrumentation_version": 2,
         "dataset_sha256": file_hash(DATASET),
         "code_sha256": sha256(
             "".join(file_hash(path) for path in code).encode()
         ).hexdigest(),
         "fingerprint": integrity(settings, questions),
+        "collection_snapshot": retrieval_snapshot(settings),
+        "retrieval_settings": retrieval_settings(static_plan()),
+        "embedding_model": MODEL_ID,
         "embedding_revision": MODEL_REVISION,
         "corpus_revisions": {corpus.source: corpus.revision for corpus in CORPORA},
         "provider": args.provider,
         "model": model,
+        "provider_models": models,
+        "provider_transport": {
+            "timeout_seconds": REQUEST_TIMEOUT,
+            **({"gemini_max_attempts": GEMINI_ATTEMPTS} if "gemini" in models else {}),
+            **({"groq_max_retries": GROQ_RETRIES} if "groq" in models else {}),
+        },
+        "price_usd_per_million": {
+            key: list(PRICES[key]) for key in models.values() if key in PRICES
+        },
+        "unreported_attempt_token_reserve": 2000,
         "systems": list(args.systems),
         "schedule": schedule,
         "seed": args.seed,
@@ -369,7 +440,17 @@ def main() -> int:
         "minimum_interval": args.minimum_interval,
         "trace": args.trace,
         "runtime": {
-            "python": platform.python_version(),
+            **retrieval_runtime(),
+            **{
+                name: version(name)
+                for name in (
+                    "google-genai",
+                    "groq",
+                    "langchain-google-genai",
+                    "langchain-groq",
+                    "redis",
+                )
+            },
             "platform": platform.platform(),
             "processor": platform.processor(),
             "logical_cpus": os.cpu_count(),
@@ -391,16 +472,16 @@ def main() -> int:
             raise ValueError("The retrieval warmup returned no documents.")
         checkpoint["warmups_ms"].append(round((perf_counter() - warmup) * 1000, 2))
         if set(args.systems) & {"dynamic", "pretrieve"}:
-            _classifier_chain(args.provider)
-            _planner_chain(args.provider)
-        _generation_chain(args.provider)
+            _classifier_chain(provider)
+            _planner_chain(provider)
+        _generation_chain(provider)
         by_id = {item.id: item for item in questions}
         for job in schedule[len(checkpoint["rows"]) :]:
             started = perf_counter()
             row = execute(
                 by_id[job["id"]],
                 job["system"],
-                args.provider,
+                provider,
                 namespace(checkpoint["run_id"], job["rep"]),
                 client,
             )
@@ -412,10 +493,13 @@ def main() -> int:
                 for record in row["observations"]
                 if record["type"] == "generation"
             ]
-            tokens = sum(record["usage"].get("total", 0) for record in generations)
+            tokens, missing, paced_tokens = token_counts(
+                generations, config["unreported_attempt_token_reserve"]
+            )
             print(
                 f"{len(checkpoint['rows'])}/{len(schedule)} {job['phase']} {job['system']} {job['id']} "
-                f"{row['latency_ms']:.0f} ms, {tokens} reported tokens, {row['failure'] or 'success'}",
+                f"{row['latency_ms']:.0f} ms, {tokens if tokens is not None else 'unknown'} reported tokens, "
+                f"{missing} missing attempt totals, {row['failure'] or 'success'}",
                 flush=True,
             )
             if row["failure"] and any(
@@ -426,9 +510,6 @@ def main() -> int:
                     flush=True,
                 )
                 return 75
-            paced_tokens = sum(
-                record["usage"].get("total", 2000) for record in generations
-            )
             interval = max(
                 args.minimum_interval, paced_tokens * 60 / args.tokens_per_minute
             )
@@ -438,6 +519,8 @@ def main() -> int:
             flush(client)
         if redis.mget(production_keys) != production:
             raise RuntimeError("Production plan keys changed during the benchmark.")
+        if retrieval_snapshot(settings) != config["collection_snapshot"]:
+            raise RuntimeError("Qdrant collection changed during the benchmark.")
     return 0
 
 

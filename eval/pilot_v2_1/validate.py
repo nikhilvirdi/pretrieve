@@ -15,7 +15,7 @@ import yaml
 from langchain_core.documents import Document
 
 from eval.evidence_mapping import digest, map_result, pinned_reader, verify_mapping
-from eval.evidence_metrics import evaluate
+from eval.evidence_metrics import evaluate_legacy as evaluate
 from eval.evidence_schema import ChunkManifest, Dataset
 from eval.pilot_v2_1.pool import METHODS, ROOT, cache_source
 from eval.run_evidence import json_bytes, latency_summary
@@ -437,11 +437,13 @@ def run_benchmark(pools, dataset, clauses, ranked, wrong_branch):
 def stable_dataset(dataset):
     data = dataset.model_dump(mode="json")
     for question in data["queries"].values():
+        question.pop("required_conditions")
         question["irrelevant_clauses"].sort()
         question["irrelevant_chunks"].sort()
         for members in question["aspects"].values():
             members.sort()
         for group in question["groups"].values():
+            group.pop("authority_sources")
             for alternative in group["alternatives"]:
                 alternative["content"].sort()
                 alternative["conditions"].sort()
