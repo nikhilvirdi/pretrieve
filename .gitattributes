@@ -1,0 +1,3 @@
+# Preserve the pinned upstream bytes, including original line endings.
+/data/corpus/** -text
+/app/lexical/tokenizer-LICENSE.txt -text
