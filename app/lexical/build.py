@@ -1,19 +1,18 @@
-"""Build the serving index from local pinned Git blobs and tokenizer assets."""
+"""Build the serving index from the bundled corpus and pinned tokenizer assets."""
 
 import argparse
 import os
-import subprocess
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import asdict
 from functools import cache
 from hashlib import sha256
 from importlib.metadata import version
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from app.ingestion.corpus import CORPORA, CORPUS_ROOT, discover_files
+from app.ingestion.corpus import CORPORA, CORPUS_ROOT, pinned_sources
 from app.lexical.artifact import INDEX_MEMBER, MANIFEST_MEMBER, canonical_json
 from app.lexical.chunking import structured_passages
 from app.lexical.models import (
@@ -26,8 +25,6 @@ from app.lexical.models import (
     Manifest,
     Parent,
     RetrievalConfig,
-    SourceFile,
-    is_source_path,
 )
 from app.lexical.ranking import term_statistics
 from app.lexical.retrieval import LexicalRetriever
@@ -45,59 +42,6 @@ TOKENIZER_DIR = (
     / "snapshots"
     / TOKENIZER_REVISION
 )
-SOURCE_COUNTS = {"asvs": 20, "cheatsheets": 142}
-
-
-def git(root: Path, *args: str) -> bytes:
-    return subprocess.check_output(
-        ["git", "--no-optional-locks", "-C", str(root), *args],
-        timeout=20,
-        stderr=subprocess.PIPE,
-        env=os.environ | {"GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
-    )
-
-
-def pinned_sources(
-    root: Path,
-) -> tuple[list[tuple[DocumentRef, str]], list[SourceFile], dict[str, bytes]]:
-    sources, files, notices = [], [], {}
-    for corpus in CORPORA:
-        directory = root / corpus.source
-        if git(directory, "rev-parse", "HEAD").decode().strip() != corpus.revision:
-            raise ValueError(f"Unexpected {corpus.source} corpus revision.")
-        entries = git(
-            directory, "ls-tree", "-rz", corpus.revision, "--", corpus.markdown_root
-        )
-        pinned = []
-        for entry in entries.split(b"\0"):
-            if not entry:
-                continue
-            header, name = entry.split(b"\t", 1)
-            path = name.decode("utf-8")
-            if is_source_path(path, corpus.source):
-                if header.split()[0] not in {b"100644", b"100755"}:
-                    raise ValueError(
-                        "A selected corpus path is not a regular Git blob."
-                    )
-                pinned.append(path)
-        discovered, _ = discover_files(directory, corpus)
-        selected = [file.relative_to(directory).as_posix() for file in discovered]
-        if sorted(pinned) != selected or len(selected) != SOURCE_COUNTS[corpus.source]:
-            raise ValueError(f"Unexpected source file inventory for {corpus.source}.")
-        for path in selected:
-            local = directory.joinpath(*PurePosixPath(path).parts)
-            if local.resolve() != directory.resolve() / path or local.is_symlink():
-                raise ValueError("Invalid selected corpus path.")
-            raw = git(directory, "show", f"{corpus.revision}:{path}")
-            ref = DocumentRef(source=corpus.source, revision=corpus.revision, path=path)
-            sources.append(
-                (ref, raw.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n"))
-            )
-            files.append(SourceFile(document=ref, sha256=sha256(raw).hexdigest()))
-        notices[f"notices/{corpus.source}-LICENSE.md"] = git(
-            directory, "show", f"{corpus.revision}:LICENSE.md"
-        )
-    return sources, files, notices
 
 
 def token_counter(directory: Path) -> Callable[[str], int]:

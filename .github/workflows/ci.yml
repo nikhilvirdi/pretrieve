@@ -41,9 +41,8 @@ jobs:
           uv run --locked ruff format --check .
           uv run --locked python .github/scripts/check_docs.py
 
-      - name: Acquire the pinned corpus and tokenizer
+      - name: Acquire the pinned tokenizer
         run: |
-          uv run --locked python -m app.ingestion.corpus
           uv run --locked --group index-build hf download \
             sentence-transformers/all-MiniLM-L6-v2 README.md config.json tokenizer.json \
             tokenizer_config.json vocab.txt special_tokens_map.json \

@@ -65,7 +65,7 @@ def main() -> int:
     failures = 0
     for name in sorted(set(files.split("\0")) - {""}):
         path = ROOT / name
-        if not path.is_file():
+        if path.is_relative_to(ROOT / "data" / "corpus") or not path.is_file():
             continue
         for number, line in markdown_lines(path):
             links = INLINE_LINK.findall(line) + REFERENCE_LINK.findall(line)

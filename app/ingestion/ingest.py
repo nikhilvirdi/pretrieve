@@ -29,7 +29,7 @@ from app.ingestion.corpus import (
     Corpus,
     CorpusError,
     discover_files,
-    verify_checkout,
+    pinned_sources,
 )
 from app.request_limits import check_deadline
 
@@ -332,8 +332,7 @@ def main() -> int:
     start = perf_counter()
     stage = "corpus"
     try:
-        for corpus in CORPORA:
-            verify_checkout(CORPUS_ROOT / corpus.source, corpus)
+        pinned_sources(CORPUS_ROOT)
         stage = "embedding_model"
         embeddings = load_embeddings(args.batch_size)
         token_limit = embeddings.max_sequence_length - embeddings.special_tokens
