@@ -24,6 +24,8 @@ RUN apt-get update \
 COPY --from=dependencies /srv/pretrieve/.venv/ ./.venv/
 COPY app/ ./app/
 COPY build/lexical/pretrieve-v1.zip ./build/lexical/pretrieve-v1.zip
+# Set the file mode after COPY so new parent directories stay searchable.
+RUN chmod 0444 ./build/lexical/pretrieve-v1.zip
 
 USER 10001:10001
 EXPOSE 8000

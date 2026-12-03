@@ -19,11 +19,16 @@ from langchain_core.runnables import RunnableLambda
 from app.llm import provider
 from app.llm.answer import AnswerDraft
 from app.main import app
+from app.serving_config import ServingSettings
 
 
 def main() -> None:
     assert os.getuid() == 10001
     assert socket.if_nameindex() == [(1, "lo")]
+    index_path = ServingSettings().lexical_index_path
+    assert os.access(index_path, os.R_OK), (
+        f"UID {os.getuid()} cannot read the packaged lexical index at {index_path}."
+    )
     assert shutil.which("git") is None
     assert not any(
         Path(name).exists()
