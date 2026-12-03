@@ -32,5 +32,8 @@ pytorch_model*.bin
 *.log
 *.tmp
 /tmp/
+/research-snapshots/
+/release-staging/
+/audit-reports/
 
 /RESEARCH.md

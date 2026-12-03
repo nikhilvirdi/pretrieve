@@ -16,6 +16,7 @@ from app.ingestion.ingest import (
     load_embeddings,
 )
 from app.models.plan import Plan, SearchMode
+from app.request_limits import QueryDeadlineExceeded, check_deadline, query_budget
 
 MMR_FETCH_K = 20
 MMR_DIVERSITY = 0.5
@@ -32,7 +33,7 @@ class QueryTooLongError(ValueError):
 
 @cache
 def _embeddings() -> CorpusEmbeddings:
-    return load_embeddings(32)
+    return load_embeddings(32, local_only=query_budget.get() is not None)
 
 
 @cache
@@ -70,6 +71,37 @@ def _resources() -> QdrantVectorStore:
         raise
 
 
+def validate_query_tokens(query: str) -> CorpusEmbeddings:
+    budget = query_budget.get()
+    acquired = (
+        _RESOURCE_LOCK.acquire(timeout=budget.remaining())
+        if budget
+        else _RESOURCE_LOCK.acquire()
+    )
+    if not acquired:
+        raise QueryDeadlineExceeded(
+            "The query deadline expired during model initialization."
+        )
+    try:
+        check_deadline()
+        embeddings = _embeddings()
+    except QueryDeadlineExceeded:
+        raise
+    except Exception:
+        raise RetrievalError("The retrieval model is unavailable.") from None
+    finally:
+        _RESOURCE_LOCK.release()
+    check_deadline()
+    if (
+        embeddings.token_count(query) + embeddings.special_tokens
+        > embeddings.max_sequence_length
+    ):
+        raise QueryTooLongError(
+            "Question exceeds the embedding model's 256-token limit."
+        )
+    return embeddings
+
+
 def execute_plan(plan: Plan, query: str) -> list[Document]:
     plan = Plan.model_validate(plan)
     if plan.search_mode is SearchMode.HYBRID:
@@ -83,17 +115,11 @@ def execute_plan(plan: Plan, query: str) -> list[Document]:
         ]
     )
     try:
+        embeddings = validate_query_tokens(query)
         with _RESOURCE_LOCK:
-            embeddings = _embeddings()
-        if (
-            embeddings.token_count(query) + embeddings.special_tokens
-            > embeddings.max_sequence_length
-        ):
-            raise QueryTooLongError(
-                "Question exceeds the embedding model's 256-token limit."
-            )
-        with _RESOURCE_LOCK:
+            check_deadline()
             store = _resources()
+        check_deadline()
         if plan.search_mode is SearchMode.MMR:
             points = store.client.query_points(
                 collection_name=COLLECTION,
@@ -122,7 +148,7 @@ def execute_plan(plan: Plan, query: str) -> list[Document]:
             documents = store.similarity_search(
                 query, k=plan.top_k, filter=source_filter
             )
-    except QueryTooLongError:
+    except (QueryTooLongError, QueryDeadlineExceeded):
         raise
     except Exception:
         raise RetrievalError("Document retrieval failed.") from None

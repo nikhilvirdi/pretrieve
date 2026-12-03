@@ -6,7 +6,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 from langsmith import tracing_context
 
-from app.config import Settings
+from app.config import InferenceProfile, Settings
 from app.llm.llm_router import (
     ClassificationError,
     Provider,
@@ -14,6 +14,7 @@ from app.llm.llm_router import (
     build_router,
 )
 from app.models.plan import QueryType
+from app.request_limits import QueryDeadlineExceeded, inference_profile
 
 LOGGER = logging.getLogger(__name__)
 SYSTEM_PROMPT = """You classify questions about security documentation by their
@@ -53,8 +54,10 @@ PROMPT = ChatPromptTemplate.from_messages(
 @cache
 def _classifier_chain(
     provider: Provider | None = None,
+    *,
+    profile: InferenceProfile | None = None,
 ) -> Runnable[dict[str, str], RoutedClassification]:
-    return PROMPT | build_router(Settings(), provider=provider)
+    return PROMPT | build_router(profile or Settings(), provider=provider)
 
 
 def classify(query: str, *, provider: Provider | None = None) -> QueryType:
@@ -66,14 +69,19 @@ def classify(query: str, *, provider: Provider | None = None) -> QueryType:
     try:
         # Queries and provider responses stay out of automatic LangChain tracing.
         with tracing_context(enabled=False):
-            chain = _classifier_chain(provider) if provider else _classifier_chain()
+            profile = inference_profile()
+            chain = (
+                _classifier_chain(profile=profile)
+                if profile
+                else _classifier_chain(provider)
+            )
             decision = chain.invoke({"query": query})
     except Exception as error:
         LOGGER.warning(
             "classification_failed",
             extra={"duration_ms": round((perf_counter() - start) * 1000, 2)},
         )
-        if isinstance(error, ClassificationError):
+        if isinstance(error, (ClassificationError, QueryDeadlineExceeded)):
             raise
     else:
         LOGGER.info(

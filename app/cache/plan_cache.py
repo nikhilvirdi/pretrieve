@@ -13,8 +13,10 @@ from redis.retry import Retry
 
 from app.config import Settings
 from app.models.plan import Plan, QueryType, SearchMode
-from app.observability.tracing import observe, record_cache_lookup
+from app.observability.historical import record_cache_lookup
+from app.observability.tracing import observe
 from app.planning.planner import decide_plan
+from app.request_limits import bounded_timeout, check_deadline
 
 LOGGER = logging.getLogger(__name__)
 LOCK_LEASE_SECONDS = 120
@@ -54,6 +56,7 @@ def _key(query_type: QueryType, namespace: str = "plan") -> str:
 
 @contextmanager
 def _redis_operation(query_type: QueryType, operation: str) -> Iterator[None]:
+    check_deadline()
     try:
         yield
     except RedisError:
@@ -75,7 +78,7 @@ def _fill_lock(
         lock = client.lock(
             f"{_key(query_type, namespace)}:lock",
             timeout=LOCK_LEASE_SECONDS,
-            blocking_timeout=LOCK_WAIT_SECONDS,
+            blocking_timeout=bounded_timeout(LOCK_WAIT_SECONDS),
         )
         acquired = lock.acquire(token=token)
     if not acquired:

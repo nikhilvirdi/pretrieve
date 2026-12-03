@@ -1,7 +1,7 @@
 import logging
 from base64 import b64encode
-from collections.abc import Iterator, Sequence
-from contextlib import contextmanager
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from time import perf_counter
@@ -11,51 +11,56 @@ from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, LLMResult
 from langfuse import Langfuse
+from langfuse._client.resource_manager import LangfuseResourceManager
 from opentelemetry.context import Context, attach, detach
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import ReadableSpan, TracerProvider
-from opentelemetry.sdk.util.instrumentation import InstrumentationScope
 
-from app.config import Settings
+from app.observability.privacy import (
+    MARKER,
+    TELEMETRY_HOSTS,
+    TelemetrySession,
+    sanitize_span,
+)
+from app.serving_config import ServingSettings
 
 LOGGER = logging.getLogger(__name__)
-MARKER = "langfuse.observation.metadata.instrumentation"
 # Frozen text-token list-price assumptions for benchmark estimates, in USD per 1M.
 PRICES = {
     "gemini-3.5-flash": (1.50, 0.15, 9.00),
     "openai/gpt-oss-120b": (0.15, 0.075, 0.60),
     "openai/gpt-oss-20b": (0.075, 0.037, 0.30),
 }
+MAX_USAGE_BODY_BYTES = 256 * 1024
 _client: ContextVar[Langfuse | None] = ContextVar("langfuse_client", default=None)
 
 
 class _MetadataExporter(OTLPSpanExporter):
+    def __init__(
+        self,
+        *,
+        sanitizer: Callable[[ReadableSpan], ReadableSpan | None] = sanitize_span,
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+        self.sanitizer = sanitizer
+
     def export(self, spans: Sequence[ReadableSpan]):
-        # The SDK uses the public key for routing in-process. Strip it from OTLP data.
         return super().export(
-            [
-                ReadableSpan(
-                    name=span.name,
-                    context=span.context,
-                    parent=span.parent,
-                    resource=span.resource,
-                    attributes=span.attributes,
-                    status=span.status,
-                    kind=span.kind,
-                    start_time=span.start_time,
-                    end_time=span.end_time,
-                    instrumentation_scope=InstrumentationScope("pretrieve"),
-                )
-                for span in spans
-            ]
+            [safe for span in spans if (safe := self.sanitizer(span)) is not None]
         )
 
 
-def is_configured(settings: Settings) -> bool:
+def is_configured(settings: ServingSettings) -> bool:
+    url = settings.langfuse_host
     return (
         settings.langfuse_tracing_enabled
-        and settings.langfuse_host.scheme == "https"
+        and url.scheme == "https"
+        and url.host in TELEMETRY_HOSTS
+        and url.port in (None, 443)
+        and url.path in (None, "/")
+        and not (url.username or url.password or url.query or url.fragment)
         and bool(
             settings.langfuse_public_key
             and settings.langfuse_public_key.get_secret_value().strip()
@@ -67,35 +72,50 @@ def is_configured(settings: Settings) -> bool:
     )
 
 
-def create_client(settings: Settings) -> Langfuse | None:
+def create_client(
+    settings: ServingSettings,
+    *,
+    sanitizer: Callable[[ReadableSpan], ReadableSpan | None] = sanitize_span,
+) -> Langfuse | None:
     if not is_configured(settings):
+        if settings.langfuse_tracing_enabled:
+            LOGGER.warning("tracing_settings_rejected")
         return None
     try:
         public_key = settings.langfuse_public_key.get_secret_value()
         secret_key = settings.langfuse_secret_key.get_secret_value()
         url = str(settings.langfuse_host).rstrip("/")
         auth = b64encode(f"{public_key}:{secret_key}".encode()).decode("ascii")
-        exporter = _MetadataExporter(
-            endpoint=f"{url}/api/public/otel/v1/traces",
-            headers={
-                "Authorization": f"Basic {auth}",
-                "x-langfuse-ingestion-version": "4",
-            },
-            timeout=5,
-        )
-        return Langfuse(
-            public_key=public_key,
-            secret_key=secret_key,
-            base_url=url,
-            tracer_provider=TracerProvider(
-                resource=Resource({"service.name": "pretrieve"})
-            ),
-            should_export_span=lambda span: (
-                (span.attributes or {}).get(MARKER) == '"pretrieve"'
-            ),
-            span_exporter=exporter,
-            flush_interval=2,
-        )
+        endpoint = f"{url}/api/public/otel/v1/traces"
+        with ExitStack() as pending:
+            session = pending.enter_context(TelemetrySession(endpoint, f"Basic {auth}"))
+            exporter = _MetadataExporter(
+                endpoint=endpoint,
+                sanitizer=sanitizer,
+                headers={
+                    "Authorization": f"Basic {auth}",
+                    "x-langfuse-ingestion-version": "4",
+                },
+                timeout=5,
+                session=session,
+            )
+            pending.callback(exporter.shutdown)
+            provider = TracerProvider(resource=Resource({"service.name": "pretrieve"}))
+            pending.callback(provider.shutdown)
+            client = Langfuse(
+                public_key=public_key,
+                secret_key=secret_key,
+                base_url=url,
+                tracer_provider=provider,
+                should_export_span=lambda span: (
+                    (span.attributes or {}).get(MARKER) == '"pretrieve"'
+                ),
+                span_exporter=exporter,
+                flush_at=32,
+                flush_interval=2,
+            )
+            pending.pop_all()
+            return client
     except Exception:
         LOGGER.warning("tracing_setup_failed")
         return None
@@ -106,6 +126,30 @@ def flush(client: Langfuse) -> None:
         client.flush()
     except Exception:
         LOGGER.warning("tracing_flush_failed")
+
+
+def shutdown(client: Langfuse) -> None:
+    manager = getattr(client, "_resources", None)
+    try:
+        client.shutdown()
+    except Exception:
+        LOGGER.warning("tracing_shutdown_failed")
+    finally:
+        if isinstance(manager, LangfuseResourceManager):
+            # The pinned SDK caches resource managers by public key after shutdown.
+            with manager._lock:
+                for key, current in tuple(manager._instances.items()):
+                    if current is manager:
+                        del manager._instances[key]
+            try:
+                if manager.tracer_provider is not None:
+                    manager.tracer_provider.shutdown()
+            except Exception:
+                LOGGER.warning("tracing_provider_shutdown_failed")
+            try:
+                manager.httpx_client.close()
+            except Exception:
+                LOGGER.warning("tracing_transport_shutdown_failed")
 
 
 @dataclass
@@ -160,10 +204,14 @@ def observe(
                 metadata={"instrumentation": "pretrieve"},
             )
             span = manager.__enter__()
-            observation.trace_id = span.trace_id
         except Exception:
             LOGGER.warning("observation_start_failed")
             manager = None
+        else:
+            try:
+                observation.trace_id = span.trace_id
+            except Exception:
+                LOGGER.warning("observation_identifier_failed")
 
     token = _current.set(observation)
     try:
@@ -232,14 +280,8 @@ def record_query(**metadata) -> None:
         root.metadata.update(metadata)
 
 
-def record_cache_lookup(duration_ms: float, outcome: str) -> None:
-    if (cache := _current.get()) is not None:
-        cache.metadata.setdefault("lookups", []).append(
-            {"latency_ms": round(duration_ms, 2), "outcome": outcome}
-        )
-        cache.metadata["lookup_ms"] = round(
-            cache.metadata.get("lookup_ms", 0) + duration_ms, 2
-        )
+def current_observation() -> Observation | None:
+    return _current.get()
 
 
 def _usage(values, names: tuple[str, str, str, str]) -> dict[str, int]:
@@ -439,14 +481,25 @@ def _response_received(response) -> None:
         if response.has_redirect_location:
             metrics.end_http_attempt(response.status_code, redirect=True)
             return
+        length = response.headers.get("content-length", "").lstrip("0")
+        if (
+            length.isascii()
+            and length.isdigit()
+            and (
+                len(length) > len(str(MAX_USAGE_BODY_BYTES))
+                or int(length) > MAX_USAGE_BODY_BYTES
+            )
+        ):
+            metrics.end_http_attempt(response.status_code)
+            return
         try:
-            response.read()
+            body = response.read()
         except Exception:
             metrics.end_http_attempt(response.status_code, body_error=True)
             raise
         try:
-            data = response.json()
-        except ValueError:
+            data = response.json() if len(body) <= MAX_USAGE_BODY_BYTES else None
+        except (ValueError, RecursionError):
             data = None
         metrics.end_http_attempt(
             response.status_code,

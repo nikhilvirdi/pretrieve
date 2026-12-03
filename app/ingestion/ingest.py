@@ -31,6 +31,7 @@ from app.ingestion.corpus import (
     discover_files,
     verify_checkout,
 )
+from app.request_limits import check_deadline
 
 MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
@@ -64,6 +65,11 @@ def validate_vectors(vectors: list[list[float]], expected_count: int) -> None:
 
 
 class CorpusEmbeddings(HuggingFaceEmbeddings):
+    def embed_query(self, text: str) -> list[float]:
+        vector = super().embed_query(text)
+        check_deadline()
+        return vector
+
     @property
     def max_sequence_length(self) -> int:
         return self._client.max_seq_length
@@ -94,7 +100,7 @@ class CorpusEmbeddings(HuggingFaceEmbeddings):
         return vectors
 
 
-def load_embeddings(batch_size: int) -> CorpusEmbeddings:
+def load_embeddings(batch_size: int, *, local_only: bool = False) -> CorpusEmbeddings:
     embeddings = CorpusEmbeddings(
         model_name=MODEL_ID,
         cache_folder=str(MODEL_CACHE),
@@ -103,6 +109,7 @@ def load_embeddings(batch_size: int) -> CorpusEmbeddings:
             "revision": MODEL_REVISION,
             "trust_remote_code": False,
             "token": False,
+            "local_files_only": local_only,
             "model_kwargs": {"use_safetensors": True},
         },
         encode_kwargs={"batch_size": batch_size, "normalize_embeddings": True},

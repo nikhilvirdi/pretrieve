@@ -6,7 +6,8 @@ from app.classifier.classifier import classify
 from app.llm.generator import generate_answer
 from app.models.query import QueryRequest, QueryResponse
 from app.observability.tracing import observe, record_query
-from app.retriever.retriever import execute_plan
+from app.request_limits import check_deadline, query_budget
+from app.retriever.retriever import RetrievalError, execute_plan, validate_query_tokens
 
 LOGGER = logging.getLogger(__name__)
 
@@ -14,12 +15,19 @@ LOGGER = logging.getLogger(__name__)
 def run_query(question: str) -> QueryResponse:
     query = QueryRequest(question=question).question
     started = perf_counter()
-    stage = "classification"
+    stage = "validation"
     try:
+        if budget := query_budget.get():
+            if budget.inference is None:
+                raise RetrievalError("Inference is not configured.")
+            validate_query_tokens(query)
+        check_deadline()
+        stage = "classification"
         with observe("classification"):
             query_type = classify(query)
         record_query(query_type=query_type.value)
         classified_at = perf_counter()
+        check_deadline()
         stage = "plan_cache"
         with observe("plan_cache") as cache:
             plan, hit = get_or_create_plan(query_type, query)
@@ -31,12 +39,14 @@ def run_query(question: str) -> QueryResponse:
             search_mode=plan.search_mode.value,
         )
         planned_at = perf_counter()
+        check_deadline()
         stage = "retrieval"
         with observe("retrieval", as_type="retriever") as retrieval:
             documents = execute_plan(plan, query)
             retrieval.metadata["retrieved_chunks"] = len(documents)
         record_query(retrieved_chunks=len(documents))
         retrieved_at = perf_counter()
+        check_deadline()
         stage = "generation"
         with observe("generation"):
             answer, sources = generate_answer(query, documents)

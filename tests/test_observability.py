@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from threading import Barrier
+from time import monotonic
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -12,7 +13,15 @@ from langchain_core.documents import Document
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import ReadableSpan
 from opentelemetry.sdk.trace.export import SpanExportResult
+from opentelemetry.trace import Status, StatusCode
+from requests import Request as WireRequest
+from requests import Response as WireResponse
+from requests import Session
+from requests.adapters import BaseAdapter
+from requests.exceptions import ContentDecodingError
 from starlette.testclient import TestClient
 
 from app import main
@@ -21,8 +30,11 @@ from app.classifier import classifier
 from app.config import Settings
 from app.llm import generator, llm_router
 from app.models.plan import Classification, Plan, PlanDecision, QueryType, SearchMode
-from app.observability import tracing
+from app.observability import historical, tracing
+from app.observability.privacy import MARKER, METADATA, PREFIX, TelemetrySession
+from app.pipeline import run_query
 from app.planning import planner
+from app.request_limits import QueryBudget, query_budget
 
 PRIVATE = "sensitive-test-data"
 PLAN = Plan(
@@ -37,6 +49,7 @@ PLAN = Plan(
 @pytest.fixture
 def telemetry(monkeypatch):
     spans = []
+    monkeypatch.setenv("LANGFUSE_TRACING_ENABLED", "true")
     monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", f"test-public-{uuid4()}")
     monkeypatch.setenv("LANGFUSE_SECRET_KEY", "test-secret")
 
@@ -45,7 +58,7 @@ def telemetry(monkeypatch):
         return SpanExportResult.SUCCESS
 
     monkeypatch.setattr(tracing.OTLPSpanExporter, "export", export)
-    client = tracing.create_client(Settings())
+    client = historical.create_client(Settings())
     assert client is not None
     yield client, spans
     client.shutdown()
@@ -65,6 +78,7 @@ def test_disabled_or_missing_configuration(monkeypatch, key):
     # Environment fields are reset by the test fixtures, including the real keys.
     monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "test-public")
     monkeypatch.setenv("LANGFUSE_SECRET_KEY", "test-secret")
+    monkeypatch.setenv("LANGFUSE_TRACING_ENABLED", "true")
     if key is None:
         monkeypatch.setenv("LANGFUSE_TRACING_ENABLED", "false")
     else:
@@ -73,6 +87,145 @@ def test_disabled_or_missing_configuration(monkeypatch, key):
     monkeypatch.setattr(tracing, "Langfuse", factory)
     assert tracing.create_client(Settings()) is None
     factory.assert_not_called()
+
+
+def test_credentials_alone_do_not_enable_export(monkeypatch):
+    factory = Mock()
+    monkeypatch.setattr(tracing, "Langfuse", factory)
+    assert (
+        tracing.create_client(
+            Settings(langfuse_public_key="fixture", langfuse_secret_key="fixture")
+        )
+        is None
+    )
+    factory.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "host",
+    [
+        "http://cloud.langfuse.com",
+        "https://cloud.langfuse.com.evil.example",
+        "https://cloud.langfuse.com:8443",
+        "https://cloud.langfuse.com/?private=true",
+        "https://cloud.langfuse.com/other",
+        "https://user:fixture@cloud.langfuse.com",
+    ],
+)
+def test_unapproved_destination_never_builds_client(monkeypatch, host):
+    factory = Mock()
+    monkeypatch.setattr(tracing, "Langfuse", factory)
+    settings = Settings(
+        langfuse_public_key="fixture-public",
+        langfuse_secret_key="fixture-secret",
+        langfuse_tracing_enabled=True,
+        langfuse_host=host,
+    )
+    assert tracing.create_client(settings) is None
+    factory.assert_not_called()
+
+
+def test_export_strips_unknown_and_sensitive_values_at_boundary(monkeypatch):
+    captured = []
+    monkeypatch.setattr(
+        tracing.OTLPSpanExporter, "export", lambda _, spans: captured.extend(spans)
+    )
+    exporter = tracing._MetadataExporter(
+        endpoint="https://cloud.langfuse.com/api/public/otel/v1/traces"
+    )
+    marked = ReadableSpan(
+        name="query",
+        attributes={
+            MARKER: '"pretrieve"',
+            f"{PREFIX}input": PRIVATE,
+            f"{PREFIX}output": PRIVATE,
+            f"{PREFIX}status_message": PRIVATE,
+            f"{METADATA}arbitrary": json.dumps(PRIVATE),
+            f"{METADATA}provider": json.dumps(PRIVATE),
+            f"{METADATA}http_attempts": json.dumps(
+                [{"http_status": 429, "duration_ms": 1.2, "header": PRIVATE}]
+            ),
+            f"{METADATA}request_id": json.dumps("a" * 32),
+            f"{METADATA}retrieved_chunks": json.dumps(3),
+        },
+        status=Status(StatusCode.ERROR, PRIVATE),
+        resource=Resource({"local.path": PRIVATE}),
+    )
+    try:
+        exporter.export(
+            [
+                marked,
+                ReadableSpan(name=PRIVATE, attributes={MARKER: '"pretrieve"'}),
+                ReadableSpan(name="plan_cache", attributes={MARKER: '"pretrieve"'}),
+                ReadableSpan(name="query"),
+            ]
+        )
+    finally:
+        exporter.shutdown()
+    (safe,) = captured
+    assert PRIVATE not in safe.to_json()
+    assert safe.status.status_code is StatusCode.ERROR
+    assert safe.resource.attributes == {"service.name": "pretrieve"}
+    assert metadata(safe)["http_attempts"] == [{"http_status": 429, "duration_ms": 1.2}]
+    assert metadata(safe)["retrieved_chunks"] == 3
+    assert metadata(safe)["request_id"] == "a" * 32
+
+
+def test_telemetry_transport_pins_origin_and_discards_ambient_headers(monkeypatch):
+    send = Mock()
+    monkeypatch.setattr(Session, "send", send)
+    url = "https://cloud.langfuse.com/api/public/otel/v1/traces"
+    with TelemetrySession(url, "test-auth") as transport:
+        prepared = WireRequest(
+            "POST",
+            url,
+            data=b"fixture",
+            headers={"Cookie": PRIVATE, "X-Unknown": PRIVATE},
+        ).prepare()
+        transport.send(
+            prepared, allow_redirects=True, proxies={"https": PRIVATE}, verify=False
+        )
+        with pytest.raises(ValueError):
+            transport.send(
+                WireRequest("POST", "https://other.example/", data=b"fixture").prepare()
+            )
+    send.assert_called_once()
+    assert send.call_args.kwargs == {
+        "allow_redirects": False,
+        "proxies": {},
+        "verify": True,
+        "cert": None,
+    }
+    assert prepared.headers["Authorization"] == "test-auth"
+    assert prepared.headers["Accept-Encoding"] == "gzip, deflate"
+    assert prepared.headers["Content-Length"] == "7"
+    assert all(PRIVATE not in value for value in prepared.headers.values())
+
+
+def test_telemetry_transport_closes_zstandard_response_before_body_read():
+    url = "https://cloud.langfuse.com/api/public/otel/v1/traces"
+    raw = Mock()
+    response = WireResponse()
+    response.status_code = 200
+    response.headers["Content-Encoding"] = "gzip, Zstd"
+    response.raw = raw
+
+    class FixtureAdapter(BaseAdapter):
+        def send(self, request, **_kwargs):
+            assert request.headers["Accept-Encoding"] == "gzip, deflate"
+            return response
+
+        def close(self):
+            pass
+
+    with TelemetrySession(url, "test-auth") as transport:
+        transport.mount("https://", FixtureAdapter())
+        with pytest.raises(ContentDecodingError):
+            transport.post(url, data=b"fixture")
+
+    raw.close.assert_called_once()
+    raw.stream.assert_not_called()
+    raw.read.assert_not_called()
 
 
 @pytest.fixture
@@ -98,6 +251,9 @@ def pipeline(monkeypatch):
         ]
 
     monkeypatch.setattr("app.pipeline.execute_plan", retrieve)
+    monkeypatch.setattr("app.pipeline.validate_query_tokens", Mock())
+    monkeypatch.setenv("INFERENCE_PROVIDER", "gemini")
+    monkeypatch.setenv("INFERENCE_FALLBACK_PROVIDER", "groq")
     monkeypatch.setenv("GEMINI_API_KEY", "fake-gemini-secret")
     monkeypatch.setenv("GROQ_API_KEY", "fake-groq-secret")
     monkeypatch.setenv("GROQ_MODEL", "openai/gpt-oss-120b")
@@ -183,21 +339,18 @@ def test_request_traces_have_stages_usage_and_no_sensitive_content(
         llm_router, "ChatGoogleGenerativeAI", model("gemini", fail=True)
     )
     monkeypatch.setattr(llm_router, "ChatGroq", model("groq"))
-    with TestClient(main.app) as http:
-        assert (
-            http.post("/query", json={"question": f"{PRIVATE} miss"}).json()[
-                "cache_hit"
-            ]
-            is False
-        )
-        assert (
-            http.post("/query", json={"question": f"{PRIVATE} hit"}).json()["cache_hit"]
-            is True
-        )
-        assert (
-            http.post("/query", json={"question": " ", "secret": PRIVATE}).status_code
-            == 422
-        )
+    for expected in (False, True):
+        budget = QueryBudget(monotonic() + 30, Settings().inference_profile())
+        token = query_budget.set(budget)
+        try:
+            with tracing.query_trace(client) as root:
+                assert run_query(f"{PRIVATE} query").cache_hit is expected
+                root.metadata["http_status"] = 200
+        finally:
+            query_budget.reset(token)
+    with tracing.query_trace(client) as root:
+        root.failure = "invalid_request"
+        root.metadata["http_status"] = 422
     client.flush()
 
     roots = [span for span in spans if span.name == "query"]
@@ -298,7 +451,7 @@ def test_concurrent_traces_keep_their_own_children(telemetry):
         assert child.parent.span_id == root.context.span_id
 
 
-def test_telemetry_errors_do_not_change_successful_request(monkeypatch):
+def test_telemetry_errors_do_not_change_successful_request(monkeypatch, serving):
     client = Mock()
 
     @contextmanager
@@ -307,22 +460,81 @@ def test_telemetry_errors_do_not_change_successful_request(monkeypatch):
         yield
 
     client.start_as_current_observation.side_effect = unavailable
-    client.flush.side_effect = RuntimeError(PRIVATE)
+    client.shutdown.side_effect = RuntimeError(PRIVATE)
     monkeypatch.setattr(main, "create_client", lambda _settings: client)
-    monkeypatch.setattr(
-        main,
-        "run_query",
-        Mock(
-            return_value={
-                "answer": "ok",
-                "query_type": "policy",
-                "cache_hit": True,
-                "plan": PLAN,
-                "sources": [],
-                "latency_ms": 1,
-            }
-        ),
-    )
     with TestClient(main.app) as http:
-        assert http.post("/query", json={"question": PRIVATE}).status_code == 200
-    client.flush.assert_called_once()
+        assert (
+            http.post("/v2/query", json={"question": f"control {PRIVATE}"}).status_code
+            == 200
+        )
+    client.shutdown.assert_called_once()
+    serving.assert_called_once()
+
+
+def test_static_spans_keep_metadata_only_across_repeated_lifespans(
+    monkeypatch, serving
+):
+    spans = []
+    monkeypatch.setenv("LANGFUSE_TRACING_ENABLED", "true")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", f"test-public-{uuid4()}")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "test-secret")
+    serving.return_value = generator.GeneratedAnswer(PRIVATE, ("S1",), False)
+
+    def export(_exporter, batch):
+        spans.extend(batch)
+        return SpanExportResult.SUCCESS
+
+    monkeypatch.setattr(tracing.OTLPSpanExporter, "export", export)
+    for i in range(2):
+        with TestClient(main.app) as http:
+            answer = http.post("/v2/query", json={"question": f"control {PRIVATE}"})
+            assert answer.json()["answer"] == PRIVATE
+            assert (
+                http.post(
+                    "/v2/query", json={"question": " ", "extra": PRIVATE}
+                ).status_code
+                == 422
+            )
+        assert len([span for span in spans if span.name == "query"]) == 2 * (i + 1)
+
+    assert {span.name for span in spans} == {"query", "retrieval", "generation"}
+    assert all(PRIVATE not in span.to_json() for span in spans)
+    retrieval = next(span for span in spans if span.name == "retrieval")
+    assert metadata(retrieval)["returned_context_tokens"] == 900
+    assert metadata(retrieval)["candidate_ranking_ms"] >= 0
+    assert metadata(retrieval)["parent_selection_ms"] >= 0
+    roots = [metadata(span) for span in spans if span.name == "query"]
+    assert sum(row.get("validated") is True for row in roots) == 2
+    assert sum(row.get("validated") is False for row in roots) == 2
+
+
+def test_partial_telemetry_setup_closes_exporter(monkeypatch):
+    monkeypatch.setenv("LANGFUSE_TRACING_ENABLED", "true")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "fixture-public")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "fixture-secret")
+    exporter = Mock()
+    monkeypatch.setattr(tracing, "_MetadataExporter", Mock(return_value=exporter))
+    monkeypatch.setattr(
+        tracing, "Langfuse", Mock(side_effect=RuntimeError("private detail"))
+    )
+    assert tracing.create_client(Settings()) is None
+    exporter.shutdown.assert_called_once()
+
+
+def test_oversized_provider_body_is_not_materialized_for_telemetry():
+    from httpx import ByteStream
+
+    response = Response(
+        200, headers={"content-length": "262145"}, stream=ByteStream(b"{}")
+    )
+    with tracing.capture_observations() as observations:
+        with tracing.provider_attempt(
+            "groq", "openai/gpt-oss-120b", "generation", False
+        ):
+            tracing.HTTP_HOOKS["request"][0](None)
+            tracing.HTTP_HOOKS["response"][0](response)
+    assert not response.is_stream_consumed
+    (observation,) = observations
+    assert observation["metadata"]["http_attempt_count"] == 1
+    assert observation["metadata"]["retry_count"] == 0
+    assert observation["usage"] == {}

@@ -1,44 +1,61 @@
-import logging
+"""Research compatibility for classification, planning and legacy routing."""
+
+from __future__ import annotations
+
 from collections.abc import Callable
+from contextlib import AsyncExitStack
 from dataclasses import dataclass
-from typing import Literal
+from functools import partial
+from typing import TYPE_CHECKING, Literal
 
 from groq import DefaultHttpxClient
-from httpx import TimeoutException
-from httpx2 import TimeoutException as Httpx2TimeoutException
-from langchain_core.exceptions import OutputParserException
 from langchain_core.prompt_values import PromptValue
-from langchain_core.runnables import Runnable, RunnableConfig, RunnableLambda
-from langchain_core.runnables.config import merge_configs
+from langchain_core.runnables import Runnable, RunnableLambda
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
-from app.config import Settings
-from app.models.plan import Classification, QueryType
-from app.observability.tracing import HTTP_HOOKS, provider_attempt
+from app.config import GEMINI_MODEL, GROQ_MODELS, InferenceProfile, Provider, Settings
+from app.llm.provider import (
+    ProviderDestinationError as ProviderDestinationError,
+)
+from app.llm.provider import (
+    ProviderError as ServingProviderError,
+)
+from app.llm.provider import (
+    RoutedOutput as RoutedOutput,
+)
+from app.llm.provider import (
+    TransientProviderError as ServingTransientProviderError,
+)
+from app.llm.provider import (
+    configured_router,
+    provider_runnable,
+)
+from app.llm.provider import (
+    constrain_provider_request as constrain_provider_request,
+)
+from app.observability.tracing import HTTP_HOOKS
 
-GEMINI_MODEL = "gemini-3.5-flash"
-GROQ_MODELS = frozenset({"openai/gpt-oss-120b", "openai/gpt-oss-20b"})
+if TYPE_CHECKING:
+    from app.models.plan import QueryType
+
 REQUEST_TIMEOUT = 12.0
 GEMINI_ATTEMPTS = 2
 GROQ_RETRIES = 1
-TIMEOUT_ERRORS = (TimeoutError, TimeoutException, Httpx2TimeoutException)
-LOGGER = logging.getLogger(__name__)
-Provider = Literal["gemini", "groq"]
 
 
 class ClassificationError(RuntimeError):
     pass
 
 
-class ProviderError(ClassificationError):
-    def __init__(
-        self, provider: str, reason: str, operation: str = "classification"
-    ) -> None:
-        self.provider = provider
-        self.reason = reason
-        super().__init__(f"{provider} {operation} failed ({reason}).")
+class ProviderError(ServingProviderError, ClassificationError):
+    def __init__(self, provider: str, reason: str, operation: str = "classification"):
+        super().__init__(provider, reason, operation)
+
+
+class TransientProviderError(ProviderError, ServingTransientProviderError):
+    pass
 
 
 @dataclass(frozen=True)
@@ -47,76 +64,13 @@ class RoutedClassification:
     provider: str
 
 
-@dataclass(frozen=True)
-class RoutedOutput[Output: BaseModel]:
-    value: Output
-    provider: str
-
-
-def _provider_runnable[Output: BaseModel](
-    provider: str,
-    model: str,
-    structured: Runnable,
-    schema: type[Output],
-    operation: str,
-    accept: Callable[[Output], bool] | None,
-    *,
-    is_fallback: bool = False,
-) -> Runnable[PromptValue, RoutedOutput[Output]]:
-    def invoke(prompt: PromptValue, config: RunnableConfig) -> RoutedOutput[Output]:
-        if is_fallback:
-            LOGGER.info(f"{operation}_fallback", extra={"provider": provider})
-
-        with provider_attempt(provider, model, operation, is_fallback) as (
-            span,
-            metrics,
-        ):
-            try:
-                attempt_config = (
-                    merge_configs(config, {"callbacks": [metrics]})
-                    if metrics
-                    else config
-                )
-                result = structured.invoke(prompt, config=attempt_config)
-                if isinstance(result, schema):
-                    result = schema.model_validate(
-                        result, context=config.get("configurable")
-                    )
-                    if accept is None or accept(result):
-                        return RoutedOutput(result, provider)
-                reason = "invalid_output"
-            except (OutputParserException, ValidationError):
-                reason = "invalid_output"
-            except Exception as error:
-                cause = error.__cause__
-                status = (
-                    getattr(error, "status_code", None)
-                    or getattr(error, "code", None)
-                    or getattr(cause, "code", None)
-                )
-                if isinstance(error, TIMEOUT_ERRORS) or isinstance(
-                    cause, TIMEOUT_ERRORS
-                ):
-                    reason = "timeout"
-                elif status == 429:
-                    reason = "rate_limit"
-                else:
-                    reason = "provider_error"
-                if type(status) is int and 400 <= status < 600:
-                    span.metadata["http_error_status"] = status
-            span.failure = reason
-
-        LOGGER.warning(
-            f"{operation}_provider_failed",
-            extra={"provider": provider, "reason": reason},
-        )
-        raise ProviderError(provider, reason, operation)
-
-    return RunnableLambda(invoke)
+_provider_runnable = partial(
+    provider_runnable, errors=(ProviderError, TransientProviderError)
+)
 
 
 def build_structured_router[Output: BaseModel](
-    settings: Settings,
+    settings: Settings | InferenceProfile,
     schema: type[Output],
     *,
     operation: Literal["classification", "planning", "generation"],
@@ -124,7 +78,19 @@ def build_structured_router[Output: BaseModel](
     groq_only: bool = False,
     max_output_tokens: int = 256,
     provider: Provider | None = None,
+    resources: AsyncExitStack | None = None,
 ) -> Runnable[PromptValue, RoutedOutput[Output]]:
+    if isinstance(settings, InferenceProfile):
+        return configured_router(
+            settings,
+            schema,
+            operation,
+            accept,
+            max_output_tokens,
+            resources,
+            chat_factories=(ChatGroq, ChatGoogleGenerativeAI),
+            attempt_factory=_provider_runnable,
+        )
     if provider is not None:
         groq_only = provider == "groq"
     if not groq_only and (
@@ -202,8 +168,10 @@ def build_structured_router[Output: BaseModel](
 
 
 def build_router(
-    settings: Settings, *, provider: Provider | None = None
+    settings: Settings | InferenceProfile, *, provider: Provider | None = None
 ) -> Runnable[PromptValue, RoutedClassification]:
+    from app.models.plan import Classification
+
     return build_structured_router(
         settings, Classification, operation="classification", provider=provider
     ) | RunnableLambda(

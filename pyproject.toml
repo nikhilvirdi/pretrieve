@@ -1,34 +1,50 @@
 [project]
 name = "pretrieve"
 version = "0.1.0"
-description = "Retrieval plan caching for retrieval-augmented generation"
+description = "Evidence-constrained question answering over a pinned BM25 corpus"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",
-    "langchain",
+    "google-genai",
+    "groq",
+    "httpx",
+    "httpx2",
     "langchain-core",
     "langchain-google-genai",
     "langchain-groq",
+    "langfuse",
+    "langsmith",
+    "opentelemetry-api",
+    "opentelemetry-exporter-otlp-proto-http",
+    "opentelemetry-sdk",
+    "pydantic",
+    "pydantic-core",
+    "pydantic-settings",
+    "requests",
+    "starlette",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+index-build = ["transformers==5.24.1", "tokenizers==0.23.3"]
+research = [
+    { include-group = "index-build" },
+    "huggingface-hub",
     "langchain-huggingface",
     "langchain-qdrant",
     "langchain-text-splitters",
-    "langfuse",
-    "pydantic",
-    "pydantic-settings",
-    "python-dotenv",
+    "numpy",
     "pyyaml",
     "qdrant-client>=1.20,<1.21",
     "redis",
     "sentence-transformers",
-    "torch; sys_platform == 'linux'",
-    "uvicorn[standard]",
+    "threadpoolctl",
+    "torch",
 ]
 
-[dependency-groups]
-dev = ["httpx", "pytest", "ruff"]
-
 [tool.uv.sources]
-torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+torch = { index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

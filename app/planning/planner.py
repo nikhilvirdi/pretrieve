@@ -7,7 +7,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 from langsmith import tracing_context
 
-from app.config import Settings
+from app.config import InferenceProfile, Settings
 from app.llm.llm_router import (
     ClassificationError,
     Provider,
@@ -15,6 +15,7 @@ from app.llm.llm_router import (
     build_structured_router,
 )
 from app.models.plan import Plan, PlanDecision, QueryType, SearchMode
+from app.request_limits import QueryDeadlineExceeded, inference_profile
 
 LOGGER = logging.getLogger(__name__)
 PROMPT = ChatPromptTemplate.from_messages(
@@ -55,14 +56,16 @@ class PlanningError(RuntimeError):
 @cache
 def _planner_chain(
     provider: Provider | None = None,
+    *,
+    profile: InferenceProfile | None = None,
 ) -> Runnable[dict[str, str], RoutedOutput[PlanDecision]]:
-    settings = Settings()
+    settings = profile or Settings()
     return PROMPT | build_structured_router(
         settings,
         PlanDecision,
         operation="planning",
         accept=lambda decision: decision.search_mode is not SearchMode.HYBRID,
-        groq_only=settings.planner_groq_only,
+        groq_only=isinstance(settings, Settings) and settings.planner_groq_only,
         provider=provider,
     )
 
@@ -80,7 +83,10 @@ def decide_plan(
     failure = "The retrieval planner could not complete."
     try:
         with tracing_context(enabled=False):
-            chain = _planner_chain(provider) if provider else _planner_chain()
+            profile = inference_profile()
+            chain = (
+                _planner_chain(profile=profile) if profile else _planner_chain(provider)
+            )
             decision = chain.invoke({"query_type": query_type.value, "query": query})
         if decision.value.search_mode is SearchMode.HYBRID:
             raise PlanningError("Hybrid retrieval is unavailable.")
@@ -89,6 +95,8 @@ def decide_plan(
             created_at=datetime.now(UTC),
             **decision.value.model_dump(),
         )
+    except QueryDeadlineExceeded:
+        raise
     except Exception as error:
         if isinstance(error, (ClassificationError, PlanningError)):
             failure = str(error)

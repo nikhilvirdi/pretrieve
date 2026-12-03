@@ -1,66 +1,29 @@
 services:
-  qdrant:
-    image: qdrant/qdrant:v1.20.2
-    ports:
-      - "127.0.0.1:6333:6333"
-    volumes:
-      - qdrant_data:/qdrant/storage
-    healthcheck:
-      test:
-        - CMD
-        - bash
-        - -ec
-        - >-
-          exec 3<>/dev/tcp/127.0.0.1/6333;
-          printf 'GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3;
-          read -r status <&3;
-          [[ "$$status" == HTTP/*' 200 '* ]]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-
-  redis:
-    image: redis:8.10.3-alpine
-    command: ["redis-server", "--appendonly", "yes"]
-    ports:
-      - "127.0.0.1:6379:6379"
-    volumes:
-      - redis_data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-
   api:
+    image: pretrieve-bm25:local
     build: .
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: ${API_STOP_GRACE_PERIOD:-150s}
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
-      GROQ_MODEL: ${GROQ_MODEL:-}
-      PLANNER_GROQ_ONLY: ${PLANNER_GROQ_ONLY:-false}
-      QDRANT_URL: http://qdrant:6333
-      REDIS_URL: redis://redis:6379
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      INFERENCE_PROVIDER: ${INFERENCE_PROVIDER:-}
+      INFERENCE_FALLBACK_PROVIDER: ${INFERENCE_FALLBACK_PROVIDER:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+      INFERENCE_TIMEOUT_SECONDS: ${INFERENCE_TIMEOUT_SECONDS:-12}
+      INFERENCE_RETRIES: ${INFERENCE_RETRIES:-0}
+      QUERY_BODY_BYTES: ${QUERY_BODY_BYTES:-16384}
+      QUERY_BODY_TIMEOUT_SECONDS: ${QUERY_BODY_TIMEOUT_SECONDS:-5}
+      QUERY_CONCURRENCY: ${QUERY_CONCURRENCY:-4}
+      QUERY_DEADLINE_SECONDS: ${QUERY_DEADLINE_SECONDS:-30}
       LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
       LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
       LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
-      LANGFUSE_TRACING_ENABLED: ${LANGFUSE_TRACING_ENABLED:-true}
+      LANGFUSE_TRACING_ENABLED: ${LANGFUSE_TRACING_ENABLED:-false}
+      LEXICAL_INDEX_PATH: ${LEXICAL_INDEX_PATH:-build/lexical/pretrieve-v1.zip}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
     ports:
-      - "8000:8000"
-    volumes:
-      - model_cache:/srv/pretrieve/.cache/pretrieve/huggingface
-    depends_on:
-      qdrant:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", ".venv/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-
-volumes:
-  qdrant_data:
-  redis_data:
-  model_cache:
+      - "127.0.0.1:8000:8000"
