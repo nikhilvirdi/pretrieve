@@ -41,10 +41,10 @@ from app.llm.llm_router import (
 )
 from app.models.plan import Plan, QueryType, SearchMode
 from app.models.query import QueryRequest
+from app.observability.historical import create_client
 from app.observability.tracing import (
     PRICES,
     capture_observations,
-    create_client,
     flush,
     observe,
     query_trace,

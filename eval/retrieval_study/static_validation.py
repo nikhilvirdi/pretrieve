@@ -283,7 +283,7 @@ def ledger(directory: Path) -> dict:
                 label=item["label"],
                 reason=item["reason"],
                 review_id=review_id,
-                provenance="model semantic review, rank-blind; human validation pending",
+                provenance=batch["reviewer"],
             )
     return base
 
@@ -412,16 +412,76 @@ def aggregate(rows: list[dict]) -> dict:
 def pareto_fronts(summary: dict) -> dict[str, list[str]]:
     def axes(arm: dict) -> tuple[float, ...]:
         metrics = arm["metrics"]
-        return (*[metrics[key] for key in PRIMARY], -metrics["context_tokens"],
-                -arm["latency"]["median_ms"], -arm["processed"])
+        return (
+            *[metrics[key] for key in PRIMARY],
+            -metrics["context_tokens"],
+            -arm["latency"]["median_ms"],
+            -arm["processed"],
+        )
 
     limits = sorted({name.split("/", 1)[0] for name in summary})
     fronts = {}
     for limit in limits:
-        points = {name: axes(arm) for name, arm in summary.items() if name.split("/", 1)[0] == limit}
-        fronts[limit] = [name for name, values in points.items() if not any(
-            other != values and all(a >= b for a, b in zip(other, values, strict=True)) for other in points.values())]
+        points = {
+            name: axes(arm)
+            for name, arm in summary.items()
+            if name.split("/", 1)[0] == limit
+        }
+        fronts[limit] = [
+            name
+            for name, values in points.items()
+            if not any(
+                other != values
+                and all(a >= b for a, b in zip(other, values, strict=True))
+                for other in points.values()
+            )
+        ]
     return fronts
+
+
+def prior_baseline_check(rows: list[dict], labels: dict) -> dict:
+    prior = [
+        row
+        for row in read_checkpoint(STATIC / "d-static" / "scores-v1.json.gz")
+        if row["arm"] == "bm25/k8-b1200"
+    ]
+    scores = []
+    for row in prior:
+        query = row["query"]
+        unit_pool = {
+            key
+            for trial in rows
+            if trial["query"] == query and trial["unit"] == "parent"
+            for key in trial["scored_final"]
+        }
+        selected = row["scored_final"]
+        scores.append(
+            relevance(
+                [labels[query][key]["label"] for key in selected],
+                [labels[query][key]["label"] for key in (unit_pool | set(selected))],
+                8,
+            )
+        )
+    reference = {
+        row["query"]: row["metrics"]
+        for row in rows
+        if row["arm"] == "original" and row["limit"] == "depth8"
+    }
+    matched = [row for row in rows if row["arm"] == "bm25" and row["limit"] == "depth8"]
+    return {
+        "ranked_passages": sum(len(row["scored_final"]) for row in prior),
+        "relevance": {key: mean(row[key] for row in scores) for key in scores[0]},
+        "paired_anchors_at_depth8": {
+            key: paired(
+                [
+                    row["metrics"][key] - reference[row["query"]][key]
+                    for row in matched
+                    if row["metrics"][key] is not None
+                ]
+            )
+            for key in PRIMARY
+        },
+    }
 
 
 def scoring(output: Path, *, budgeted: bool) -> None:
@@ -440,6 +500,10 @@ def scoring(output: Path, *, budgeted: bool) -> None:
     rows = score_rows(runs, review, labels, fixed=not budgeted, budgeted=budgeted)
     directory = output / "b-budgets" if budgeted else stage_a
     checkpoint(directory / "scores.json.gz", rows)
+    if not budgeted:
+        checkpoint(
+            directory / "prior-frozen-check.json", prior_baseline_check(rows, labels)
+        )
     summary = aggregate(rows)
     if budgeted:
         comparisons = {}
@@ -459,7 +523,11 @@ def scoring(output: Path, *, budgeted: bool) -> None:
                         [
                             row["metrics"][key] - previous["metrics"][key]
                             for row in group
-                            if (previous := by.get((reference_limit, reference_method, row["query"])))
+                            if (
+                                previous := by.get(
+                                    (reference_limit, reference_method, row["query"])
+                                )
+                            )
                             and row["metrics"][key] is not None
                             and previous["metrics"][key] is not None
                         ],
