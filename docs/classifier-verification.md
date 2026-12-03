@@ -1,14 +1,14 @@
-# Historical classifier verification
+## Historical classifier verification
 
 This record describes the original classifier and fallback implementation verified on November 30, 2026. The recorded Groq model was `openai/gpt-oss-120b`. See the [research environment](research-environment.md) for the historical stack and the [deployment guide](local-deployment.md) for current serving configuration.
 
-## Groq fallback
+### Groq fallback
 
 - The original Python `urllib` model lookup reproduced HTTP 403 with Cloudflare error 1010. Cloudflare identifies 1010 as a client signature block. The authenticated HTTPX list and exact-model lookups both returned HTTP 200 with the same key. An unauthenticated model-list control returned HTTP 401. [Cloudflare error 1010](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/)
 - A simulated Gemini timeout triggered the existing LangChain fallback. One real Free-plan Groq request returned HTTP 200 and correctly classified the query as `deadline` in 721.84 ms end to end.
 - The request used `openai/gpt-oss-120b`, native `json_schema`, and `strict: true`. The schema required only `query_type` and disallowed extra fields. [Groq structured outputs](https://console.groq.com/docs/structured-outputs)
 
-## Gemini smoke test
+### Gemini smoke test
 
 Gemini returned 19 correct labels in 25 attempts. That is 76% across attempts and 100% among returned labels. Successful calls had a median latency of 1,440.22 ms and a range of 1,111.25–19,455.80 ms. Google documents that requests to `gemini-3.5-flash` route to `gemini-3.6-flash`. [Google model lifecycle](https://aistudio.google.com/docs/deprecations)
 
@@ -50,7 +50,7 @@ Five initial attempts hit the rate limit and one returned a generic provider err
 | 24 | Before deciding whether to require it, what does channel binding mean? | definition | Unavailable | 1,485.32 | Rate limit |
 | 25 | For federated sign-in, how do SAML and OpenID Connect compare? | comparison | Unavailable | 2,113.37 | Rate limit |
 
-## Prior local checks
+### Prior local checks
 
 `uv sync --frozen`, Ruff lint, and Ruff formatting passed. All 48 tests passed. Compose services were healthy, `/health` returned HTTP 200, and Qdrant retained the same 5,195 point IDs.
 

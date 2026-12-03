@@ -1,8 +1,8 @@
-# Historical dense corpus ingestion
+## Historical dense corpus ingestion
 
 These commands build the historical dense collection. Use an isolated research project for ingestion and rebuilds. See the [offline lexical build](local-deployment.md#offline-index-build) for the production index.
 
-Run from the repository root with Git, Python 3.12, uv, and Docker Compose.
+Run from the repository root with Python 3.12, uv, and Docker Compose.
 
 ```bash
 uv sync --locked --group research
@@ -11,11 +11,11 @@ uv run --locked --group research python -m app.ingestion.corpus
 uv run --locked --group research python -m app.ingestion.ingest
 ```
 
-The acquisition module fetches the pinned revisions into `data/corpus/asvs/` and `data/corpus/cheatsheets/`. Both directories are Git-ignored. It verifies the commit and working-tree status of each checkout on subsequent runs.
+The verification command checks the 162 bundled documents and both upstream license files. Ingestion uses the same corpus. For historical tools that read Git objects, restore the upstream checkouts in the archived research workspace. The verification module can also fetch the pins into an empty archive directory with `--fetch-upstream ARCHIVE_CORPUS_ROOT`.
 
 Ingestion uses `QDRANT_URL` from the environment or `.env`. Its local default is `http://127.0.0.1:6333`. Set `--batch-size` on the ingestion command to change the default of 32.
 
-## Sources and attribution
+### Sources and attribution
 
 | Source | Pinned revision | Included English Markdown | Files | Chunks |
 | --- | --- | --- | ---: | ---: |
@@ -29,7 +29,7 @@ The selection excludes earlier ASVS editions, translations, front matter, refere
 
 Both corpora use CC BY-SA 4.0. When sharing excerpts or exports, retain the project and contributor credit, source and license links, and supplied notices. Identify the excerpts as chunked selections and mark further changes. Share adapted material under CC BY-SA 4.0 or a compatible license. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-## Chunking and indexing
+### Chunking and indexing
 
 `MarkdownHeaderTextSplitter` finds section boundaries and heading hierarchy. `RecursiveCharacterTextSplitter` splits longer sections while preserving the original text spans. It targets 250 WordPiece content tokens with up to 50 tokens of overlap within a section. The model accepts 256 tokens including two special tokens. Ingestion counts tokens with the model's tokenizer and checks each chunk before embedding.
 
@@ -43,7 +43,7 @@ Reruns upsert the same deterministic IDs. If the corpus changes and leaves obsol
 uv run --locked --group research python -m app.ingestion.ingest --rebuild
 ```
 
-## Inspect Qdrant
+### Inspect Qdrant
 
 Open `http://127.0.0.1:6333/dashboard` or run the following commands to inspect the collection and count ASVS points.
 

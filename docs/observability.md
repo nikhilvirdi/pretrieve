@@ -1,10 +1,10 @@
-# Query observability
+## Query observability
 
 Local structured logs use the server-generated request ID to correlate stages. `query_complete` records the HTTP status, input validation state, outcome, and elapsed milliseconds through the ASGI response. `retrieval_complete` records ranking and parent selection times, passage count, and context tokens. `generation_metrics` records provider invocations, failures and fallback invocations, observed transport attempts and retries, known total tokens, and completeness flags. A total without any reported usage remains null. A known total can be incomplete when only some invocations reported their usage.
 
 Request log duration includes body ingestion and response serialization. The API's `latency.request_ms` stops at response construction. [API latency fields](api.md#answers-and-abstentions)
 
-## Langfuse export
+### Langfuse export
 
 Set `LANGFUSE_TRACING_ENABLED=true`, `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` to opt in. `LANGFUSE_HOST` accepts the approved HTTPS origin for the project, `https://cloud.langfuse.com` or `https://us.cloud.langfuse.com`. The Compose API service forwards these settings. Rejected tracing configuration leaves queries available.
 
@@ -19,7 +19,7 @@ An invalid question records a root with the validation failure. Empty retrieval 
 
 When provider-reported tokens and a model price are available, `cost_kind=estimated_list_price_usd` identifies a list-price estimate. Incomplete usage can undercount the estimate.
 
-## Privacy
+### Privacy
 
 The exporter accepts known span names and reconstructs attributes from a typed allowlist. Questions, retrieved text, answers, prompts, credentials, response bodies and exception messages are excluded. The exporter replaces resource and instrumentation scope metadata and strips trace state and events. The transport pins the destination and ignores ambient proxy, redirect and header settings.
 

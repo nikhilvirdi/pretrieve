@@ -1,8 +1,8 @@
-# Historical pipeline verification
+## Historical pipeline verification
 
 The endpoints, limits, and verification commands below refer to the original dense retrieval application. Run them only against the matching archived checkout. The current `/query` alias implements the [version 2 contract](api.md).
 
-## API
+### API
 
 `POST /query` accepts a JSON object with one `question` field. Questions must contain non-whitespace text, fit within 1,000 characters, and fit MiniLM's 256-token input window including special tokens.
 
@@ -14,7 +14,7 @@ curl -fsS http://localhost:8000/query \
 
 The response includes `answer`, `query_type`, `cache_hit`, `plan`, `sources`, and `latency_ms`. Each source includes a citation ID, corpus, relative file, section title, and chunk ID. Invalid requests return `422`. Redis and retrieval failures return `503`. Provider failures return `502`. Error responses use fixed messages.
 
-## Retrieval and generation
+### Retrieval and generation
 
 The API executes the stored plan against `pretrieve_docs` with the same pinned CPU MiniLM embedding model as ingestion. It filters on `metadata.source` and uses the plan's `top_k`. MMR uses a candidate pool of 20 and a diversity parameter of 0.5. The API reuses model weights through the Compose `model_cache` volume.
 
@@ -22,13 +22,13 @@ Generation receives the original question and the selected excerpts with their m
 
 Each request classifies and retrieves fresh results. A cache hit skips planning. Stage timings and provider events are logged without question, excerpt, or answer text.
 
-## Live smoke procedure
+### Live smoke procedure
 
 The temporary verification API used the same Compose image and existing Redis and Qdrant volumes. Gemini quota exhaustion was simulated in that process, which exercised the normal fallback path with real `openai/gpt-oss-120b` requests. The default Compose API retains Gemini-first routing.
 
 For every type, the harness invalidated its matching plan key, issued two different HTTP requests, compared the plans and their UTC creation timestamps, and checked source metadata against Qdrant. Test pacing stayed outside reported request latency.
 
-## Results
+### Results
 
 All ten requests on November 30, 2026 returned HTTP 200. Each pair reused the complete plan, including its creation time. The second question in each pair returned different chunks and a different answer.
 
@@ -53,13 +53,13 @@ All 5 Redis keys retained byte-identical plans with TTL `-1` across the API rest
 
 Qdrant retained 5,195 points. SHA-256 of sorted point IDs joined by newlines remained `8a69f5ab2988789bb1a406579552eb6788f971aca9b2181b10fdf4a3a59f0934`.
 
-## Grounding review
+### Grounding review
 
 The review matched every citation ID to its retrieved chunk. The answers gave the ASVS Level 2 session timeouts and the 10-minute out-of-band code limit. The revised comparison kept the 30-second TOTP limit separate from the entropy rule for out-of-band codes and lookup secrets.
 
 The review found remaining wording gaps. The CSRF answer omitted the CORS preflight condition from ASVS 3.5.1. The cookie example omitted the explicit no-Domain requirement for the `__Host-` prefix. The JWT answer presented a denylist as required, while the excerpt presented it as one way to invalidate a JWT session. Valid citation IDs establish source identity. They do not guarantee that the answer preserves every qualification.
 
-## Example response
+### Example response
 
 The first policy request returned the following response.
 
@@ -111,7 +111,7 @@ The first policy request returned the following response.
 }
 ```
 
-## Build and checks
+### Build and checks
 
 - `uv sync --frozen` succeeded with the existing lockfile.
 - `uv run ruff check .` passed.

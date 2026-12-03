@@ -1,4 +1,4 @@
-# Historical retrieval planner and plan cache
+## Historical retrieval planner and plan cache
 
 The interfaces below belong to the original retrieval-planning architecture. See the [research environment](research-environment.md) to run them with the historical Redis and Qdrant services.
 
@@ -17,7 +17,7 @@ Redis stores one JSON plan per type under `plan:policy`, `plan:deadline`, `plan:
 
 The planner uses native structured output for document sources, an integer `top_k` from 3 through 8, and either `similarity` or `mmr`. The schema retains the `hybrid` enum value for future support. The planner and cache reject it until retrieval supports that mode.
 
-## Configuration
+### Configuration
 
 - `REDIS_URL` selects the Redis database. The default is `redis://localhost:6379`.
 - The planner uses `GEMINI_API_KEY` for Gemini and falls back to Groq when `GROQ_API_KEY` and a supported `GROQ_MODEL` are configured.
@@ -27,7 +27,7 @@ The process reuses a Redis client with two-second connection and operation timeo
 
 Invalid JSON, wrong query types, and unsupported search modes raise `PlanCacheValidationError`. Invalidate the affected key to recover. Redis failures raise `PlanCacheError`. A failed planner call leaves the plan key empty.
 
-## Invalidation
+### Invalidation
 
 From the repository root, invalidate one plan by passing its query type. The return value is the number of removed keys.
 

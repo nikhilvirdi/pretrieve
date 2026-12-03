@@ -1,4 +1,4 @@
-# Query API
+## Query API
 
 `POST /v2/query` accepts a JSON object with one field. `question` must be a string of 1 to 1,000 Unicode characters, contain non-whitespace text, and encode as UTF-8. Extra fields are rejected. A valid question is passed through unchanged. `POST /query` is a deprecated alias for the same contract. Both query paths return a server-generated `X-Request-ID`.
 
@@ -10,7 +10,7 @@
 
 `GET /openapi.json` exposes the machine-readable schema. `GET /health` returns `{"status":"ok"}`. `GET /ready` returns `{"status":"ready"}` when the index and provider client are initialized, or 503 with `unavailable` otherwise. Readiness performs no provider network check.
 
-## Answers and abstentions
+### Answers and abstentions
 
 An HTTP 200 response has outcome `answered` or `insufficient_evidence`. The answered example uses the verified local index and a deterministic provider stub. Its timing values are illustrative.
 
@@ -119,7 +119,7 @@ The question `?!` yields no indexed terms. The API returns `insufficient_evidenc
 }
 ```
 
-## Errors and request limits
+### Errors and request limits
 
 Error bodies contain `detail` and `code`. For example, `{"question":" "}` produces HTTP 422.
 

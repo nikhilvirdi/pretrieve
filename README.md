@@ -2,7 +2,7 @@
 
 *An empirical study of retrieval-plan caching and retrieval optimization in RAG systems.*
 
-Pretrieve is an information retrieval and retrieval-augmented generation (RAG) research project built on OWASP application security documentation. It investigates the effectiveness of retrieval-plan caching and alternative retrieval strategies through controlled empirical evaluation.
+Pretrieve is an information retrieval and retrieval-augmented generation (RAG) research project built on OWASP application security documentation. It evaluates retrieval-plan caching and alternative retrieval strategies in controlled experiments.
 
 ### Problem
 
@@ -12,7 +12,7 @@ Subsequent experiments evaluated retrieval-plan caching, lexical and dense retri
 
 ### Approach
 
-The original implementation cached retrieval plans rather than retrieved documents or generated answers. Experimental results demonstrated that plan reuse reduced planning overhead but degraded retrieval quality and exhibited sensitivity to cache-population order.
+The original implementation cached retrieval plans rather than retrieved documents or generated answers. Experiments showed that plan reuse reduced planning overhead but degraded retrieval quality and was sensitive to cache-population order.
 
 The current application uses BM25 parent-child retrieval, selected through controlled experiments and holdout evaluation. This architecture eliminates query classification, dynamic retrieval planning and distributed plan caching from the serving pipeline.
 
@@ -31,14 +31,21 @@ See the [production architecture](docs/architecture.md) for the serving pipeline
 
 ### Corpus
 
-Pretrieve uses two pinned English-language OWASP documentation corpora.
+Pretrieve uses 162 English-language documents from two open-source application security projects maintained by the Open Worldwide Application Security Project (OWASP).
 
-| Source | Content |
-|---|---|
-| [OWASP ASVS v5.0](https://github.com/OWASP/ASVS) | Application security verification requirements, applicability conditions and verification levels |
-| [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries) | Security implementation guidance, technical recommendations and best practices |
+| Source | Content | Documents |
+|---|---|---:|
+| [OWASP ASVS v5.0](https://github.com/OWASP/ASVS/tree/5cf9b032440be53ce345ab3c130fda46ba1ce7a2) | Application security verification requirements, applicability conditions and verification levels | 20 |
+| [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries/tree/f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89) | Security implementation guidance, technical recommendations and best practices | 142 |
+| **Total** | | **162** |
+
+The corpus is distributed under [`data/corpus/`](data/corpus/) at pinned upstream revisions to ensure reproducibility. Historical versions, translations, unpublished drafts and unrelated assets are excluded.
 
 The lexical index uses structure-aware chunking and deterministic parent-passage mappings to preserve source context and mandatory conditions.
+
+All credit for the original corpus content belongs to the OWASP Foundation and the respective project contributors. Both corpora are redistributed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/), with their original licensing information preserved.
+
+See the [ASVS license](data/corpus/asvs/LICENSE.md), [Cheat Sheet Series license](data/corpus/cheatsheets/LICENSE.md) and [third-party attribution](docs/attribution.md) for further details.
 
 ### Evaluation
 

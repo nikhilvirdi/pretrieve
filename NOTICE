@@ -13,9 +13,10 @@ Attribution: the OWASP project and its contributors
 https://github.com/OWASP/CheatSheetSeries/tree/f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89
 
 Both OWASP sources use Creative Commons Attribution-ShareAlike 4.0
-International. Pretrieve's generated lexical artifact includes selected
-excerpts, normalized line endings, and added heading or table context.
-The artifact carries the pinned upstream license texts and attribution.
+International. Pretrieve distributes 162 unmodified source documents and both
+upstream license files under data/corpus/. The generated lexical artifact
+contains excerpts with normalized line endings and added heading or table
+context. It carries both upstream license texts and attribution.
 https://creativecommons.org/licenses/by-sa/4.0/
 
 MiniLM tokenizer source: sentence-transformers/all-MiniLM-L6-v2

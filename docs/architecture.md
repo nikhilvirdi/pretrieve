@@ -1,8 +1,8 @@
-# Production architecture
+## Production architecture
 
 Pretrieve serves a static lexical retrieval pipeline over an immutable local artifact. The retrieval path has no external service calls. Generation uses the configured inference provider after evidence selection. The original classifier, planner, dense retriever, and Redis cache belong to the [research environment](research-environment.md).
 
-## Request execution
+### Request execution
 
 ```mermaid
 flowchart TD
@@ -25,11 +25,11 @@ The application assigns citation IDs in packed passage order. It sends the quest
 
 Citation checks establish reference integrity. Assessing whether a passage entails a claim requires a separate judgment. The generator has no tools for executing retrieved content. See the [API reference](api.md) for error codes and [observability](observability.md) for data boundaries.
 
-## Index construction and process startup
+### Index construction and process startup
 
 ```mermaid
 flowchart TD
-    S["Pinned ASVS and Cheat Sheet Series Git blobs"] --> D["Select English Markdown and normalize line endings"]
+    S["Bundled ASVS and Cheat Sheet Series documents"] --> D["Verify pinned bytes and normalize line endings"]
     D --> C["Split sections and ASVS requirement tables"]
     T["Pinned local WordPiece assets"] --> C
     C --> P["Build parent passages, child chunks, and source spans"]
@@ -41,11 +41,11 @@ flowchart TD
     F --> R["Mark query resources ready"]
 ```
 
-The builder reads 20 English ASVS 5.0.0 files and 142 OWASP Cheat Sheet Series files from pinned Git revisions. Markdown headings and ASVS table structure guide segmentation. Index text includes heading context and, where applicable, ASVS table headers. Children target 180 WordPiece tokens with a ceiling of 254. Parents target 450 tokens. The reference artifact contains 8,749 children and 4,031 parents. Token counts come from the pinned MiniLM WordPiece tokenizer during the offline build. At startup, the application verifies the bundled tokenizer files as archive members. Retrieval uses the stored counts and runs neither the tokenizer nor an embedding model. See [source pins and attribution](attribution.md).
+The builder verifies the bundled corpus against its frozen inventory of paths, revisions, and file hashes. The inventory covers 20 English ASVS 5.0.0 files and 142 OWASP Cheat Sheet Series files. The builder also verifies both upstream license texts. Markdown headings and ASVS table structure guide segmentation. Index text includes heading context and, where applicable, ASVS table headers. Children target 180 WordPiece tokens with a ceiling of 254. Parents target 450 tokens. The reference artifact contains 8,749 children and 4,031 parents. Token counts come from the pinned MiniLM WordPiece tokenizer during the offline build. At startup, the application verifies the bundled tokenizer files as archive members. Retrieval uses the stored counts and runs neither the tokenizer nor an embedding model. See [source pins and attribution](attribution.md).
 
 At startup, the loader checks the expected ZIP members, payload bounds, manifest, checksums, and index invariants before constructing the in-memory index. The manifest SHA-256 becomes the API's `index_version`. Readiness also requires a configured provider client. Client construction does not verify provider credentials or upstream availability. See [artifact preparation and startup](local-deployment.md).
 
-## Child ranking and parent selection
+### Child ranking and parent selection
 
 The lexical analyzer applies Unicode case folding and extracts terms with `\b\w+\b`. BM25 uses term-frequency saturation with `k1 = 1.5` and document-length normalization with `b = 0.75`. It replaces negative inverse document frequency values with one quarter of the corpus mean raw inverse document frequency. Repeated query terms scale their contribution. If at least one query term occurs in the index, all children sort by descending score, with chunk ID as the deterministic tie breaker. A child without a matching term scores zero.
 
@@ -62,7 +62,7 @@ flowchart LR
 
 Each passage retains a stable chunk ID, the upstream Git revision and URL, the section title, and the digest of its original source span. The offset interval is measured in decoded, newline-normalized characters. The source span excludes added context.
 
-## Request budgets and deployment boundary
+### Request budgets and deployment boundary
 
 The query middleware bounds request bytes and body-read time. Admission limits concurrent query workers per process, and a request deadline covers body intake, retrieval, and generation. Work already running can retain its slot after a client disconnect or an HTTP timeout. Shutdown drains workers and closes provider resources. See [limits and error handling](api.md#errors-and-request-limits).
 

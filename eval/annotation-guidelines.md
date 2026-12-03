@@ -1,12 +1,12 @@
-# Evidence annotation guidelines
+## Evidence annotation guidelines
 
-## Review status
+### Review status
 
 Record who or what produced the labels and who checked them. Use **model-annotated, provisionally validated** for model labels checked against the corpus by another model. Record human review or inter-annotator agreement only when separate human judgments and the agreement calculation are available.
 
 Keep the supplied export, the corrected annotations, and the decision log distinct. A decision should identify the query, the changed label, the pinned source passage, and why the change was made. Leave unresolved or missing judgments unjudged.
 
-## Anchor and review each claim
+### Anchor and review each claim
 
 - Read the pinned source around the passage, including preceding applicability notes, table headings, verification levels, and exceptions. Check the reference answer against that source before inspecting the supplied relevance labels. Verify its conditions and partial or out-of-scope claims separately.
 - Anchor every evidence unit and clause to its repository-relative document path and pinned Git revision. Use half-open Unicode code-point offsets into the UTF-8-decoded source after BOM removal and LF normalization. Hash the exact normalized slice as UTF-8 with SHA-256. Store ASVS requirement numbers and levels only when the unit contains the corresponding requirement row.
@@ -14,13 +14,13 @@ Keep the supplied export, the corrected annotations, and the decision log distin
 - Build an alternative from all its necessary content and applicability clauses. Verify that it supports the same answer claim under the same conditions as the other alternatives in its group. Evidence that addresses only part of a claim belongs in a partial mapping, supporting group, or separate aspect, as appropriate.
 - Use required groups for answer essentials, supporting groups for corroboration or explanation, and optional groups for useful extra context. List the groups needed for each aspect. Check group membership against the actual clause IDs, especially after splitting a reused ID or moving an evidence unit.
 
-## Map retrieved chunks and record judgments
+### Map retrieved chunks and record judgments
 
 Verify a chunk's ID, source revision, path, exact text, and hash before assigning fragments. Map only the precise fragments reviewed against named clauses. Several mapped chunks can complete one clause, but a gap leaves it incomplete. Combining fragments from separate alternatives cannot substitute for completing one alternative. A chunk with a mapped clause fragment may be relevant even when it cannot complete the answer.
 
 Mark a chunk irrelevant only when an explicit judgment covers it or explicitly irrelevant clause fragments cover its full mapped span. An omitted judgment, unrelated mapping, or partial negative mapping leaves the result unjudged. Preserve duplicates and unjudged results at their original ranks. The evaluator counts a completed group once, even if the ranking contains several complete alternatives.
 
-## Required conditions and relevance roles
+### Required conditions and relevance roles
 
 Declare `required_conditions` for every development and holdout query. Use an empty object when review finds no applicable conditions. Each key is a distinct mandatory scope, prerequisite, or exception. Its value lists exact clause IDs that independently express the same condition. Omit branches that do not apply to the question. If the question expressly compares branches, such as ASVS L1/L2 and L3, record the scopes it asks to distinguish. Every required alternative must cover the same condition obligations as its peers. Add an independent scope anchor when the pinned source puts a condition and the required action in one sentence.
 
@@ -38,7 +38,7 @@ If a passage contains a useful fragment and a conflicting claim, map only the va
 
 Report two completeness measures. **Required-condition coverage** divides the number of witnessed mandatory obligations by the fixed number annotated for that question. Several equivalent witnesses count once. A condition can be found alone, but it cannot complete an evidence group without the matching content. An applicable condition missed by retrieval scores zero. **Primary-evidence-conditioned completeness** divides the number of complete conditional required groups by the number whose conditional alternative content was retrieved. It is a secondary diagnostic. Report both counts and the macro mean with its query count. A zero denominator yields null. A retrieval failure is a separate outcome.
 
-## Preserve retrieval pools and compare results
+### Preserve retrieval pools and compare results
 
 For each query and run, save the complete ordered list with chunk IDs, scores where available, source, token count, and judgment status. Record the collection fingerprint, corpus and model pins, runtime, warmup, repeat count, and seed. For dense and MMR searches, retain the source filters, depth, and MMR pool size and diversity. For BM25, retain the tokenizer, normalization, index scope, formula and parameters, and tie-breaking rule. Record source-restricted runs separately and identify the source used for each. A deduplicated pool with method and rank links can serve as a review inventory. Keep every original ranked list for scoring.
 
@@ -50,7 +50,7 @@ For a document-named question, keep evidence from other sources as corroboration
 
 [Evidence schema](evidence_schema.py) · [Source and mapping checks](evidence_mapping.py) · [Scoring](evidence_metrics.py) · [Runner](run_evidence.py)
 
-## Build separate development and holdout packages
+### Build separate development and holdout packages
 
 Use the source-anchored schema for evidence and mappings. Set the development split to `dev` and the holdout split to `test`. Give each item a stable family and an `attributes.topic` string or list. Use one consistent topic vocabulary across both splits. Keep annotations from the holdout package out of development reviews and parameter selection.
 
