@@ -1,0 +1,28 @@
+Pretrieve
+Copyright 2026 Nikhil Virdi
+
+Pretrieve's original source code, technical documentation, and architecture
+diagrams are licensed under the Apache License, Version 2.0.
+
+OWASP Application Security Verification Standard 5.0.0
+Copyright 2008–2025 The OWASP Foundation
+https://github.com/OWASP/ASVS/tree/5cf9b032440be53ce345ab3c130fda46ba1ce7a2
+
+OWASP Cheat Sheet Series
+Attribution: the OWASP project and its contributors
+https://github.com/OWASP/CheatSheetSeries/tree/f9bd7a92563e79f8e2e5c5da727ca0929fe4cd89
+
+Both OWASP sources use Creative Commons Attribution-ShareAlike 4.0
+International. Pretrieve's generated lexical artifact includes selected
+excerpts, normalized line endings, and added heading or table context.
+The artifact carries the pinned upstream license texts and attribution.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+MiniLM tokenizer source: sentence-transformers/all-MiniLM-L6-v2
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+The pinned model card declares Apache License 2.0. The lexical artifact
+includes the unmodified tokenizer files, upstream model card, and license.
+The preserved tokenizer license carries Copyright 2019 Nils Reimers.
+
+Third-party dependencies retain their respective licenses and notices.
+See docs/attribution.md for scope and redistribution details.
